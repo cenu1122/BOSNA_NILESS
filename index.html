@@ -3,46 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOSNA NELES d.o.o. Lukavac | Industrijski reduktori</title>
-<meta name="description" content="BOSNA NELES d.o.o. Lukavac – izrada, reparacija, remont i održavanje industrijskih reduktora i pogonske opreme.">
+<meta name="description" content="BOSNA NELES d.o.o. Lukavac – izrada, remont i reparacija industrijskih reduktora, pogonske opreme i mašinska obrada na glodalicama i strugovima.">
+<title>BOSNA NELES d.o.o. Lukavac</title>
 
 <style>
 :root {
-    --navy: #071b35;
-    --orange: #f28c18;
+    --navy: #102b46;
+    --navy-light: #193e60;
+    --orange: #f28c28;
+    --light: #f4f6f8;
     --white: #ffffff;
-    --light: #f3f5f8;
-    --text: #263548;
+    --text: #263746;
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-html {
     scroll-behavior: smooth;
-    scroll-padding-top: 120px;
 }
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.7;
     color: var(--text);
+    line-height: 1.7;
+    background: var(--white);
 }
 
 a {
     text-decoration: none;
+    color: inherit;
 }
 
-header {
-    background: var(--navy);
-    color: white;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+img {
+    max-width: 100%;
+    display: block;
 }
 
 .container {
@@ -51,8 +46,17 @@ header {
     margin: auto;
 }
 
-.navbar {
-    min-height: 90px;
+header {
+    background: var(--navy);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 12px rgba(0,0,0,.15);
+}
+
+.header-inner {
+    min-height: 85px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -60,32 +64,22 @@ header {
 }
 
 .logo img {
-    display: block;
-    height: 80px;
-    width: 220px;
-    max-width: 100%;
+    width: 175px;
+    max-height: 65px;
     object-fit: contain;
-}
-
-.nav-right {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 18px;
-    flex-wrap: wrap;
 }
 
 nav {
     display: flex;
+    align-items: center;
+    gap: 20px;
     flex-wrap: wrap;
-    gap: 15px;
 }
 
 nav a {
-    color: white;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: bold;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 nav a:hover {
@@ -93,59 +87,61 @@ nav a:hover {
 }
 
 .language-select {
-    background: white;
-    color: var(--navy);
-    border: 2px solid var(--orange);
+    padding: 9px 12px;
+    border: 1px solid rgba(255,255,255,.4);
     border-radius: 5px;
-    padding: 9px 10px;
-    font-weight: bold;
+    background: var(--navy-light);
+    color: white;
     cursor: pointer;
 }
 
 .hero {
-    background:
-        linear-gradient(rgba(7,27,53,0.88), rgba(7,27,53,0.88)),
-        url("NILESS1.jpg") center/cover no-repeat;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
     color: white;
-    text-align: center;
-    padding: 125px 20px;
+    background:
+        linear-gradient(rgba(8,28,48,.82),rgba(8,28,48,.82)),
+        url("NILESS1.jpg") center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 780px;
+    padding: 80px 0;
 }
 
 .hero h1 {
-    font-size: 46px;
-    line-height: 1.2;
-    margin-bottom: 20px;
+    font-size: clamp(34px, 5vw, 58px);
+    line-height: 1.15;
+    margin-bottom: 25px;
 }
 
-.hero h1 span,
-footer span {
+.hero h1 span {
     color: var(--orange);
 }
 
 .hero p {
-    max-width: 850px;
-    margin: 0 auto 30px;
     font-size: 19px;
+    margin-bottom: 30px;
 }
 
 .btn {
     display: inline-block;
     background: var(--orange);
     color: white;
-    padding: 13px 28px;
+    padding: 14px 27px;
     border-radius: 5px;
     font-weight: bold;
-    border: none;
-    cursor: pointer;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .btn:hover {
-    background: #d87509;
+    background: #d87312;
+    transform: translateY(-2px);
 }
 
 section {
-    padding: 80px 0;
+    padding: 85px 0;
 }
 
 .section-title {
@@ -160,53 +156,49 @@ section {
 }
 
 .section-title p {
-    max-width: 800px;
+    max-width: 750px;
     margin: auto;
+    color: #687786;
 }
 
-.orange-line {
+.section-title::after {
+    content: "";
+    display: block;
     width: 65px;
     height: 4px;
     background: var(--orange);
-    margin: 15px auto;
+    margin: 18px auto 0;
 }
 
-.about-grid,
-.contact-grid {
+.about-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 40px;
+    gap: 45px;
     align-items: center;
 }
 
-.about-grid img {
+.about-image img {
     width: 100%;
-    max-height: 440px;
+    height: 400px;
     object-fit: cover;
     border-radius: 8px;
 }
 
-.about-text h3,
-.contact-info h3 {
+.about-text h3 {
+    font-size: 27px;
     color: var(--navy);
-    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.about-text p {
     margin-bottom: 15px;
 }
 
-.about-text p,
-.contact-info p {
-    margin-bottom: 15px;
-}
-
-#services,
-#references,
-#gallery,
-#contact {
+.services {
     background: var(--light);
 }
 
-.services-grid,
-.advantages-grid {
+.service-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 25px;
@@ -217,100 +209,132 @@ section {
     padding: 30px;
     border-radius: 8px;
     border-bottom: 4px solid var(--orange);
-    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
-    transition: 0.3s;
+    box-shadow: 0 5px 20px rgba(0,0,0,.06);
+    transition: .3s;
 }
 
 .service-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.1);
+}
+
+.service-number {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--navy);
+    color: white;
+    font-weight: bold;
+    font-size: 19px;
+    margin-bottom: 20px;
 }
 
 .service-card h3 {
     color: var(--navy);
-    margin: 10px 0;
-    font-size: 21px;
+    margin-bottom: 12px;
+    font-size: 20px;
 }
 
-.service-number {
-    color: var(--orange);
-    font-size: 30px;
-    font-weight: bold;
-}
-
-.advantages {
-    background: var(--navy);
-    color: white;
-}
-
-.advantages .section-title h2 {
-    color: white;
+.advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
 }
 
 .advantage {
     padding: 25px;
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 8px;
+    border-left: 4px solid var(--orange);
+    background: var(--light);
+    border-radius: 5px;
 }
 
 .advantage h3 {
-    color: var(--orange);
+    color: var(--navy);
     margin-bottom: 10px;
 }
 
-.reference-list {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
+.references {
+    background: var(--navy);
+    color: white;
+}
+
+.references .section-title h2,
+.references .section-title p {
+    color: white;
+}
+
+.reference-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
 }
 
 .reference-item {
-    background: white;
-    border-left: 4px solid var(--orange);
-    padding: 20px 30px;
-    min-width: 230px;
-    font-weight: bold;
-    color: var(--navy);
-    border-radius: 5px;
+    padding: 30px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    text-align: center;
+    border-radius: 7px;
+}
+
+.reference-item h3 {
+    color: var(--orange);
+    font-size: 22px;
+    margin-bottom: 10px;
 }
 
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
 }
 
 .gallery-grid img {
     width: 100%;
-    height: 250px;
+    height: 220px;
     object-fit: cover;
-    border-radius: 7px;
-    transition: 0.3s;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    border-radius: 6px;
+    transition: .3s;
 }
 
 .gallery-grid img:hover {
     transform: scale(1.03);
 }
 
-.contact-form {
-    background: white;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+.contact {
+    background: var(--light);
 }
 
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+}
+
+.contact-info h3,
 .contact-form h3 {
     color: var(--navy);
+    font-size: 24px;
     margin-bottom: 20px;
+}
+
+.contact-info p {
+    margin-bottom: 14px;
+}
+
+.contact-info strong {
+    color: var(--navy);
 }
 
 .contact-form input,
 .contact-form textarea {
     width: 100%;
-    padding: 13px;
+    padding: 14px;
     margin-bottom: 15px;
-    border: 1px solid #d5dce5;
+    border: 1px solid #d5dce2;
     border-radius: 5px;
     font-family: inherit;
     font-size: 15px;
@@ -321,59 +345,79 @@ section {
     resize: vertical;
 }
 
-footer {
-    background: #041326;
-    color: white;
-    text-align: center;
-    padding: 28px 15px;
+.contact-form button {
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
 }
 
-@media (max-width: 950px) {
-    .navbar {
+footer {
+    background: #091d30;
+    color: white;
+    padding: 35px 0;
+    text-align: center;
+}
+
+footer p {
+    margin: 5px 0;
+    color: #d3dce4;
+}
+
+footer a {
+    color: var(--orange);
+}
+
+@media(max-width: 900px) {
+    .header-inner {
         flex-direction: column;
         padding: 15px 0;
-    }
-
-    .nav-right {
-        justify-content: center;
     }
 
     nav {
         justify-content: center;
     }
 
-    .about-grid,
-    .contact-grid {
-        grid-template-columns: 1fr;
+    .service-grid,
+    .advantages-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .services-grid,
-    .advantages-grid {
+    .gallery-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-@media (max-width: 600px) {
-    .services-grid,
+@media(max-width: 650px) {
+    .about-grid,
+    .contact-grid,
+    .service-grid,
     .advantages-grid,
-    .gallery-grid {
+    .reference-grid {
         grid-template-columns: 1fr;
     }
 
     .hero {
-        padding: 90px 15px;
+        min-height: 520px;
     }
 
-    .hero h1 {
-        font-size: 30px;
+    .hero p {
+        font-size: 16px;
     }
 
-    .section-title h2 {
-        font-size: 28px;
+    nav {
+        gap: 12px;
     }
 
-    .logo img {
-        height: 68px;
+    nav a {
+        font-size: 12px;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+
+    .gallery-grid img {
+        height: 170px;
     }
 }
 </style>
@@ -382,595 +426,890 @@ footer {
 <body>
 
 <header>
-<div class="container navbar">
+    <div class="container header-inner">
 
-<a href="#home" class="logo">
-    <img src="LOGO.png" alt="BOSNA NELES d.o.o.">
-</a>
+        <a href="#home" class="logo">
+            <img src="LOGO.png" alt="BOSNA NELES d.o.o. logo">
+        </a>
 
-<div class="nav-right">
+        <nav>
+            <a href="#home" data-i18n="navHome">Početna</a>
+            <a href="#about" data-i18n="navAbout">O nama</a>
+            <a href="#services" data-i18n="navServices">Usluge</a>
+            <a href="#references" data-i18n="navReferences">Reference</a>
+            <a href="#gallery" data-i18n="navGallery">Galerija</a>
+            <a href="#contact" data-i18n="navContact">Kontakt</a>
 
-<nav>
-<a href="#home" data-t="navHome">POČETNA</a>
-<a href="#about" data-t="navAbout">O NAMA</a>
-<a href="#services" data-t="navServices">USLUGE</a>
-<a href="#advantages" data-t="navAdvantages">PREDNOSTI</a>
-<a href="#references" data-t="navReferences">REFERENCE</a>
-<a href="#gallery" data-t="navGallery">GALERIJA</a>
-<a href="#contact" data-t="navContact">KONTAKT</a>
-</nav>
+            <select class="language-select" id="languageSelect" aria-label="Izbor jezika">
+                <option value="bs">BS</option>
+                <option value="en">EN</option>
+                <option value="de">DE</option>
+                <option value="it">IT</option>
+                <option value="es">ES</option>
+                <option value="fr">FR</option>
+            </select>
+        </nav>
 
-<select class="language-select" id="languageSelect" aria-label="Izaberite jezik">
-<option value="bs">Bosanski</option>
-<option value="en">English</option>
-<option value="de">Deutsch</option>
-<option value="it">Italiano</option>
-<option value="es">Español</option>
-<option value="fr">Français</option>
-</select>
-
-</div>
-</div>
+    </div>
 </header>
 
-<!-- POČETNA -->
+<main>
 
 <section class="hero" id="home">
-<div class="container">
+    <div class="container">
+        <div class="hero-content">
+            <h1 data-i18n="heroTitle">
+                Pouzdana rješenja za <span>industrijske pogone</span>
+            </h1>
 
-<h1>BOSNA NELES <span>d.o.o.</span></h1>
+            <p data-i18n="heroText">
+                Izrada, reparacija, remont i održavanje industrijskih reduktora,
+                pogonske opreme i mašinskih elemenata.
+            </p>
 
-<p data-t="heroText">
-Vaš pouzdan partner za izradu, reparaciju, remont i održavanje industrijskih reduktora i pogonske opreme. Pružamo praktična tehnička rješenja za pouzdan i efikasan rad industrijskih sistema.
-</p>
-
-<a href="#contact" class="btn" data-t="heroButton">KONTAKTIRAJTE NAS</a>
-
-</div>
+            <a href="#services" class="btn" data-i18n="heroButton">
+                Upoznajte naše usluge
+            </a>
+        </div>
+    </div>
 </section>
-
-<!-- O NAMA -->
 
 <section id="about">
-<div class="container">
+    <div class="container">
 
-<div class="section-title">
-<h2 data-t="aboutTitle">O NAMA</h2>
-<div class="orange-line"></div>
-<p data-t="aboutIntro">Tehničko znanje, iskustvo i pouzdanost u industrijskom sektoru.</p>
-</div>
+        <div class="section-title">
+            <h2 data-i18n="aboutTitle">O nama</h2>
+            <p data-i18n="aboutIntro">
+                BOSNA NELES d.o.o. Lukavac – tehnička rješenja za industriju.
+            </p>
+        </div>
 
-<div class="about-grid">
+        <div class="about-grid">
 
-<img src="NILESS2.jpg" alt="Industrijska oprema i reduktori">
+            <div class="about-image">
+                <img src="NILESS2.jpg" alt="Industrijska mašinska oprema">
+            </div>
 
-<div class="about-text">
+            <div class="about-text">
+                <h3 data-i18n="aboutHeading">
+                    BOSNA NELES d.o.o. Lukavac
+                </h3>
 
-<h3>BOSNA NELES d.o.o. Lukavac</h3>
+                <p data-i18n="aboutP1">
+                    BOSNA NELES d.o.o. Lukavac bavi se poslovima izrade,
+                    reparacije, remonta i održavanja industrijskih reduktora
+                    i pogonske opreme.
+                </p>
 
-<p data-t="about1">
-BOSNA NELES d.o.o. pruža tehničke usluge u oblasti industrijskih reduktora, prenosnika snage i pogonske opreme. Naš rad usmjeren je na potrebe proizvodnih pogona u kojima su pouzdanost i kontinuitet rada od posebnog značaja.
-</p>
+                <p data-i18n="aboutP2">
+                    Naš rad usmjeren je na tehničku ispravnost, funkcionalnost
+                    i pouzdan rad mašinskih sklopova koji se koriste u
+                    industrijskim postrojenjima.
+                </p>
 
-<p data-t="about2">
-Naše aktivnosti obuhvataju izradu, reparaciju, remont i održavanje industrijskih reduktora, kao i pronalaženje odgovarajućih rješenja za različite pogonske sisteme. Svakom zadatku pristupamo u skladu s tehničkim zahtjevima i stanjem opreme.
-</p>
+                <p data-i18n="aboutP3">
+                    Pored radova na reduktorima i pogonskoj opremi, obavljamo
+                    i mašinsku obradu dijelova na glodalicama i strugovima,
+                    prema tehničkoj dokumentaciji i zahtjevima kupaca.
+                </p>
 
-<p data-t="about3">
-Posebnu pažnju posvećujemo preciznosti, kvalitetu izvedenih radova, pravilnom odabiru komponenti i funkcionalnosti opreme nakon završetka radova.
-</p>
+                <p data-i18n="aboutP4">
+                    Cilj nam je ponuditi praktična tehnička rješenja,
+                    kvalitetnu obradu i odgovoran pristup svakom radnom zadatku.
+                </p>
 
-<p data-t="about4">
-Naš cilj je unaprijediti pouzdanost pogonskih sistema, produžiti radni vijek opreme i smanjiti rizik od neplaniranih zastoja u proizvodnji.
-</p>
-
-<p data-t="about5">
-Vjerujemo u otvorenu komunikaciju, razmjenu tehničkih informacija i jasno definisanje obima posla, rokova i potreba svakog projekta.
-</p>
-
-</div>
-</div>
-</div>
+            </div>
+        </div>
+    </div>
 </section>
 
-<!-- USLUGE -->
+<section class="services" id="services">
+    <div class="container">
 
-<section id="services">
-<div class="container">
+        <div class="section-title">
+            <h2 data-i18n="servicesTitle">Naše usluge</h2>
+            <p data-i18n="servicesIntro">
+                Nudimo usluge iz oblasti industrijske mehanike,
+                remonta, održavanja i mašinske obrade.
+            </p>
+        </div>
 
-<div class="section-title">
-<h2 data-t="servicesTitle">NAŠE USLUGE</h2>
-<div class="orange-line"></div>
-<p data-t="servicesIntro">
-Tehnička podrška za industrijske reduktore i pogonske sisteme – od pregleda i procjene do popravke i održavanja.
-</p>
-</div>
+        <div class="service-grid">
 
-<div class="services-grid">
+            <div class="service-card">
+                <div class="service-number">01</div>
+                <h3 data-i18n="service1Title">Izrada industrijskih reduktora</h3>
+                <p data-i18n="service1Text">
+                    Izrada i prilagođavanje elemenata industrijskih reduktora
+                    i pogonskih sklopova prema tehničkoj dokumentaciji
+                    i konkretnim potrebama postrojenja.
+                </p>
+            </div>
 
-<div class="service-card">
-<div class="service-number">01</div>
-<h3 data-t="s1Title">Izrada reduktora</h3>
-<p data-t="s1Text">
-Izrada i prilagođavanje industrijskih reduktora prema tehničkim zahtjevima, namjeni i potrebama konkretnog pogonskog sistema. Rješenja se razmatraju u skladu s radnim uslovima i dostupnom dokumentacijom.
-</p>
-</div>
+            <div class="service-card">
+                <div class="service-number">02</div>
+                <h3 data-i18n="service2Title">Reparacija reduktora</h3>
+                <p data-i18n="service2Text">
+                    Pregled, dijagnostika i reparacija istrošenih ili
+                    oštećenih dijelova reduktora, uz procjenu potrebnih
+                    zahvata i zamjene komponenti.
+                </p>
+            </div>
 
-<div class="service-card">
-<div class="service-number">02</div>
-<h3 data-t="s2Title">Reparacija reduktora</h3>
-<p data-t="s2Text">
-Reparacija oštećenih i istrošenih dijelova, vraćanje funkcionalnosti opreme i produženje njenog radnog vijeka. Obim radova određuje se nakon pregleda stanja komponenti.
-</p>
-</div>
+            <div class="service-card">
+                <div class="service-number">03</div>
+                <h3 data-i18n="service3Title">Remont i održavanje</h3>
+                <p data-i18n="service3Text">
+                    Demontaža, pregled, servisiranje i ponovno sastavljanje
+                    mašinskih sklopova radi održavanja njihove funkcionalnosti
+                    i pouzdanosti u radu.
+                </p>
+            </div>
 
-<div class="service-card">
-<div class="service-number">03</div>
-<h3 data-t="s3Title">Remont reduktora</h3>
-<p data-t="s3Text">
-Demontaža, pregled, čišćenje, zamjena dotrajalih komponenti, ponovno sklapanje i kontrola tehničkog stanja reduktora u skladu s dogovorenim obimom radova.
-</p>
-</div>
+            <div class="service-card">
+                <div class="service-number">04</div>
+                <h3 data-i18n="service4Title">Pogonska oprema</h3>
+                <p data-i18n="service4Text">
+                    Radovi na pogonskim mehanizmima i pripadajućim
+                    mašinskim komponentama koje se koriste u industrijskim
+                    sistemima i proizvodnim postrojenjima.
+                </p>
+            </div>
 
-<div class="service-card">
-<div class="service-number">04</div>
-<h3 data-t="s4Title">Održavanje</h3>
-<p data-t="s4Text">
-Tehničko održavanje pogonske opreme radi smanjenja mogućnosti kvarova i povećanja pouzdanosti postrojenja. Redovno održavanje doprinosi boljoj kontroli stanja opreme.
-</p>
-</div>
+            <div class="service-card">
+                <div class="service-number">05</div>
+                <h3 data-i18n="service5Title">Mašinska obrada – glodanje i tokarenje</h3>
+                <p data-i18n="service5Text">
+                    Mašinska obrada dijelova na glodalicama i strugovima.
+                    Usluge obuhvataju tokarenje, glodanje, obradu osovina,
+                    čahura, prirubnica i drugih mašinskih elemenata prema
+                    tehničkim crtežima i zadanim dimenzijama.
+                </p>
+            </div>
 
-<div class="service-card">
-<div class="service-number">05</div>
-<h3 data-t="s5Title">Mašinska obrada</h3>
-<p data-t="s5Text">
-Mašinska obrada i izrada dijelova prema tehničkim crtežima, mjerama i zahtjevima opreme. Pažnja se posvećuje dimenzionalnoj tačnosti i namjeni izrađenog dijela.
-</p>
-</div>
+            <div class="service-card">
+                <div class="service-number">06</div>
+                <h3 data-i18n="service6Title">Izrada i obrada mašinskih dijelova</h3>
+                <p data-i18n="service6Text">
+                    Izrada, dorada i prilagođavanje različitih mašinskih
+                    komponenti za potrebe industrijskih mašina,
+                    remontnih zahvata i proizvodnih sistema.
+                </p>
+            </div>
 
-<div class="service-card">
-<div class="service-number">06</div>
-<h3 data-t="s6Title">Tehnička rješenja</h3>
-<p data-t="s6Text">
-Pronalaženje rješenja za popravku, unapređenje i funkcionalnost industrijskih pogonskih sistema, uz uvažavanje tehničkih mogućnosti i potreba klijenta.
-</p>
-</div>
-
-</div>
-</div>
+        </div>
+    </div>
 </section>
 
-<!-- ZAŠTO MI -->
+<section id="advantages">
+    <div class="container">
 
-<section class="advantages" id="advantages">
-<div class="container">
+        <div class="section-title">
+            <h2 data-i18n="advantagesTitle">Zašto BOSNA NELES?</h2>
+            <p data-i18n="advantagesIntro">
+                Pristup zasnovan na tehničkom znanju, praktičnom radu
+                i razumijevanju industrijskih potreba.
+            </p>
+        </div>
 
-<div class="section-title">
-<h2 data-t="advantagesTitle">ZAŠTO ODABRATI NAS?</h2>
-<div class="orange-line"></div>
-<p data-t="advantagesIntro">
-Odgovoran pristup, tehnička posvećenost i razumijevanje potreba industrije.
-</p>
-</div>
+        <div class="advantages-grid">
 
-<div class="advantages-grid">
+            <div class="advantage">
+                <h3 data-i18n="adv1Title">Industrijska specijalizacija</h3>
+                <p data-i18n="adv1Text">
+                    Fokus na industrijske reduktore, pogonsku opremu
+                    i mašinske sklopove.
+                </p>
+            </div>
 
-<div class="advantage">
-<h3 data-t="a1Title">Tehnička stručnost</h3>
-<p data-t="a1Text">
-Fokusirani smo na industrijsku mehaniku, reduktore i prenosne sisteme. Tehničke zahtjeve pažljivo razmatramo kako bismo odabrali odgovarajući pristup.
-</p>
-</div>
+            <div class="advantage">
+                <h3 data-i18n="adv2Title">Raznovrsne usluge</h3>
+                <p data-i18n="adv2Text">
+                    Kombinacija remonta, reparacije, održavanja
+                    i mašinske obrade.
+                </p>
+            </div>
 
-<div class="advantage">
-<h3 data-t="a2Title">Pouzdanost</h3>
-<p data-t="a2Text">
-Svakom zadatku pristupamo pažljivo, s naglaskom na funkcionalnost opreme i odgovorno izvršenje dogovorenih radova.
-</p>
-</div>
+            <div class="advantage">
+                <h3 data-i18n="adv3Title">Tehnički pristup</h3>
+                <p data-i18n="adv3Text">
+                    Rad prema tehničkoj dokumentaciji, dimenzijama
+                    i konkretnim zahtjevima zadatka.
+                </p>
+            </div>
 
-<div class="advantage">
-<h3 data-t="a3Title">Rješenja po mjeri</h3>
-<p data-t="a3Text">
-Rad prilagođavamo tehničkim zahtjevima konkretnog postrojenja, postojećem sistemu i uslovima eksploatacije.
-</p>
-</div>
+            <div class="advantage">
+                <h3 data-i18n="adv4Title">Praktična rješenja</h3>
+                <p data-i18n="adv4Text">
+                    Usmjerenost na funkcionalnost i potrebe
+                    industrijskih sistema.
+                </p>
+            </div>
 
-<div class="advantage">
-<h3 data-t="a4Title">Jasna komunikacija</h3>
-<p data-t="a4Text">
-Njegujemo direktnu komunikaciju o stanju opreme, potrebnim radovima i očekivanjima te nastojimo pružiti razumljive tehničke informacije.
-</p>
-</div>
+            <div class="advantage">
+                <h3 data-i18n="adv5Title">Mašinska obrada</h3>
+                <p data-i18n="adv5Text">
+                    Mogućnost obrade različitih mašinskih dijelova
+                    na glodalicama i strugovima.
+                </p>
+            </div>
 
-<div class="advantage">
-<h3 data-t="a5Title">Dugotrajnost opreme</h3>
-<p data-t="a5Text">
-Prilikom popravke i održavanja pažnju usmjeravamo na pouzdan rad i produženje upotrebnog vijeka industrijske opreme.
-</p>
-</div>
+            <div class="advantage">
+                <h3 data-i18n="adv6Title">Odgovoran odnos</h3>
+                <p data-i18n="adv6Text">
+                    Pažnja prema zahtjevima kupaca i tehničkim
+                    detaljima svakog posla.
+                </p>
+            </div>
 
-<div class="advantage">
-<h3 data-t="a6Title">Industrijska orijentacija</h3>
-<p data-t="a6Text">
-Razumijemo koliko je kontinuitet proizvodnje važan i koliko zastoji mogu uticati na rad postrojenja. Zato svakom zadatku pristupamo praktično i odgovorno.
-</p>
-</div>
-
-</div>
-</div>
+        </div>
+    </div>
 </section>
 
-<!-- REFERENCE -->
+<section class="references" id="references">
+    <div class="container">
 
-<section id="references">
-<div class="container">
+        <div class="section-title">
+            <h2 data-i18n="referencesTitle">Industrijsko okruženje i reference</h2>
+            <p data-i18n="referencesIntro">
+                Lukavac i okolina imaju dugu industrijsku tradiciju
+                i značajne proizvodne sisteme.
+            </p>
+        </div>
 
-<div class="section-title">
-<h2 data-t="referencesTitle">REFERENCE I INDUSTRIJSKO OKRUŽENJE</h2>
-<div class="orange-line"></div>
-<p data-t="referencesIntro">
-Lukavac i okolni region imaju razvijeno industrijsko okruženje u kojem su pouzdana pogonska i mašinska oprema od velikog značaja.
-</p>
-</div>
+        <div class="reference-grid">
 
-<div class="reference-list">
-<div class="reference-item">Cementara Lukavac</div>
-<div class="reference-item">Koksara Lukavac</div>
-<div class="reference-item">Rudnik Šikulje Lukavac</div>
-</div>
+            <div class="reference-item">
+                <h3>Cementara Lukavac</h3>
+                <p data-i18n="referenceText">
+                    Industrijsko okruženje i proizvodni sistemi.
+                </p>
+            </div>
 
-<p data-t="referencesNote" style="text-align:center;max-width:850px;margin:25px auto 0">
-Navedeni nazivi predstavljaju dio industrijskog okruženja i područja djelovanja. Njihovo navođenje samo po sebi ne potvrđuje poslovnu saradnju niti predstavlja formalnu preporuku.
-</p>
+            <div class="reference-item">
+                <h3>Koksara Lukavac</h3>
+                <p data-i18n="referenceText">
+                    Industrijsko okruženje i proizvodni sistemi.
+                </p>
+            </div>
 
-</div>
+            <div class="reference-item">
+                <h3>Rudnik Šikulje Lukavac</h3>
+                <p data-i18n="referenceText">
+                    Industrijsko okruženje i proizvodni sistemi.
+                </p>
+            </div>
+
+        </div>
+    </div>
 </section>
-
-<!-- GALERIJA -->
 
 <section id="gallery">
-<div class="container">
+    <div class="container">
 
-<div class="section-title">
-<h2 data-t="galleryTitle">GALERIJA</h2>
-<div class="orange-line"></div>
-<p data-t="galleryIntro">
-Pogledajte dio industrijske opreme, mašinskih radova i aktivnosti iz našeg poslovnog okruženja. Fotografije prikazuju primjere povezane s našom djelatnošću.
-</p>
-</div>
+        <div class="section-title">
+            <h2 data-i18n="galleryTitle">Galerija</h2>
+            <p data-i18n="galleryIntro">
+                Prikaz industrijske opreme, mašinskih elemenata
+                i radnog okruženja.
+            </p>
+        </div>
 
-<div class="gallery-grid">
-<img src="NILESS1.jpg" alt="Industrijski rad 1">
-<img src="NILESS2.jpg" alt="Industrijski rad 2">
-<img src="NILESS3.jpg" alt="Industrijski rad 3">
-<img src="NILESS4.jpg" alt="Industrijski rad 4">
-<img src="NILESS5.jpg" alt="Industrijski rad 5">
-<img src="NILESS6.jpg" alt="Industrijski rad 6">
-<img src="NILESS7.jpg" alt="Industrijski rad 7">
-<img src="NILESS8.jpg" alt="Industrijski rad 8">
-<img src="NILESS9.jpg" alt="Industrijski rad 9">
-<img src="NILESS10.jpg" alt="Industrijski rad 10">
-</div>
+        <div class="gallery-grid">
+            <img src="NILESS3.jpg" alt="Industrijska oprema 1">
+            <img src="NILESS4.jpg" alt="Industrijska oprema 2">
+            <img src="NILESS5.jpg" alt="Industrijska oprema 3">
+            <img src="NILESS6.jpg" alt="Industrijska oprema 4">
+            <img src="NILESS7.jpg" alt="Industrijska oprema 5">
+            <img src="NILESS8.jpg" alt="Industrijska oprema 6">
+            <img src="NILESS9.jpg" alt="Industrijska oprema 7">
+            <img src="NILESS10.jpg" alt="Industrijska oprema 8">
+        </div>
 
-</div>
+    </div>
 </section>
 
-<!-- KONTAKT -->
+<section class="contact" id="contact">
+    <div class="container">
 
-<section id="contact">
-<div class="container">
+        <div class="section-title">
+            <h2 data-i18n="contactTitle">Kontaktirajte nas</h2>
+            <p data-i18n="contactIntro">
+                Za informacije o uslugama, tehničkim zahtjevima
+                i mogućnostima saradnje, obratite nam se.
+            </p>
+        </div>
 
-<div class="section-title">
-<h2 data-t="contactTitle">KONTAKT</h2>
-<div class="orange-line"></div>
-<p data-t="contactIntro">
-Kontaktirajte nas za dodatne informacije, tehničke upite i razgovor o mogućnostima saradnje. Rado ćemo razmotriti vaše potrebe i dostupnu tehničku dokumentaciju.
-</p>
-</div>
+        <div class="contact-grid">
 
-<div class="contact-grid">
+            <div class="contact-info">
+                <h3 data-i18n="contactDetails">Kontakt podaci</h3>
 
-<div class="contact-info">
+                <p>
+                    <strong data-i18n="companyLabel">Firma:</strong>
+                    BOSNA NELES d.o.o. Lukavac
+                </p>
 
-<h3>BOSNA NELES d.o.o.</h3>
+                <p>
+                    <strong data-i18n="addressLabel">Adresa:</strong>
+                    Prva rudarska bb, Lukavac, Bosna i Hercegovina
+                </p>
 
-<p>
-<strong data-t="addressLabel">Adresa:</strong><br>
-Prva rudarska bb, Lukavac<br>
-Bosna i Hercegovina
-</p>
+                <p>
+                    <strong data-i18n="emailLabel">E-mail:</strong>
+                    <a href="mailto:info@bosna-nelss.com">
+                        info@bosna-nelss.com
+                    </a>
+                </p>
 
-<p>
-<strong data-t="activityLabel">Djelatnost:</strong><br>
-<span data-t="activityText">Izrada, reparacija, remont i održavanje industrijskih reduktora i pogonske opreme.</span>
-</p>
+                <p data-i18n="contactNote">
+                    Za upite možete navesti vrstu opreme, opis problema,
+                    potrebnu obradu ili priložiti tehničku dokumentaciju
+                    putem e-maila.
+                </p>
+            </div>
 
-<p>
-<strong>E-mail:</strong><br>
-<a href="mailto:info@bosna-nelss.com" style="color:var(--navy)">
-info@bosna-nelss.com
-</a>
-</p>
+            <div class="contact-form">
+                <h3 data-i18n="sendMessage">Pošaljite upit</h3>
 
-<p data-t="contactExtra">
-Za brži odgovor navedite vrstu opreme, opis problema i, ako je moguće, osnovne tehničke podatke ili fotografije.
-</p>
+                <form id="contactForm">
+                    <input type="text" id="formName" required
+                        placeholder="Vaše ime" data-i18n-placeholder="namePlaceholder">
 
-</div>
+                    <input type="email" id="formEmail" required
+                        placeholder="Vaša e-mail adresa" data-i18n-placeholder="emailPlaceholder">
 
-<form class="contact-form"
-action="mailto:info@bosna-nelss.com"
-method="post"
-enctype="text/plain">
+                    <input type="text" id="formSubject"
+                        placeholder="Predmet upita" data-i18n-placeholder="subjectPlaceholder">
 
-<h3 data-t="formTitle">Pošaljite upit</h3>
+                    <textarea id="formMessage" required
+                        placeholder="Opišite šta vam je potrebno..."
+                        data-i18n-placeholder="messagePlaceholder"></textarea>
 
-<input type="text" name="Ime" required
-data-ph="namePlaceholder"
-placeholder="Vaše ime i prezime">
+                    <button type="submit" class="btn" data-i18n="sendButton">
+                        Pošaljite poruku
+                    </button>
+                </form>
+            </div>
 
-<input type="email" name="Email" required
-data-ph="emailPlaceholder"
-placeholder="Vaša e-mail adresa">
-
-<input type="text" name="Predmet"
-data-ph="subjectPlaceholder"
-placeholder="Predmet upita">
-
-<textarea name="Poruka" required
-data-ph="messagePlaceholder"
-placeholder="Opišite vaš upit ili potrebe..."></textarea>
-
-<button type="submit" class="btn" data-t="sendButton">
-POŠALJI PORUKU
-</button>
-
-</form>
-
-</div>
-</div>
+        </div>
+    </div>
 </section>
+
+</main>
 
 <footer>
-<p>
-© 2026 <span>BOSNA NELES d.o.o.</span> Lukavac.
-<span data-t="rights">Sva prava zadržana.</span>
-</p>
+    <div class="container">
+        <p><strong>BOSNA NELES d.o.o. Lukavac</strong></p>
+        <p data-i18n="footerText">
+            Industrijski reduktori, pogonska oprema i mašinska obrada.
+        </p>
+        <p>© <span id="year"></span> BOSNA NELES d.o.o. <span data-i18n="rights">Sva prava zadržana.</span></p>
+    </div>
 </footer>
 
 <script>
 const translations = {
 
 bs: {
-navHome:"POČETNA",navAbout:"O NAMA",navServices:"USLUGE",navAdvantages:"PREDNOSTI",navReferences:"REFERENCE",navGallery:"GALERIJA",navContact:"KONTAKT",
-heroText:"Vaš pouzdan partner za izradu, reparaciju, remont i održavanje industrijskih reduktora i pogonske opreme. Pružamo praktična tehnička rješenja za pouzdan i efikasan rad industrijskih sistema.",
-heroButton:"KONTAKTIRAJTE NAS",
-aboutTitle:"O NAMA",aboutIntro:"Tehničko znanje, iskustvo i pouzdanost u industrijskom sektoru.",
-about1:"BOSNA NELES d.o.o. pruža tehničke usluge u oblasti industrijskih reduktora, prenosnika snage i pogonske opreme. Naš rad usmjeren je na potrebe proizvodnih pogona u kojima su pouzdanost i kontinuitet rada od posebnog značaja.",
-about2:"Naše aktivnosti obuhvataju izradu, reparaciju, remont i održavanje industrijskih reduktora, kao i pronalaženje odgovarajućih rješenja za različite pogonske sisteme. Svakom zadatku pristupamo u skladu s tehničkim zahtjevima i stanjem opreme.",
-about3:"Posebnu pažnju posvećujemo preciznosti, kvalitetu izvedenih radova, pravilnom odabiru komponenti i funkcionalnosti opreme nakon završetka radova.",
-about4:"Naš cilj je unaprijediti pouzdanost pogonskih sistema, produžiti radni vijek opreme i smanjiti rizik od neplaniranih zastoja u proizvodnji.",
-about5:"Vjerujemo u otvorenu komunikaciju, razmjenu tehničkih informacija i jasno definisanje obima posla, rokova i potreba svakog projekta.",
-servicesTitle:"NAŠE USLUGE",servicesIntro:"Tehnička podrška za industrijske reduktore i pogonske sisteme – od pregleda i procjene do popravke i održavanja.",
-s1Title:"Izrada reduktora",s1Text:"Izrada i prilagođavanje industrijskih reduktora prema tehničkim zahtjevima, namjeni i potrebama konkretnog pogonskog sistema. Rješenja se razmatraju u skladu s radnim uslovima i dostupnom dokumentacijom.",
-s2Title:"Reparacija reduktora",s2Text:"Reparacija oštećenih i istrošenih dijelova, vraćanje funkcionalnosti opreme i produženje njenog radnog vijeka. Obim radova određuje se nakon pregleda stanja komponenti.",
-s3Title:"Remont reduktora",s3Text:"Demontaža, pregled, čišćenje, zamjena dotrajalih komponenti, ponovno sklapanje i kontrola tehničkog stanja reduktora u skladu s dogovorenim obimom radova.",
-s4Title:"Održavanje",s4Text:"Tehničko održavanje pogonske opreme radi smanjenja mogućnosti kvarova i povećanja pouzdanosti postrojenja. Redovno održavanje doprinosi boljoj kontroli stanja opreme.",
-s5Title:"Mašinska obrada",s5Text:"Mašinska obrada i izrada dijelova prema tehničkim crtežima, mjerama i zahtjevima opreme. Pažnja se posvećuje dimenzionalnoj tačnosti i namjeni izrađenog dijela.",
-s6Title:"Tehnička rješenja",s6Text:"Pronalaženje rješenja za popravku, unapređenje i funkcionalnost industrijskih pogonskih sistema, uz uvažavanje tehničkih mogućnosti i potreba klijenta.",
-advantagesTitle:"ZAŠTO ODABRATI NAS?",advantagesIntro:"Odgovoran pristup, tehnička posvećenost i razumijevanje potreba industrije.",
-a1Title:"Tehnička stručnost",a1Text:"Fokusirani smo na industrijsku mehaniku, reduktore i prenosne sisteme. Tehničke zahtjeve pažljivo razmatramo kako bismo odabrali odgovarajući pristup.",
-a2Title:"Pouzdanost",a2Text:"Svakom zadatku pristupamo pažljivo, s naglaskom na funkcionalnost opreme i odgovorno izvršenje dogovorenih radova.",
-a3Title:"Rješenja po mjeri",a3Text:"Rad prilagođavamo tehničkim zahtjevima konkretnog postrojenja, postojećem sistemu i uslovima eksploatacije.",
-a4Title:"Jasna komunikacija",a4Text:"Njegujemo direktnu komunikaciju o stanju opreme, potrebnim radovima i očekivanjima te nastojimo pružiti razumljive tehničke informacije.",
-a5Title:"Dugotrajnost opreme",a5Text:"Prilikom popravke i održavanja pažnju usmjeravamo na pouzdan rad i produženje upotrebnog vijeka industrijske opreme.",
-a6Title:"Industrijska orijentacija",a6Text:"Razumijemo koliko je kontinuitet proizvodnje važan i koliko zastoji mogu uticati na rad postrojenja. Zato svakom zadatku pristupamo praktično i odgovorno.",
-referencesTitle:"REFERENCE I INDUSTRIJSKO OKRUŽENJE",referencesIntro:"Lukavac i okolni region imaju razvijeno industrijsko okruženje u kojem su pouzdana pogonska i mašinska oprema od velikog značaja.",referencesNote:"Navedeni nazivi predstavljaju dio industrijskog okruženja i područja djelovanja. Njihovo navođenje samo po sebi ne potvrđuje poslovnu saradnju niti predstavlja formalnu preporuku.",
-galleryTitle:"GALERIJA",galleryIntro:"Pogledajte dio industrijske opreme, mašinskih radova i aktivnosti iz našeg poslovnog okruženja. Fotografije prikazuju primjere povezane s našom djelatnošću.",
-contactTitle:"KONTAKT",contactIntro:"Kontaktirajte nas za dodatne informacije, tehničke upite i razgovor o mogućnostima saradnje. Rado ćemo razmotriti vaše potrebe i dostupnu tehničku dokumentaciju.",
-addressLabel:"Adresa:",activityLabel:"Djelatnost:",activityText:"Izrada, reparacija, remont i održavanje industrijskih reduktora i pogonske opreme.",
-contactExtra:"Za brži odgovor navedite vrstu opreme, opis problema i, ako je moguće, osnovne tehničke podatke ili fotografije.",
-formTitle:"Pošaljite upit",namePlaceholder:"Vaše ime i prezime",emailPlaceholder:"Vaša e-mail adresa",subjectPlaceholder:"Predmet upita",messagePlaceholder:"Opišite vaš upit ili potrebe...",sendButton:"POŠALJI PORUKU",rights:"Sva prava zadržana."
+    navHome:"Početna", navAbout:"O nama", navServices:"Usluge",
+    navReferences:"Reference", navGallery:"Galerija", navContact:"Kontakt",
+
+    heroTitle:'Pouzdana rješenja za <span>industrijske pogone</span>',
+    heroText:"Izrada, reparacija, remont i održavanje industrijskih reduktora, pogonske opreme i mašinskih elemenata.",
+    heroButton:"Upoznajte naše usluge",
+
+    aboutTitle:"O nama",
+    aboutIntro:"BOSNA NELES d.o.o. Lukavac – tehnička rješenja za industriju.",
+    aboutHeading:"BOSNA NELES d.o.o. Lukavac",
+    aboutP1:"BOSNA NELES d.o.o. Lukavac bavi se poslovima izrade, reparacije, remonta i održavanja industrijskih reduktora i pogonske opreme.",
+    aboutP2:"Naš rad usmjeren je na tehničku ispravnost, funkcionalnost i pouzdan rad mašinskih sklopova koji se koriste u industrijskim postrojenjima.",
+    aboutP3:"Pored radova na reduktorima i pogonskoj opremi, obavljamo i mašinsku obradu dijelova na glodalicama i strugovima, prema tehničkoj dokumentaciji i zahtjevima kupaca.",
+    aboutP4:"Cilj nam je ponuditi praktična tehnička rješenja, kvalitetnu obradu i odgovoran pristup svakom radnom zadatku.",
+
+    servicesTitle:"Naše usluge",
+    servicesIntro:"Nudimo usluge iz oblasti industrijske mehanike, remonta, održavanja i mašinske obrade.",
+
+    service1Title:"Izrada industrijskih reduktora",
+    service1Text:"Izrada i prilagođavanje elemenata industrijskih reduktora i pogonskih sklopova prema tehničkoj dokumentaciji i konkretnim potrebama postrojenja.",
+    service2Title:"Reparacija reduktora",
+    service2Text:"Pregled, dijagnostika i reparacija istrošenih ili oštećenih dijelova reduktora, uz procjenu potrebnih zahvata i zamjene komponenti.",
+    service3Title:"Remont i održavanje",
+    service3Text:"Demontaža, pregled, servisiranje i ponovno sastavljanje mašinskih sklopova radi održavanja njihove funkcionalnosti i pouzdanosti u radu.",
+    service4Title:"Pogonska oprema",
+    service4Text:"Radovi na pogonskim mehanizmima i pripadajućim mašinskim komponentama koje se koriste u industrijskim sistemima i proizvodnim postrojenjima.",
+    service5Title:"Mašinska obrada – glodanje i tokarenje",
+    service5Text:"Mašinska obrada dijelova na glodalicama i strugovima. Usluge obuhvataju tokarenje, glodanje, obradu osovina, čahura, prirubnica i drugih mašinskih elemenata prema tehničkim crtežima i zadanim dimenzijama.",
+    service6Title:"Izrada i obrada mašinskih dijelova",
+    service6Text:"Izrada, dorada i prilagođavanje različitih mašinskih komponenti za potrebe industrijskih mašina, remontnih zahvata i proizvodnih sistema.",
+
+    advantagesTitle:"Zašto BOSNA NELES?",
+    advantagesIntro:"Pristup zasnovan na tehničkom znanju, praktičnom radu i razumijevanju industrijskih potreba.",
+    adv1Title:"Industrijska specijalizacija",
+    adv1Text:"Fokus na industrijske reduktore, pogonsku opremu i mašinske sklopove.",
+    adv2Title:"Raznovrsne usluge",
+    adv2Text:"Kombinacija remonta, reparacije, održavanja i mašinske obrade.",
+    adv3Title:"Tehnički pristup",
+    adv3Text:"Rad prema tehničkoj dokumentaciji, dimenzijama i konkretnim zahtjevima zadatka.",
+    adv4Title:"Praktična rješenja",
+    adv4Text:"Usmjerenost na funkcionalnost i potrebe industrijskih sistema.",
+    adv5Title:"Mašinska obrada",
+    adv5Text:"Mogućnost obrade različitih mašinskih dijelova na glodalicama i strugovima.",
+    adv6Title:"Odgovoran odnos",
+    adv6Text:"Pažnja prema zahtjevima kupaca i tehničkim detaljima svakog posla.",
+
+    referencesTitle:"Industrijsko okruženje i reference",
+    referencesIntro:"Lukavac i okolina imaju dugu industrijsku tradiciju i značajne proizvodne sisteme.",
+    referenceText:"Industrijsko okruženje i proizvodni sistemi.",
+
+    galleryTitle:"Galerija",
+    galleryIntro:"Prikaz industrijske opreme, mašinskih elemenata i radnog okruženja.",
+
+    contactTitle:"Kontaktirajte nas",
+    contactIntro:"Za informacije o uslugama, tehničkim zahtjevima i mogućnostima saradnje, obratite nam se.",
+    contactDetails:"Kontakt podaci",
+    companyLabel:"Firma:",
+    addressLabel:"Adresa:",
+    emailLabel:"E-mail:",
+    contactNote:"Za upite možete navesti vrstu opreme, opis problema, potrebnu obradu ili priložiti tehničku dokumentaciju putem e-maila.",
+    sendMessage:"Pošaljite upit",
+    namePlaceholder:"Vaše ime",
+    emailPlaceholder:"Vaša e-mail adresa",
+    subjectPlaceholder:"Predmet upita",
+    messagePlaceholder:"Opišite šta vam je potrebno...",
+    sendButton:"Pošaljite poruku",
+    footerText:"Industrijski reduktori, pogonska oprema i mašinska obrada.",
+    rights:"Sva prava zadržana."
 },
 
 en: {
-navHome:"HOME",navAbout:"ABOUT US",navServices:"SERVICES",navAdvantages:"WHY US",navReferences:"INDUSTRY",navGallery:"GALLERY",navContact:"CONTACT",
-heroText:"Your reliable partner for the manufacture, repair, overhaul and maintenance of industrial gearboxes and drive equipment. We provide practical technical solutions that support reliable and efficient industrial operations.",
-heroButton:"CONTACT US",
-aboutTitle:"ABOUT US",aboutIntro:"Technical knowledge, experience and reliability in the industrial sector.",
-about1:"BOSNA NELES d.o.o. provides technical services in the field of industrial gearboxes, power transmission systems and drive equipment. Our work focuses on the needs of production facilities where reliability and operational continuity are essential.",
-about2:"Our activities include the manufacture, repair, refurbishment and maintenance of industrial gearboxes, as well as identifying suitable solutions for different drive systems. Each task is approached according to the technical requirements and condition of the equipment.",
-about3:"We pay particular attention to precision, workmanship, the appropriate selection of components and the functionality of equipment after the work has been completed.",
-about4:"Our goal is to help customers improve the reliability of their drive systems, extend equipment service life and reduce the risk of unplanned production downtime.",
-about5:"We believe in open communication, the exchange of technical information and a clear agreement on the scope of work, deadlines and project requirements.",
-servicesTitle:"OUR SERVICES",servicesIntro:"Technical support for industrial gearboxes and drive systems – from inspection and assessment to repair and maintenance.",
-s1Title:"Gearbox Manufacturing",s1Text:"Manufacture and adaptation of industrial gearboxes according to technical specifications, intended applications and the requirements of each drive system. Solutions are considered in relation to operating conditions and available documentation.",
-s2Title:"Gearbox Repair",s2Text:"Repair of damaged and worn components, restoration of equipment functionality and extension of service life. The scope of repair is determined after inspection and assessment of component condition.",
-s3Title:"Gearbox Overhaul",s3Text:"Disassembly, inspection, cleaning, replacement of worn components, reassembly and assessment of gearbox condition according to the agreed scope of work.",
-s4Title:"Maintenance",s4Text:"Technical maintenance of drive equipment to reduce the likelihood of failures and improve the reliability of industrial facilities. Regular maintenance supports better monitoring of equipment condition.",
-s5Title:"Machining",s5Text:"Machining and manufacture of parts according to technical drawings, dimensions and equipment requirements. Attention is paid to dimensional accuracy and the intended function of each component.",
-s6Title:"Technical Solutions",s6Text:"Identifying suitable solutions for the repair, improvement and functionality of industrial drive systems, taking into account technical possibilities and customer requirements.",
-advantagesTitle:"WHY CHOOSE US?",advantagesIntro:"A responsible approach, technical commitment and an understanding of industrial requirements.",
-a1Title:"Technical Expertise",a1Text:"Our focus is on industrial mechanics, gearboxes and transmission systems. We carefully consider technical requirements to determine an appropriate approach.",
-a2Title:"Reliability",a2Text:"We approach every task carefully, focusing on equipment functionality and the responsible completion of agreed work.",
-a3Title:"Tailored Solutions",a3Text:"We adapt our work to the technical requirements of each facility, the existing system and its operating conditions.",
-a4Title:"Clear Communication",a4Text:"We encourage direct communication about equipment condition, required work and expectations, and aim to provide clear technical information.",
-a5Title:"Equipment Longevity",a5Text:"During repair and maintenance, we focus on reliable operation and extending the useful life of industrial equipment.",
-a6Title:"Industrial Focus",a6Text:"We understand the importance of production continuity and the impact downtime can have on a facility. That is why we approach every task practically and responsibly.",
-referencesTitle:"INDUSTRIAL ENVIRONMENT",referencesIntro:"Lukavac and the surrounding region have a strong industrial background, where reliable drive and mechanical equipment play an important role.",referencesNote:"The names listed represent part of the industrial environment and area of activity. Their inclusion does not, by itself, confirm a business relationship or constitute a formal endorsement.",
-galleryTitle:"GALLERY",galleryIntro:"Explore examples of industrial equipment, machining work and activities from our business environment. The photographs show examples related to our field of activity.",
-contactTitle:"CONTACT",contactIntro:"Contact us for further information, technical enquiries and discussions about potential cooperation. We will be pleased to review your requirements and available technical documentation.",
-addressLabel:"Address:",activityLabel:"Activity:",activityText:"Manufacture, repair, overhaul and maintenance of industrial gearboxes and drive equipment.",
-contactExtra:"To help us respond efficiently, please include the equipment type, a description of the issue and, if possible, basic technical data or photographs.",
-formTitle:"Send an Enquiry",namePlaceholder:"Your full name",emailPlaceholder:"Your email address",subjectPlaceholder:"Enquiry subject",messagePlaceholder:"Describe your enquiry or requirements...",sendButton:"SEND MESSAGE",rights:"All rights reserved."
+    navHome:"Home", navAbout:"About us", navServices:"Services",
+    navReferences:"References", navGallery:"Gallery", navContact:"Contact",
+
+    heroTitle:'Reliable solutions for <span>industrial facilities</span>',
+    heroText:"Manufacturing, repair, overhaul and maintenance of industrial gearboxes, drive equipment and mechanical components.",
+    heroButton:"Explore our services",
+
+    aboutTitle:"About us",
+    aboutIntro:"BOSNA NELES d.o.o. Lukavac – technical solutions for industry.",
+    aboutHeading:"BOSNA NELES d.o.o. Lukavac",
+    aboutP1:"BOSNA NELES d.o.o. Lukavac provides manufacturing, repair, overhaul and maintenance services for industrial gearboxes and drive equipment.",
+    aboutP2:"Our work focuses on the technical condition, functionality and reliable operation of mechanical assemblies used in industrial facilities.",
+    aboutP3:"In addition to gearbox and drive equipment services, we provide machining of components using milling machines and lathes, according to technical documentation and customer requirements.",
+    aboutP4:"Our aim is to provide practical technical solutions, quality machining and a responsible approach to every task.",
+
+    servicesTitle:"Our services",
+    servicesIntro:"We provide services in industrial mechanics, overhauling, maintenance and machining.",
+
+    service1Title:"Industrial gearbox manufacturing",
+    service1Text:"Manufacturing and adaptation of industrial gearbox components and drive assemblies according to technical documentation and the specific needs of industrial facilities.",
+    service2Title:"Gearbox repair",
+    service2Text:"Inspection, diagnostics and repair of worn or damaged gearbox components, including assessment of the required work and replacement parts.",
+    service3Title:"Overhaul and maintenance",
+    service3Text:"Disassembly, inspection, servicing and reassembly of mechanical assemblies to maintain their functionality and operational reliability.",
+    service4Title:"Drive equipment",
+    service4Text:"Work on drive mechanisms and related mechanical components used in industrial systems and production facilities.",
+    service5Title:"Machining – milling and turning",
+    service5Text:"Machining of components using milling machines and lathes. Services include turning, milling and machining of shafts, bushings, flanges and other mechanical components according to technical drawings and specified dimensions.",
+    service6Title:"Manufacturing and machining of mechanical parts",
+    service6Text:"Manufacturing, finishing and adaptation of various mechanical components for industrial machinery, overhaul work and production systems.",
+
+    advantagesTitle:"Why BOSNA NELES?",
+    advantagesIntro:"An approach based on technical knowledge, practical work and an understanding of industrial requirements.",
+    adv1Title:"Industrial specialisation",
+    adv1Text:"Focus on industrial gearboxes, drive equipment and mechanical assemblies.",
+    adv2Title:"A range of services",
+    adv2Text:"A combination of overhauling, repair, maintenance and machining.",
+    adv3Title:"Technical approach",
+    adv3Text:"Work based on technical documentation, dimensions and specific job requirements.",
+    adv4Title:"Practical solutions",
+    adv4Text:"A focus on functionality and the needs of industrial systems.",
+    adv5Title:"Machining",
+    adv5Text:"Machining of various mechanical components using milling machines and lathes.",
+    adv6Title:"Responsible approach",
+    adv6Text:"Attention to customer requirements and the technical details of every job.",
+
+    referencesTitle:"Industrial environment and references",
+    referencesIntro:"Lukavac and the surrounding area have a long industrial tradition and significant production facilities.",
+    referenceText:"Industrial environment and production facilities.",
+
+    galleryTitle:"Gallery",
+    galleryIntro:"A presentation of industrial equipment, mechanical components and the working environment.",
+
+    contactTitle:"Contact us",
+    contactIntro:"Contact us for information about our services, technical requirements and potential cooperation.",
+    contactDetails:"Contact details",
+    companyLabel:"Company:",
+    addressLabel:"Address:",
+    emailLabel:"Email:",
+    contactNote:"When contacting us, you can describe the equipment, explain the problem, specify the required machining or send technical documentation by email.",
+    sendMessage:"Send an enquiry",
+    namePlaceholder:"Your name",
+    emailPlaceholder:"Your email address",
+    subjectPlaceholder:"Enquiry subject",
+    messagePlaceholder:"Describe what you need...",
+    sendButton:"Send message",
+    footerText:"Industrial gearboxes, drive equipment and machining.",
+    rights:"All rights reserved."
 },
 
 de: {
-navHome:"STARTSEITE",navAbout:"ÜBER UNS",navServices:"LEISTUNGEN",navAdvantages:"IHRE VORTEILE",navReferences:"INDUSTRIE",navGallery:"GALERIE",navContact:"KONTAKT",
-heroText:"Ihr zuverlässiger Partner für die Herstellung, Reparatur, Überholung und Wartung von Industriegetrieben und Antriebstechnik. Wir bieten praxisorientierte technische Lösungen für einen zuverlässigen und effizienten Industriebetrieb.",
-heroButton:"KONTAKTIEREN SIE UNS",
-aboutTitle:"ÜBER UNS",aboutIntro:"Technisches Know-how, Erfahrung und Zuverlässigkeit im Industriesektor.",
-about1:"BOSNA NELES d.o.o. bietet technische Dienstleistungen im Bereich Industriegetriebe, Kraftübertragung und Antriebstechnik. Unsere Arbeit richtet sich an Produktionsbetriebe, in denen Zuverlässigkeit und Betriebskontinuität besonders wichtig sind.",
-about2:"Unser Leistungsspektrum umfasst die Herstellung, Reparatur, Instandsetzung und Wartung von Industriegetrieben sowie die Suche nach geeigneten Lösungen für unterschiedliche Antriebssysteme. Jede Aufgabe wird entsprechend den technischen Anforderungen und dem Zustand der Anlage betrachtet.",
-about3:"Besonderes Augenmerk legen wir auf Präzision, die Qualität der ausgeführten Arbeiten, die richtige Auswahl von Komponenten und die Funktionsfähigkeit der Anlagen nach Abschluss der Arbeiten.",
-about4:"Unser Ziel ist es, die Zuverlässigkeit von Antriebssystemen zu verbessern, die Lebensdauer der Anlagen zu verlängern und das Risiko ungeplanter Produktionsstillstände zu reduzieren.",
-about5:"Wir setzen auf offene Kommunikation, den Austausch technischer Informationen und klare Vereinbarungen über Leistungsumfang, Termine und Projektanforderungen.",
-servicesTitle:"UNSERE LEISTUNGEN",servicesIntro:"Technische Unterstützung für Industriegetriebe und Antriebssysteme – von der Prüfung und Bewertung bis zu Reparatur und Wartung.",
-s1Title:"Getriebeherstellung",s1Text:"Herstellung und Anpassung von Industriegetrieben nach technischen Spezifikationen, Einsatzzweck und Anforderungen des jeweiligen Antriebssystems. Die Lösungen werden unter Berücksichtigung der Betriebsbedingungen und vorhandenen Dokumentation geprüft.",
-s2Title:"Getriebereparatur",s2Text:"Reparatur beschädigter und verschlissener Bauteile, Wiederherstellung der Funktionsfähigkeit und Verlängerung der Lebensdauer. Der Reparaturumfang wird nach Prüfung und Bewertung der Komponenten festgelegt.",
-s3Title:"Getriebeüberholung",s3Text:"Demontage, Prüfung, Reinigung, Austausch verschlissener Komponenten, Wiedermontage und Kontrolle des technischen Zustands gemäß dem vereinbarten Leistungsumfang.",
-s4Title:"Wartung",s4Text:"Technische Wartung von Antriebsausrüstung zur Verringerung möglicher Ausfälle und zur Erhöhung der Zuverlässigkeit industrieller Anlagen. Regelmäßige Wartung ermöglicht eine bessere Zustandskontrolle.",
-s5Title:"Zerspanung",s5Text:"Mechanische Bearbeitung und Herstellung von Bauteilen nach technischen Zeichnungen, Maßen und Anlagenanforderungen. Besonderes Augenmerk gilt Maßgenauigkeit und Verwendungszweck.",
-s6Title:"Technische Lösungen",s6Text:"Entwicklung geeigneter Lösungen für Reparatur, Verbesserung und Funktion industrieller Antriebssysteme unter Berücksichtigung technischer Möglichkeiten und Kundenanforderungen.",
-advantagesTitle:"WARUM SOLLTEN SIE UNS WÄHLEN?",advantagesIntro:"Verantwortungsbewusstes Arbeiten, technisches Engagement und Verständnis für industrielle Anforderungen.",
-a1Title:"Technische Kompetenz",a1Text:"Unser Schwerpunkt liegt auf Industriemechanik, Getrieben und Kraftübertragungssystemen. Technische Anforderungen prüfen wir sorgfältig, um einen geeigneten Lösungsweg zu bestimmen.",
-a2Title:"Zuverlässigkeit",a2Text:"Wir bearbeiten jede Aufgabe sorgfältig und legen Wert auf die Funktionsfähigkeit der Anlagen sowie die verantwortungsvolle Ausführung vereinbarter Arbeiten.",
-a3Title:"Individuelle Lösungen",a3Text:"Wir passen unsere Arbeit an die technischen Anforderungen der jeweiligen Anlage, das bestehende System und die Betriebsbedingungen an.",
-a4Title:"Klare Kommunikation",a4Text:"Wir pflegen eine direkte Kommunikation über den Zustand der Anlagen, notwendige Arbeiten und Erwartungen und bemühen uns um verständliche technische Informationen.",
-a5Title:"Lange Lebensdauer",a5Text:"Bei Reparatur und Wartung konzentrieren wir uns auf zuverlässigen Betrieb und die Verlängerung der Nutzungsdauer industrieller Anlagen.",
-a6Title:"Industrieorientierung",a6Text:"Wir wissen, wie wichtig kontinuierliche Produktion ist und welche Auswirkungen Stillstände auf Anlagen haben können. Deshalb gehen wir jede Aufgabe praxisorientiert und verantwortungsbewusst an.",
-referencesTitle:"INDUSTRIELLES UMFELD",referencesIntro:"Lukavac und die umliegende Region verfügen über ein ausgeprägtes industrielles Umfeld, in dem zuverlässige Antriebs- und Maschinenausrüstung eine wichtige Rolle spielt.",referencesNote:"Die genannten Namen stehen beispielhaft für das industrielle Umfeld und das Tätigkeitsgebiet. Ihre Nennung bestätigt für sich genommen keine Geschäftsbeziehung und stellt keine formelle Empfehlung dar.",
-galleryTitle:"GALERIE",galleryIntro:"Sehen Sie Beispiele für Industrieausrüstung, mechanische Arbeiten und Aktivitäten aus unserem Geschäftsumfeld. Die Fotos zeigen Beispiele aus unserem Tätigkeitsbereich.",
-contactTitle:"KONTAKT",contactIntro:"Kontaktieren Sie uns für weitere Informationen, technische Anfragen und Gespräche über mögliche Zusammenarbeit. Gerne prüfen wir Ihre Anforderungen und vorhandenen technischen Unterlagen.",
-addressLabel:"Adresse:",activityLabel:"Tätigkeit:",activityText:"Herstellung, Reparatur, Überholung und Wartung von Industriegetrieben und Antriebsausrüstung.",
-contactExtra:"Damit wir Ihnen schneller antworten können, nennen Sie bitte den Anlagentyp, beschreiben Sie das Problem und fügen Sie nach Möglichkeit technische Daten oder Fotos hinzu.",
-formTitle:"Anfrage senden",namePlaceholder:"Vor- und Nachname",emailPlaceholder:"Ihre E-Mail-Adresse",subjectPlaceholder:"Betreff der Anfrage",messagePlaceholder:"Beschreiben Sie Ihre Anfrage oder Anforderungen...",sendButton:"NACHRICHT SENDEN",rights:"Alle Rechte vorbehalten."
+    navHome:"Startseite", navAbout:"Über uns", navServices:"Leistungen",
+    navReferences:"Referenzen", navGallery:"Galerie", navContact:"Kontakt",
+
+    heroTitle:'Zuverlässige Lösungen für <span>Industrieanlagen</span>',
+    heroText:"Herstellung, Reparatur, Überholung und Wartung von Industriegetrieben, Antriebstechnik und mechanischen Bauteilen.",
+    heroButton:"Unsere Leistungen entdecken",
+
+    aboutTitle:"Über uns",
+    aboutIntro:"BOSNA NELES d.o.o. Lukavac – technische Lösungen für die Industrie.",
+    aboutHeading:"BOSNA NELES d.o.o. Lukavac",
+    aboutP1:"BOSNA NELES d.o.o. Lukavac ist in der Herstellung, Reparatur, Überholung und Wartung von Industriegetrieben und Antriebstechnik tätig.",
+    aboutP2:"Unsere Arbeit konzentriert sich auf den technischen Zustand, die Funktionalität und den zuverlässigen Betrieb mechanischer Baugruppen in Industrieanlagen.",
+    aboutP3:"Neben Arbeiten an Getrieben und Antriebstechnik bieten wir auch die spanende Bearbeitung von Bauteilen auf Fräsmaschinen und Drehmaschinen nach technischen Unterlagen und Kundenanforderungen an.",
+    aboutP4:"Unser Ziel ist es, praktische technische Lösungen, eine sorgfältige Bearbeitung und einen verantwortungsvollen Umgang mit jeder Aufgabe zu bieten.",
+
+    servicesTitle:"Unsere Leistungen",
+    servicesIntro:"Wir bieten Dienstleistungen in den Bereichen Industriemechanik, Überholung, Wartung und spanende Bearbeitung.",
+
+    service1Title:"Herstellung von Industriegetrieben",
+    service1Text:"Herstellung und Anpassung von Komponenten für Industriegetriebe und Antriebseinheiten nach technischen Unterlagen und den konkreten Anforderungen der Anlage.",
+    service2Title:"Getriebereparatur",
+    service2Text:"Prüfung, Diagnose und Reparatur verschlissener oder beschädigter Getriebeteile sowie Bewertung notwendiger Arbeiten und Ersatzkomponenten.",
+    service3Title:"Überholung und Wartung",
+    service3Text:"Demontage, Prüfung, Instandsetzung und erneute Montage mechanischer Baugruppen zur Erhaltung ihrer Funktion und Betriebssicherheit.",
+    service4Title:"Antriebstechnik",
+    service4Text:"Arbeiten an Antriebsmechanismen und zugehörigen mechanischen Komponenten, die in industriellen Systemen und Produktionsanlagen eingesetzt werden.",
+    service5Title:"Spanende Bearbeitung – Fräsen und Drehen",
+    service5Text:"Bearbeitung von Bauteilen auf Fräsmaschinen und Drehmaschinen. Die Leistungen umfassen Drehen, Fräsen sowie die Bearbeitung von Wellen, Buchsen, Flanschen und anderen mechanischen Bauteilen nach technischen Zeichnungen und vorgegebenen Maßen.",
+    service6Title:"Herstellung und Bearbeitung mechanischer Teile",
+    service6Text:"Herstellung, Nachbearbeitung und Anpassung verschiedener mechanischer Komponenten für Industriemaschinen, Überholungsarbeiten und Produktionssysteme.",
+
+    advantagesTitle:"Warum BOSNA NELES?",
+    advantagesIntro:"Ein Ansatz, der auf technischem Wissen, praktischer Arbeit und dem Verständnis industrieller Anforderungen basiert.",
+    adv1Title:"Industrielle Spezialisierung",
+    adv1Text:"Schwerpunkt auf Industriegetrieben, Antriebstechnik und mechanischen Baugruppen.",
+    adv2Title:"Vielfältige Leistungen",
+    adv2Text:"Eine Kombination aus Überholung, Reparatur, Wartung und spanender Bearbeitung.",
+    adv3Title:"Technischer Ansatz",
+    adv3Text:"Arbeiten nach technischen Unterlagen, Maßen und konkreten Aufgabenanforderungen.",
+    adv4Title:"Praktische Lösungen",
+    adv4Text:"Ausrichtung auf die Funktionalität und die Anforderungen industrieller Systeme.",
+    adv5Title:"Spanende Bearbeitung",
+    adv5Text:"Bearbeitung verschiedener mechanischer Teile auf Fräsmaschinen und Drehmaschinen.",
+    adv6Title:"Verantwortungsbewusstes Arbeiten",
+    adv6Text:"Berücksichtigung der Kundenanforderungen und technischen Details jeder Aufgabe.",
+
+    referencesTitle:"Industrielles Umfeld und Referenzen",
+    referencesIntro:"Lukavac und Umgebung verfügen über eine lange Industrietradition und bedeutende Produktionsanlagen.",
+    referenceText:"Industrielles Umfeld und Produktionsanlagen.",
+
+    galleryTitle:"Galerie",
+    galleryIntro:"Einblicke in Industrieausrüstung, mechanische Bauteile und Arbeitsumgebungen.",
+
+    contactTitle:"Kontaktieren Sie uns",
+    contactIntro:"Kontaktieren Sie uns für Informationen zu unseren Leistungen, technischen Anforderungen und Kooperationsmöglichkeiten.",
+    contactDetails:"Kontaktdaten",
+    companyLabel:"Unternehmen:",
+    addressLabel:"Adresse:",
+    emailLabel:"E-Mail:",
+    contactNote:"Bei Ihrer Anfrage können Sie die Art der Anlage, die Beschreibung des Problems und die gewünschte Bearbeitung angeben oder technische Unterlagen per E-Mail senden.",
+    sendMessage:"Anfrage senden",
+    namePlaceholder:"Ihr Name",
+    emailPlaceholder:"Ihre E-Mail-Adresse",
+    subjectPlaceholder:"Betreff",
+    messagePlaceholder:"Beschreiben Sie, was Sie benötigen...",
+    sendButton:"Nachricht senden",
+    footerText:"Industriegetriebe, Antriebstechnik und spanende Bearbeitung.",
+    rights:"Alle Rechte vorbehalten."
 },
 
 it: {
-navHome:"HOME",navAbout:"CHI SIAMO",navServices:"SERVIZI",navAdvantages:"PERCHÉ NOI",navReferences:"SETTORE",navGallery:"GALLERIA",navContact:"CONTATTI",
-heroText:"Il vostro partner affidabile per la produzione, riparazione, revisione e manutenzione di riduttori industriali e apparecchiature di trasmissione. Offriamo soluzioni tecniche pratiche per un funzionamento industriale affidabile ed efficiente.",
-heroButton:"CONTATTACI",
-aboutTitle:"CHI SIAMO",aboutIntro:"Competenze tecniche, esperienza e affidabilità nel settore industriale.",
-about1:"BOSNA NELES d.o.o. offre servizi tecnici nel campo dei riduttori industriali, dei sistemi di trasmissione di potenza e delle apparecchiature di azionamento. Il nostro lavoro è rivolto alle esigenze degli impianti produttivi, dove affidabilità e continuità operativa sono fondamentali.",
-about2:"Le nostre attività comprendono la produzione, riparazione, revisione e manutenzione di riduttori industriali, oltre alla ricerca di soluzioni adeguate per diversi sistemi di azionamento. Ogni intervento viene valutato in base ai requisiti tecnici e alle condizioni delle apparecchiature.",
-about3:"Prestiamo particolare attenzione alla precisione, alla qualità dei lavori, alla corretta scelta dei componenti e alla funzionalità delle apparecchiature dopo il completamento degli interventi.",
-about4:"Il nostro obiettivo è migliorare l'affidabilità dei sistemi di trasmissione, prolungare la vita utile delle apparecchiature e ridurre il rischio di fermi di produzione non programmati.",
-about5:"Crediamo nella comunicazione aperta, nello scambio di informazioni tecniche e nella definizione chiara delle attività, delle scadenze e delle esigenze di ogni progetto.",
-servicesTitle:"I NOSTRI SERVIZI",servicesIntro:"Supporto tecnico per riduttori industriali e sistemi di trasmissione: dall'ispezione e valutazione alla riparazione e manutenzione.",
-s1Title:"Produzione di riduttori",s1Text:"Produzione e adattamento di riduttori industriali in base alle specifiche tecniche, all'applicazione e alle esigenze del sistema di azionamento. Le soluzioni vengono valutate considerando le condizioni operative e la documentazione disponibile.",
-s2Title:"Riparazione di riduttori",s2Text:"Riparazione di componenti danneggiati o usurati, ripristino della funzionalità e prolungamento della vita utile delle apparecchiature. L'entità dell'intervento viene stabilita dopo l'ispezione dei componenti.",
-s3Title:"Revisione di riduttori",s3Text:"Smontaggio, ispezione, pulizia, sostituzione dei componenti usurati, rimontaggio e verifica delle condizioni tecniche del riduttore secondo l'ambito di lavoro concordato.",
-s4Title:"Manutenzione",s4Text:"Manutenzione tecnica delle apparecchiature di trasmissione per ridurre la possibilità di guasti e aumentare l'affidabilità degli impianti industriali. La manutenzione regolare consente un migliore controllo delle condizioni delle apparecchiature.",
-s5Title:"Lavorazioni meccaniche",s5Text:"Lavorazione meccanica e produzione di componenti secondo disegni tecnici, dimensioni e requisiti delle apparecchiature. Prestiamo attenzione alla precisione dimensionale e alla funzione del componente.",
-s6Title:"Soluzioni tecniche",s6Text:"Individuazione di soluzioni adeguate per la riparazione, il miglioramento e il funzionamento dei sistemi industriali di trasmissione, considerando le possibilità tecniche e le esigenze del cliente.",
-advantagesTitle:"PERCHÉ SCEGLIERE NOI?",advantagesIntro:"Approccio responsabile, impegno tecnico e comprensione delle esigenze industriali.",
-a1Title:"Competenza tecnica",a1Text:"Ci concentriamo sulla meccanica industriale, sui riduttori e sui sistemi di trasmissione. Valutiamo attentamente i requisiti tecnici per individuare l'approccio più adatto.",
-a2Title:"Affidabilità",a2Text:"Affrontiamo ogni incarico con attenzione, concentrandoci sulla funzionalità delle apparecchiature e sull'esecuzione responsabile dei lavori concordati.",
-a3Title:"Soluzioni personalizzate",a3Text:"Adattiamo il nostro lavoro ai requisiti tecnici dell'impianto, al sistema esistente e alle condizioni operative.",
-a4Title:"Comunicazione chiara",a4Text:"Promuoviamo una comunicazione diretta sulle condizioni delle apparecchiature, sugli interventi necessari e sulle aspettative, fornendo informazioni tecniche comprensibili.",
-a5Title:"Durata delle apparecchiature",a5Text:"Durante le riparazioni e la manutenzione puntiamo a garantire un funzionamento affidabile e a prolungare la vita utile delle apparecchiature industriali.",
-a6Title:"Orientamento industriale",a6Text:"Comprendiamo l'importanza della continuità produttiva e l'impatto che i fermi possono avere sugli impianti. Per questo affrontiamo ogni incarico in modo pratico e responsabile.",
-referencesTitle:"CONTESTO INDUSTRIALE",referencesIntro:"Lukavac e la regione circostante hanno una solida realtà industriale, nella quale le apparecchiature meccaniche e di trasmissione affidabili svolgono un ruolo importante.",referencesNote:"I nomi indicati rappresentano parte del contesto industriale e dell'area di attività. La loro menzione non conferma di per sé rapporti commerciali né costituisce un'approvazione formale.",
-galleryTitle:"GALLERIA",galleryIntro:"Scoprite alcuni esempi di apparecchiature industriali, lavorazioni meccaniche e attività del nostro ambiente professionale. Le fotografie mostrano esempi collegati al nostro settore.",
-contactTitle:"CONTATTI",contactIntro:"Contattateci per ulteriori informazioni, richieste tecniche e per discutere possibili collaborazioni. Saremo lieti di valutare le vostre esigenze e la documentazione tecnica disponibile.",
-addressLabel:"Indirizzo:",activityLabel:"Attività:",activityText:"Produzione, riparazione, revisione e manutenzione di riduttori industriali e apparecchiature di trasmissione.",
-contactExtra:"Per consentirci di rispondere più rapidamente, indicate il tipo di apparecchiatura, descrivete il problema e, se possibile, allegate dati tecnici o fotografie.",
-formTitle:"Invia una richiesta",namePlaceholder:"Nome e cognome",emailPlaceholder:"Il vostro indirizzo e-mail",subjectPlaceholder:"Oggetto della richiesta",messagePlaceholder:"Descrivete la vostra richiesta o le vostre esigenze...",sendButton:"INVIA MESSAGGIO",rights:"Tutti i diritti riservati."
+    navHome:"Home", navAbout:"Chi siamo", navServices:"Servizi",
+    navReferences:"Referenze", navGallery:"Galleria", navContact:"Contatti",
+
+    heroTitle:'Soluzioni affidabili per gli <span>impianti industriali</span>',
+    heroText:"Produzione, riparazione, revisione e manutenzione di riduttori industriali, sistemi di trasmissione e componenti meccanici.",
+    heroButton:"Scopri i nostri servizi",
+
+    aboutTitle:"Chi siamo",
+    aboutIntro:"BOSNA NELES d.o.o. Lukavac – soluzioni tecniche per l'industria.",
+    aboutHeading:"BOSNA NELES d.o.o. Lukavac",
+    aboutP1:"BOSNA NELES d.o.o. Lukavac opera nella produzione, riparazione, revisione e manutenzione di riduttori industriali e sistemi di trasmissione.",
+    aboutP2:"Il nostro lavoro è orientato alle condizioni tecniche, alla funzionalità e al funzionamento affidabile dei gruppi meccanici utilizzati negli impianti industriali.",
+    aboutP3:"Oltre agli interventi sui riduttori e sui sistemi di trasmissione, eseguiamo lavorazioni meccaniche di componenti con fresatrici e torni, secondo la documentazione tecnica e le esigenze dei clienti.",
+    aboutP4:"Il nostro obiettivo è offrire soluzioni tecniche pratiche, lavorazioni accurate e un approccio responsabile a ogni incarico.",
+
+    servicesTitle:"I nostri servizi",
+    servicesIntro:"Offriamo servizi nei settori della meccanica industriale, revisione, manutenzione e lavorazione meccanica.",
+
+    service1Title:"Produzione di riduttori industriali",
+    service1Text:"Produzione e adattamento di componenti per riduttori industriali e gruppi di trasmissione secondo la documentazione tecnica e le esigenze specifiche degli impianti.",
+    service2Title:"Riparazione di riduttori",
+    service2Text:"Ispezione, diagnosi e riparazione di componenti usurati o danneggiati dei riduttori, con valutazione degli interventi necessari e dei componenti da sostituire.",
+    service3Title:"Revisione e manutenzione",
+    service3Text:"Smontaggio, ispezione, manutenzione e rimontaggio di gruppi meccanici per mantenere la loro funzionalità e affidabilità operativa.",
+    service4Title:"Sistemi di trasmissione",
+    service4Text:"Interventi sui meccanismi di trasmissione e sui relativi componenti meccanici utilizzati nei sistemi industriali e negli impianti di produzione.",
+    service5Title:"Lavorazioni meccaniche – fresatura e tornitura",
+    service5Text:"Lavorazione di componenti con fresatrici e torni. I servizi comprendono tornitura, fresatura e lavorazione di alberi, boccole, flange e altri componenti meccanici secondo disegni tecnici e dimensioni richieste.",
+    service6Title:"Produzione e lavorazione di componenti meccanici",
+    service6Text:"Produzione, finitura e adattamento di diversi componenti meccanici per macchinari industriali, interventi di revisione e sistemi produttivi.",
+
+    advantagesTitle:"Perché BOSNA NELES?",
+    advantagesIntro:"Un approccio basato sulle competenze tecniche, sul lavoro pratico e sulla comprensione delle esigenze industriali.",
+    adv1Title:"Specializzazione industriale",
+    adv1Text:"Attenzione ai riduttori industriali, ai sistemi di trasmissione e ai gruppi meccanici.",
+    adv2Title:"Servizi diversificati",
+    adv2Text:"Combinazione di revisione, riparazione, manutenzione e lavorazioni meccaniche.",
+    adv3Title:"Approccio tecnico",
+    adv3Text:"Lavorazioni secondo documentazione tecnica, dimensioni e requisiti specifici.",
+    adv4Title:"Soluzioni pratiche",
+    adv4Text:"Attenzione alla funzionalità e alle esigenze dei sistemi industriali.",
+    adv5Title:"Lavorazioni meccaniche",
+    adv5Text:"Lavorazione di diversi componenti meccanici con fresatrici e torni.",
+    adv6Title:"Approccio responsabile",
+    adv6Text:"Attenzione alle richieste dei clienti e ai dettagli tecnici di ogni lavoro.",
+
+    referencesTitle:"Ambiente industriale e referenze",
+    referencesIntro:"Lukavac e i suoi dintorni vantano una lunga tradizione industriale e importanti impianti produttivi.",
+    referenceText:"Ambiente industriale e impianti di produzione.",
+
+    galleryTitle:"Galleria",
+    galleryIntro:"Una panoramica di attrezzature industriali, componenti meccanici e ambienti di lavoro.",
+
+    contactTitle:"Contattaci",
+    contactIntro:"Contattaci per informazioni sui servizi, sui requisiti tecnici e sulle possibilità di collaborazione.",
+    contactDetails:"Informazioni di contatto",
+    companyLabel:"Azienda:",
+    addressLabel:"Indirizzo:",
+    emailLabel:"E-mail:",
+    contactNote:"Nella richiesta puoi indicare il tipo di attrezzatura, descrivere il problema, specificare la lavorazione necessaria o inviare documentazione tecnica via e-mail.",
+    sendMessage:"Invia una richiesta",
+    namePlaceholder:"Il tuo nome",
+    emailPlaceholder:"Il tuo indirizzo e-mail",
+    subjectPlaceholder:"Oggetto della richiesta",
+    messagePlaceholder:"Descrivi ciò di cui hai bisogno...",
+    sendButton:"Invia messaggio",
+    footerText:"Riduttori industriali, sistemi di trasmissione e lavorazioni meccaniche.",
+    rights:"Tutti i diritti riservati."
 },
 
 es: {
-navHome:"INICIO",navAbout:"NOSOTROS",navServices:"SERVICIOS",navAdvantages:"POR QUÉ NOSOTROS",navReferences:"SECTOR",navGallery:"GALERÍA",navContact:"CONTACTO",
-heroText:"Su socio de confianza para la fabricación, reparación, revisión y mantenimiento de reductores industriales y equipos de transmisión. Ofrecemos soluciones técnicas prácticas para un funcionamiento industrial fiable y eficiente.",
-heroButton:"CONTÁCTENOS",
-aboutTitle:"SOBRE NOSOTROS",aboutIntro:"Conocimientos técnicos, experiencia y fiabilidad en el sector industrial.",
-about1:"BOSNA NELES d.o.o. ofrece servicios técnicos en el ámbito de los reductores industriales, los sistemas de transmisión de potencia y los equipos de accionamiento. Nuestro trabajo se centra en las necesidades de las instalaciones de producción, donde la fiabilidad y la continuidad operativa son fundamentales.",
-about2:"Nuestras actividades incluyen la fabricación, reparación, reacondicionamiento y mantenimiento de reductores industriales, así como la búsqueda de soluciones adecuadas para distintos sistemas de accionamiento. Cada trabajo se evalúa según los requisitos técnicos y el estado del equipo.",
-about3:"Prestamos especial atención a la precisión, la calidad del trabajo realizado, la selección adecuada de componentes y el funcionamiento del equipo después de finalizar los trabajos.",
-about4:"Nuestro objetivo es mejorar la fiabilidad de los sistemas de transmisión, prolongar la vida útil de los equipos y reducir el riesgo de paradas de producción imprevistas.",
-about5:"Creemos en la comunicación abierta, el intercambio de información técnica y la definición clara del alcance del trabajo, los plazos y las necesidades de cada proyecto.",
-servicesTitle:"NUESTROS SERVICIOS",servicesIntro:"Asistencia técnica para reductores industriales y sistemas de accionamiento: desde la inspección y evaluación hasta la reparación y el mantenimiento.",
-s1Title:"Fabricación de reductores",s1Text:"Fabricación y adaptación de reductores industriales según las especificaciones técnicas, la aplicación y las necesidades de cada sistema de accionamiento. Las soluciones se estudian teniendo en cuenta las condiciones de funcionamiento y la documentación disponible.",
-s2Title:"Reparación de reductores",s2Text:"Reparación de componentes dañados y desgastados, recuperación de la funcionalidad del equipo y prolongación de su vida útil. El alcance de la reparación se determina después de inspeccionar los componentes.",
-s3Title:"Revisión de reductores",s3Text:"Desmontaje, inspección, limpieza, sustitución de componentes desgastados, montaje y comprobación del estado técnico del reductor según el alcance de trabajo acordado.",
-s4Title:"Mantenimiento",s4Text:"Mantenimiento técnico de equipos de transmisión para reducir la posibilidad de averías y aumentar la fiabilidad de las instalaciones industriales. El mantenimiento periódico permite controlar mejor el estado de los equipos.",
-s5Title:"Mecanizado",s5Text:"Mecanizado y fabricación de piezas según planos técnicos, dimensiones y requisitos del equipo. Prestamos atención a la precisión dimensional y a la función prevista de cada pieza.",
-s6Title:"Soluciones técnicas",s6Text:"Búsqueda de soluciones adecuadas para la reparación, mejora y funcionamiento de sistemas industriales de transmisión, teniendo en cuenta las posibilidades técnicas y las necesidades del cliente.",
-advantagesTitle:"¿POR QUÉ ELEGIRNOS?",advantagesIntro:"Enfoque responsable, compromiso técnico y comprensión de las necesidades industriales.",
-a1Title:"Experiencia técnica",a1Text:"Nos especializamos en mecánica industrial, reductores y sistemas de transmisión. Analizamos cuidadosamente los requisitos técnicos para determinar el enfoque adecuado.",
-a2Title:"Fiabilidad",a2Text:"Abordamos cada tarea con atención, centrándonos en la funcionalidad de los equipos y en la ejecución responsable de los trabajos acordados.",
-a3Title:"Soluciones a medida",a3Text:"Adaptamos nuestro trabajo a los requisitos técnicos de cada instalación, al sistema existente y a las condiciones de funcionamiento.",
-a4Title:"Comunicación clara",a4Text:"Fomentamos la comunicación directa sobre el estado de los equipos, los trabajos necesarios y las expectativas, ofreciendo información técnica comprensible.",
-a5Title:"Mayor vida útil",a5Text:"Durante las reparaciones y el mantenimiento nos centramos en un funcionamiento fiable y en prolongar la vida útil de los equipos industriales.",
-a6Title:"Enfoque industrial",a6Text:"Entendemos la importancia de la continuidad de la producción y el impacto que las paradas pueden tener en una instalación. Por eso abordamos cada tarea de forma práctica y responsable.",
-referencesTitle:"ENTORNO INDUSTRIAL",referencesIntro:"Lukavac y la región circundante cuentan con un importante entorno industrial en el que los equipos mecánicos y de transmisión fiables desempeñan un papel esencial.",referencesNote:"Los nombres indicados representan parte del entorno industrial y del área de actividad. Su inclusión no confirma por sí sola una relación comercial ni constituye un respaldo formal.",
-galleryTitle:"GALERÍA",galleryIntro:"Descubra ejemplos de equipos industriales, trabajos mecánicos y actividades de nuestro entorno profesional. Las fotografías muestran ejemplos relacionados con nuestra actividad.",
-contactTitle:"CONTACTO",contactIntro:"Póngase en contacto con nosotros para obtener más información, realizar consultas técnicas y hablar sobre posibles colaboraciones. Estaremos encantados de estudiar sus necesidades y la documentación técnica disponible.",
-addressLabel:"Dirección:",activityLabel:"Actividad:",activityText:"Fabricación, reparación, revisión y mantenimiento de reductores industriales y equipos de transmisión.",
-contactExtra:"Para facilitar una respuesta más rápida, indique el tipo de equipo, describa el problema y, si es posible, adjunte datos técnicos básicos o fotografías.",
-formTitle:"Enviar consulta",namePlaceholder:"Nombre y apellidos",emailPlaceholder:"Su dirección de correo electrónico",subjectPlaceholder:"Asunto de la consulta",messagePlaceholder:"Describa su consulta o sus necesidades...",sendButton:"ENVIAR MENSAJE",rights:"Todos los derechos reservados."
+    navHome:"Inicio", navAbout:"Nosotros", navServices:"Servicios",
+    navReferences:"Referencias", navGallery:"Galería", navContact:"Contacto",
+
+    heroTitle:'Soluciones fiables para <span>instalaciones industriales</span>',
+    heroText:"Fabricación, reparación, revisión y mantenimiento de reductores industriales, equipos de transmisión y componentes mecánicos.",
+    heroButton:"Descubra nuestros servicios",
+
+    aboutTitle:"Sobre nosotros",
+    aboutIntro:"BOSNA NELES d.o.o. Lukavac – soluciones técnicas para la industria.",
+    aboutHeading:"BOSNA NELES d.o.o. Lukavac",
+    aboutP1:"BOSNA NELES d.o.o. Lukavac se dedica a la fabricación, reparación, revisión y mantenimiento de reductores industriales y equipos de transmisión.",
+    aboutP2:"Nuestro trabajo se centra en el estado técnico, la funcionalidad y el funcionamiento fiable de conjuntos mecánicos utilizados en instalaciones industriales.",
+    aboutP3:"Además de los trabajos en reductores y equipos de transmisión, realizamos mecanizado de piezas con fresadoras y tornos, de acuerdo con la documentación técnica y los requisitos de los clientes.",
+    aboutP4:"Nuestro objetivo es ofrecer soluciones técnicas prácticas, mecanizados de calidad y un enfoque responsable en cada trabajo.",
+
+    servicesTitle:"Nuestros servicios",
+    servicesIntro:"Ofrecemos servicios de mecánica industrial, revisión, mantenimiento y mecanizado.",
+
+    service1Title:"Fabricación de reductores industriales",
+    service1Text:"Fabricación y adaptación de componentes para reductores industriales y conjuntos de transmisión según la documentación técnica y las necesidades específicas de las instalaciones.",
+    service2Title:"Reparación de reductores",
+    service2Text:"Inspección, diagnóstico y reparación de componentes desgastados o dañados de reductores, con evaluación de los trabajos necesarios y de las piezas que deben sustituirse.",
+    service3Title:"Revisión y mantenimiento",
+    service3Text:"Desmontaje, inspección, mantenimiento y montaje de conjuntos mecánicos para conservar su funcionalidad y fiabilidad operativa.",
+    service4Title:"Equipos de transmisión",
+    service4Text:"Trabajos en mecanismos de transmisión y componentes mecánicos relacionados que se utilizan en sistemas industriales e instalaciones de producción.",
+    service5Title:"Mecanizado – fresado y torneado",
+    service5Text:"Mecanizado de piezas mediante fresadoras y tornos. Los servicios incluyen torneado, fresado y mecanizado de ejes, casquillos, bridas y otros componentes mecánicos según planos técnicos y dimensiones especificadas.",
+    service6Title:"Fabricación y mecanizado de piezas mecánicas",
+    service6Text:"Fabricación, acabado y adaptación de diversos componentes mecánicos para maquinaria industrial, trabajos de revisión y sistemas de producción.",
+
+    advantagesTitle:"¿Por qué BOSNA NELES?",
+    advantagesIntro:"Un enfoque basado en conocimientos técnicos, trabajo práctico y comprensión de las necesidades industriales.",
+    adv1Title:"Especialización industrial",
+    adv1Text:"Enfoque en reductores industriales, equipos de transmisión y conjuntos mecánicos.",
+    adv2Title:"Servicios variados",
+    adv2Text:"Combinación de revisión, reparación, mantenimiento y mecanizado.",
+    adv3Title:"Enfoque técnico",
+    adv3Text:"Trabajos basados en documentación técnica, dimensiones y requisitos específicos.",
+    adv4Title:"Soluciones prácticas",
+    adv4Text:"Atención a la funcionalidad y a las necesidades de los sistemas industriales.",
+    adv5Title:"Mecanizado",
+    adv5Text:"Mecanizado de distintos componentes mecánicos mediante fresadoras y tornos.",
+    adv6Title:"Enfoque responsable",
+    adv6Text:"Atención a las solicitudes de los clientes y a los detalles técnicos de cada trabajo.",
+
+    referencesTitle:"Entorno industrial y referencias",
+    referencesIntro:"Lukavac y sus alrededores cuentan con una larga tradición industrial e importantes instalaciones de producción.",
+    referenceText:"Entorno industrial e instalaciones de producción.",
+
+    galleryTitle:"Galería",
+    galleryIntro:"Presentación de equipos industriales, componentes mecánicos y entornos de trabajo.",
+
+    contactTitle:"Contáctenos",
+    contactIntro:"Póngase en contacto con nosotros para obtener información sobre nuestros servicios, requisitos técnicos y posibilidades de colaboración.",
+    contactDetails:"Datos de contacto",
+    companyLabel:"Empresa:",
+    addressLabel:"Dirección:",
+    emailLabel:"Correo electrónico:",
+    contactNote:"En su consulta puede indicar el tipo de equipo, describir el problema, especificar el mecanizado necesario o enviar documentación técnica por correo electrónico.",
+    sendMessage:"Enviar consulta",
+    namePlaceholder:"Su nombre",
+    emailPlaceholder:"Su dirección de correo electrónico",
+    subjectPlaceholder:"Asunto de la consulta",
+    messagePlaceholder:"Describa qué necesita...",
+    sendButton:"Enviar mensaje",
+    footerText:"Reductores industriales, equipos de transmisión y mecanizado.",
+    rights:"Todos los derechos reservados."
 },
 
 fr: {
-navHome:"ACCUEIL",navAbout:"À PROPOS",navServices:"SERVICES",navAdvantages:"NOS ATOUTS",navReferences:"INDUSTRIE",navGallery:"GALERIE",navContact:"CONTACT",
-heroText:"Votre partenaire fiable pour la fabrication, la réparation, la révision et la maintenance de réducteurs industriels et d'équipements de transmission. Nous proposons des solutions techniques pratiques pour un fonctionnement industriel fiable et efficace.",
-heroButton:"CONTACTEZ-NOUS",
-aboutTitle:"À PROPOS DE NOUS",aboutIntro:"Savoir-faire technique, expérience et fiabilité dans le secteur industriel.",
-about1:"BOSNA NELES d.o.o. propose des services techniques dans le domaine des réducteurs industriels, des systèmes de transmission de puissance et des équipements d'entraînement. Notre travail répond aux besoins des sites de production où la fiabilité et la continuité de fonctionnement sont essentielles.",
-about2:"Nos activités comprennent la fabrication, la réparation, la remise en état et la maintenance de réducteurs industriels, ainsi que la recherche de solutions adaptées à différents systèmes d'entraînement. Chaque intervention est étudiée en fonction des exigences techniques et de l'état de l'équipement.",
-about3:"Nous accordons une attention particulière à la précision, à la qualité des travaux, au choix approprié des composants et au bon fonctionnement des équipements après l'intervention.",
-about4:"Notre objectif est d'améliorer la fiabilité des systèmes d'entraînement, de prolonger la durée de vie des équipements et de réduire le risque d'arrêts de production imprévus.",
-about5:"Nous privilégions une communication ouverte, l'échange d'informations techniques et une définition claire du périmètre des travaux, des délais et des besoins de chaque projet.",
-servicesTitle:"NOS SERVICES",servicesIntro:"Assistance technique pour les réducteurs industriels et les systèmes d'entraînement, de l'inspection et de l'évaluation à la réparation et à la maintenance.",
-s1Title:"Fabrication de réducteurs",s1Text:"Fabrication et adaptation de réducteurs industriels selon les spécifications techniques, l'application et les besoins du système d'entraînement concerné. Les solutions sont étudiées en tenant compte des conditions de fonctionnement et de la documentation disponible.",
-s2Title:"Réparation de réducteurs",s2Text:"Réparation des composants endommagés ou usés, rétablissement du fonctionnement des équipements et prolongation de leur durée de vie. L'étendue de la réparation est déterminée après inspection des composants.",
-s3Title:"Révision de réducteurs",s3Text:"Démontage, inspection, nettoyage, remplacement des composants usés, remontage et contrôle de l'état technique du réducteur selon le périmètre convenu.",
-s4Title:"Maintenance",s4Text:"Maintenance technique des équipements d'entraînement afin de réduire les risques de panne et d'améliorer la fiabilité des installations industrielles. Une maintenance régulière permet un meilleur suivi de l'état des équipements.",
-s5Title:"Usinage mécanique",s5Text:"Usinage et fabrication de pièces selon les plans techniques, les dimensions et les exigences des équipements. Une attention particulière est portée à la précision dimensionnelle et à la fonction de chaque pièce.",
-s6Title:"Solutions techniques",s6Text:"Recherche de solutions adaptées à la réparation, à l'amélioration et au fonctionnement des systèmes d'entraînement industriels, en tenant compte des possibilités techniques et des besoins du client.",
-advantagesTitle:"POURQUOI NOUS CHOISIR ?",advantagesIntro:"Une approche responsable, un engagement technique et une bonne compréhension des exigences industrielles.",
-a1Title:"Compétences techniques",a1Text:"Nous sommes spécialisés dans la mécanique industrielle, les réducteurs et les systèmes de transmission. Nous étudions attentivement les exigences techniques afin de définir une approche adaptée.",
-a2Title:"Fiabilité",a2Text:"Nous abordons chaque mission avec soin, en privilégiant le bon fonctionnement des équipements et l'exécution responsable des travaux convenus.",
-a3Title:"Solutions sur mesure",a3Text:"Nous adaptons notre travail aux exigences techniques de chaque installation, au système existant et aux conditions d'exploitation.",
-a4Title:"Communication claire",a4Text:"Nous favorisons une communication directe sur l'état des équipements, les travaux nécessaires et les attentes, en fournissant des informations techniques compréhensibles.",
-a5Title:"Durée de vie des équipements",a5Text:"Lors des réparations et de la maintenance, nous privilégions un fonctionnement fiable et la prolongation de la durée de vie des équipements industriels.",
-a6Title:"Orientation industrielle",a6Text:"Nous comprenons l'importance de la continuité de la production et l'impact que les arrêts peuvent avoir sur une installation. C'est pourquoi nous abordons chaque mission de manière pratique et responsable.",
-referencesTitle:"ENVIRONNEMENT INDUSTRIEL",referencesIntro:"Lukavac et sa région disposent d'un environnement industriel développé, dans lequel les équipements mécaniques et de transmission fiables jouent un rôle important.",referencesNote:"Les noms mentionnés représentent une partie de l'environnement industriel et de la zone d'activité. Leur mention ne confirme pas, à elle seule, une relation commerciale et ne constitue pas une recommandation officielle.",
-galleryTitle:"GALERIE",galleryIntro:"Découvrez quelques exemples d'équipements industriels, de travaux mécaniques et d'activités de notre environnement professionnel. Les photographies présentent des exemples liés à notre domaine d'activité.",
-contactTitle:"CONTACT",contactIntro:"Contactez-nous pour obtenir des informations complémentaires, poser vos questions techniques et discuter d'une éventuelle collaboration. Nous serons heureux d'étudier vos besoins et la documentation technique disponible.",
-addressLabel:"Adresse :",activityLabel:"Activité :",activityText:"Fabrication, réparation, révision et maintenance de réducteurs industriels et d'équipements d'entraînement.",
-contactExtra:"Pour faciliter une réponse rapide, veuillez indiquer le type d'équipement, décrire le problème et, si possible, joindre des données techniques ou des photographies.",
-formTitle:"Envoyer une demande",namePlaceholder:"Nom et prénom",emailPlaceholder:"Votre adresse e-mail",subjectPlaceholder:"Objet de la demande",messagePlaceholder:"Décrivez votre demande ou vos besoins...",sendButton:"ENVOYER LE MESSAGE",rights:"Tous droits réservés."
+    navHome:"Accueil", navAbout:"À propos", navServices:"Services",
+    navReferences:"Références", navGallery:"Galerie", navContact:"Contact",
+
+    heroTitle:'Des solutions fiables pour les <span>installations industrielles</span>',
+    heroText:"Fabrication, réparation, révision et maintenance de réducteurs industriels, d'équipements d'entraînement et de composants mécaniques.",
+    heroButton:"Découvrez nos services",
+
+    aboutTitle:"À propos de nous",
+    aboutIntro:"BOSNA NELES d.o.o. Lukavac – des solutions techniques pour l'industrie.",
+    aboutHeading:"BOSNA NELES d.o.o. Lukavac",
+    aboutP1:"BOSNA NELES d.o.o. Lukavac intervient dans la fabrication, la réparation, la révision et la maintenance de réducteurs industriels et d'équipements d'entraînement.",
+    aboutP2:"Notre travail est axé sur l'état technique, la fonctionnalité et le fonctionnement fiable des ensembles mécaniques utilisés dans les installations industrielles.",
+    aboutP3:"En plus des interventions sur les réducteurs et les équipements d'entraînement, nous réalisons également l'usinage de pièces sur des fraiseuses et des tours, conformément à la documentation technique et aux exigences des clients.",
+    aboutP4:"Notre objectif est de proposer des solutions techniques pratiques, un usinage de qualité et une approche responsable pour chaque tâche.",
+
+    servicesTitle:"Nos services",
+    servicesIntro:"Nous proposons des services dans les domaines de la mécanique industrielle, de la révision, de la maintenance et de l'usinage.",
+
+    service1Title:"Fabrication de réducteurs industriels",
+    service1Text:"Fabrication et adaptation de composants pour réducteurs industriels et ensembles d'entraînement selon la documentation technique et les besoins spécifiques des installations.",
+    service2Title:"Réparation de réducteurs",
+    service2Text:"Inspection, diagnostic et réparation des composants usés ou endommagés des réducteurs, avec évaluation des interventions nécessaires et des pièces à remplacer.",
+    service3Title:"Révision et maintenance",
+    service3Text:"Démontage, inspection, entretien et remontage d'ensembles mécaniques afin de préserver leur fonctionnalité et leur fiabilité opérationnelle.",
+    service4Title:"Équipements d'entraînement",
+    service4Text:"Interventions sur les mécanismes d'entraînement et les composants mécaniques associés utilisés dans les systèmes industriels et les installations de production.",
+    service5Title:"Usinage – fraisage et tournage",
+    service5Text:"Usinage de pièces sur des fraiseuses et des tours. Les services comprennent le tournage, le fraisage ainsi que l'usinage d'arbres, de bagues, de brides et d'autres composants mécaniques selon les plans techniques et les dimensions spécifiées.",
+    service6Title:"Fabrication et usinage de pièces mécaniques",
+    service6Text:"Fabrication, finition et adaptation de différents composants mécaniques destinés aux machines industrielles, aux travaux de révision et aux systèmes de production.",
+
+    advantagesTitle:"Pourquoi BOSNA NELES ?",
+    advantagesIntro:"Une approche fondée sur les connaissances techniques, le travail pratique et la compréhension des besoins industriels.",
+    adv1Title:"Spécialisation industrielle",
+    adv1Text:"Une attention particulière aux réducteurs industriels, aux équipements d'entraînement et aux ensembles mécaniques.",
+    adv2Title:"Diversité des services",
+    adv2Text:"Une combinaison de révision, de réparation, de maintenance et d'usinage.",
+    adv3Title:"Approche technique",
+    adv3Text:"Travail selon la documentation technique, les dimensions et les exigences spécifiques.",
+    adv4Title:"Solutions pratiques",
+    adv4Text:"Une attention portée à la fonctionnalité et aux besoins des systèmes industriels.",
+    adv5Title:"Usinage mécanique",
+    adv5Text:"Usinage de différents composants mécaniques à l'aide de fraiseuses et de tours.",
+    adv6Title:"Approche responsable",
+    adv6Text:"Attention portée aux demandes des clients et aux détails techniques de chaque travail.",
+
+    referencesTitle:"Environnement industriel et références",
+    referencesIntro:"Lukavac et ses environs possèdent une longue tradition industrielle et d'importantes installations de production.",
+    referenceText:"Environnement industriel et installations de production.",
+
+    galleryTitle:"Galerie",
+    galleryIntro:"Présentation des équipements industriels, des composants mécaniques et des environnements de travail.",
+
+    contactTitle:"Contactez-nous",
+    contactIntro:"Contactez-nous pour obtenir des informations sur nos services, les exigences techniques et les possibilités de collaboration.",
+    contactDetails:"Coordonnées",
+    companyLabel:"Entreprise :",
+    addressLabel:"Adresse :",
+    emailLabel:"E-mail :",
+    contactNote:"Dans votre demande, vous pouvez indiquer le type d'équipement, décrire le problème, préciser l'usinage nécessaire ou envoyer la documentation technique par e-mail.",
+    sendMessage:"Envoyer une demande",
+    namePlaceholder:"Votre nom",
+    emailPlaceholder:"Votre adresse e-mail",
+    subjectPlaceholder:"Objet de la demande",
+    messagePlaceholder:"Décrivez vos besoins...",
+    sendButton:"Envoyer le message",
+    footerText:"Réducteurs industriels, équipements d'entraînement et usinage mécanique.",
+    rights:"Tous droits réservés."
 }
 
 };
 
-function changeLanguage(lang) {
-    const words = translations[lang] || translations.bs;
+function setLanguage(lang) {
+    const dictionary = translations[lang] || translations.bs;
 
     document.documentElement.lang = lang;
 
-    document.querySelectorAll("[data-t]").forEach(element => {
-        const key = element.getAttribute("data-t");
-        if (words[key]) {
-            element.textContent = words[key];
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.getAttribute("data-i18n");
+
+        if (dictionary[key] !== undefined) {
+            element.innerHTML = dictionary[key];
         }
     });
 
-    document.querySelectorAll("[data-ph]").forEach(element => {
-        const key = element.getAttribute("data-ph");
-        if (words[key]) {
-            element.placeholder = words[key];
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+        const key = element.getAttribute("data-i18n-placeholder");
+
+        if (dictionary[key] !== undefined) {
+            element.placeholder = dictionary[key];
         }
     });
 
-    document.title = "BOSNA NELES d.o.o. Lukavac | " +
-        ({
-            bs: "Industrijski reduktori",
-            en: "Industrial Gearboxes",
-            de: "Industriegetriebe",
-            it: "Riduttori industriali",
-            es: "Reductores industriales",
-            fr: "Réducteurs industriels"
-        }[lang] || "Industrial Gearboxes");
+    document.getElementById("languageSelect").value = lang;
+
+    try {
+        localStorage.setItem("bosnaNelesLanguage", lang);
+    } catch (error) {
+        // Jezik ostaje aktivan i bez lokalnog čuvanja.
+    }
 }
 
 document.getElementById("languageSelect").addEventListener("change", function() {
-    changeLanguage(this.value);
+    setLanguage(this.value);
 });
 
-changeLanguage("bs");
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("formName").value.trim();
+    const email = document.getElementById("formEmail").value.trim();
+    const subject = document.getElementById("formSubject").value.trim();
+    const message = document.getElementById("formMessage").value.trim();
+
+    const emailAddress = "info@bosna-nelss.com";
+
+    const mailSubject = encodeURIComponent(
+        subject || "Upit sa web stranice BOSNA NELES"
+    );
+
+    const mailBody = encodeURIComponent(
+        "Ime: " + name + "\n" +
+        "E-mail: " + email + "\n\n" +
+        "Poruka:\n" + message
+    );
+
+    window.location.href =
+        "mailto:" + emailAddress +
+        "?subject=" + mailSubject +
+        "&body=" + mailBody;
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+let savedLanguage = "bs";
+
+try {
+    savedLanguage = localStorage.getItem("bosnaNelesLanguage") || "bs";
+} catch (error) {
+    savedLanguage = "bs";
+}
+
+setLanguage(savedLanguage);
 </script>
 
 </body>
