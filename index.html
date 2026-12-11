@@ -4,11 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="BOSNA NELES d.o.o. Lukavac - izrada, reparacija i remont industrijskih reduktora.">
+  <meta name="description" content="BOSNA NELES d.o.o. Lukavac - izrada, reparacija, remont i održavanje industrijskih reduktora.">
   <title>BOSNA NELES d.o.o. | Industrijski reduktori</title>
 
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
     :root {
       --navy: #10243a;
@@ -19,14 +23,21 @@
       --text: #273747;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: Arial, sans-serif;
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.7;
       background: white;
     }
 
-    a { text-decoration: none; color: inherit; }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
     header {
       background: var(--navy);
@@ -40,27 +51,36 @@
     }
 
     .logo {
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 800;
       letter-spacing: 1px;
     }
 
-    .logo span { color: var(--orange); }
+    .logo span {
+      color: var(--orange);
+    }
 
     nav {
       display: flex;
-      gap: 25px;
+      gap: 22px;
       flex-wrap: wrap;
     }
 
-    nav a { font-size: 14px; }
-    nav a:hover { color: var(--orange); }
+    nav a {
+      font-size: 14px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    nav a:hover {
+      color: var(--orange);
+    }
 
     .hero {
-      min-height: 540px;
+      min-height: 570px;
       display: flex;
       align-items: center;
-      padding: 80px 8%;
+      padding: 85px 8%;
       color: white;
       background:
         linear-gradient(90deg, rgba(9,25,42,.94), rgba(9,25,42,.55)),
@@ -68,15 +88,19 @@
         center/cover;
     }
 
-    .hero-content { max-width: 720px; }
+    .hero-content {
+      max-width: 760px;
+    }
 
     .hero h1 {
       font-size: clamp(36px, 5vw, 60px);
-      line-height: 1.12;
+      line-height: 1.15;
       margin-bottom: 22px;
     }
 
-    .hero h1 span { color: var(--orange); }
+    .hero h1 span {
+      color: var(--orange);
+    }
 
     .hero p {
       font-size: 18px;
@@ -99,7 +123,9 @@
       transform: translateY(-2px);
     }
 
-    section { padding: 75px 8%; }
+    section {
+      padding: 80px 8%;
+    }
 
     .section-title {
       text-align: center;
@@ -107,12 +133,16 @@
     }
 
     .section-title h2 {
-      font-size: 34px;
+      font-size: 35px;
       color: var(--navy);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .section-title p { color: #667788; }
+    .section-title p {
+      color: #667788;
+      max-width: 750px;
+      margin: auto;
+    }
 
     .services {
       display: grid;
@@ -121,40 +151,109 @@
     }
 
     .service {
-      padding: 30px;
+      padding: 32px;
       background: var(--light);
       border-bottom: 4px solid var(--orange);
       border-radius: 7px;
+      transition: .2s;
+    }
+
+    .service:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px #10243a18;
     }
 
     .service .icon {
-      font-size: 35px;
+      font-size: 38px;
       margin-bottom: 15px;
     }
 
     .service h3 {
       color: var(--navy);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      font-size: 21px;
     }
 
     .about {
       background: var(--light);
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 45px;
+      gap: 50px;
       align-items: center;
     }
 
     .about h2 {
       color: var(--navy);
-      font-size: 34px;
+      font-size: 35px;
       margin-bottom: 20px;
+    }
+
+    .about p {
+      margin-bottom: 15px;
     }
 
     .about img {
       width: 100%;
       border-radius: 8px;
       box-shadow: 0 10px 30px #10243a22;
+    }
+
+    .advantages {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      text-align: center;
+    }
+
+    .advantage {
+      padding: 28px;
+      border: 1px solid #e1e7ed;
+      border-radius: 8px;
+    }
+
+    .advantage .icon {
+      font-size: 35px;
+      margin-bottom: 12px;
+    }
+
+    .advantage h3 {
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .gallery {
+      background: var(--light);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 8px;
+      background: white;
+      box-shadow: 0 5px 18px #10243a15;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      transition: transform .35s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-caption {
+      padding: 13px 16px;
+      font-weight: bold;
+      color: var(--navy);
     }
 
     .references {
@@ -164,8 +263,14 @@
     }
 
     .references h2 {
-      font-size: 32px;
+      font-size: 34px;
       margin-bottom: 15px;
+    }
+
+    .references p {
+      color: #dce4eb;
+      max-width: 750px;
+      margin: auto;
     }
 
     .reference-list {
@@ -196,9 +301,21 @@
       margin-bottom: 20px;
     }
 
-    .contact-info p { margin: 15px 0; }
+    .contact-info p {
+      margin: 15px 0;
+    }
 
-    .contact-info strong { color: var(--navy); }
+    .contact-info strong {
+      color: var(--navy);
+    }
+
+    .contact-note {
+      margin-top: 25px;
+      padding: 18px;
+      background: var(--light);
+      border-left: 4px solid var(--orange);
+      border-radius: 5px;
+    }
 
     form {
       display: grid;
@@ -214,7 +331,7 @@
     }
 
     textarea {
-      min-height: 130px;
+      min-height: 150px;
       resize: vertical;
     }
 
@@ -228,15 +345,32 @@
       background: #091827;
       color: #dce4eb;
       text-align: center;
-      padding: 25px 15px;
+      padding: 28px 15px;
       font-size: 14px;
     }
 
     @media(max-width: 650px) {
-      header { justify-content: center; }
-      nav { justify-content: center; gap: 15px; }
-      .hero { min-height: 470px; padding: 65px 7%; }
-      section { padding: 55px 7%; }
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .hero {
+        min-height: 470px;
+        padding: 65px 7%;
+      }
+
+      section {
+        padding: 55px 7%;
+      }
+
+      .gallery-item img {
+        height: 210px;
+      }
     }
   </style>
 </head>
@@ -244,12 +378,14 @@
 <body>
 
 <header>
-  <a href="#" class="logo">BOSNA <span>NELES</span></a>
+  <a href="#pocetna" class="logo">BOSNA <span>NELES</span></a>
 
   <nav>
     <a href="#pocetna">Početna</a>
     <a href="#usluge">Usluge</a>
     <a href="#o-nama">O nama</a>
+    <a href="#prednosti">Prednosti</a>
+    <a href="#galerija">Galerija</a>
     <a href="#reference">Reference</a>
     <a href="#kontakt">Kontakt</a>
   </nav>
@@ -257,30 +393,48 @@
 
 <main>
 
+  <!-- POČETNA -->
   <section class="hero" id="pocetna">
     <div class="hero-content">
-      <h1>Snaga industrije počinje od <span>pouzdanog reduktora.</span></h1>
+      <h1>
+        Snaga industrije počinje od
+        <span>pouzdanog reduktora.</span>
+      </h1>
+
       <p>
-        Izrada, reparacija i remont industrijskih reduktora.
-        Pouzdana rješenja za zahtjevne industrijske sisteme.
+        BOSNA NELES d.o.o. Lukavac bavi se izradom, reparacijom
+        i remontom industrijskih reduktora. Naš cilj je pružiti
+        kvalitetna mašinska rješenja koja odgovaraju potrebama
+        industrijskih postrojenja i proizvodnih pogona.
       </p>
+
       <a href="#kontakt" class="btn">Zatražite ponudu</a>
     </div>
   </section>
 
+  <!-- USLUGE -->
   <section id="usluge">
+
     <div class="section-title">
       <h2>Naše usluge</h2>
-      <p>Industrijska rješenja za pouzdan i dugotrajan rad opreme.</p>
+      <p>
+        Nudimo mašinske usluge usmjerene na funkcionalnost,
+        pouzdanost i produženje radnog vijeka industrijske opreme.
+        Pristup svakom poslu prilagođavamo tehničkim zahtjevima
+        i namjeni opreme.
+      </p>
     </div>
 
     <div class="services">
+
       <article class="service">
         <div class="icon">⚙️</div>
-        <h3>Izrada reduktora</h3>
+        <h3>Izrada industrijskih reduktora</h3>
         <p>
-          Izrada industrijskih reduktora prema tehničkim zahtjevima
-          i potrebama proizvodnih sistema.
+          Izrada industrijskih reduktora prema tehničkim zahtjevima,
+          konstrukcijskim rješenjima i potrebama proizvodnih sistema.
+          Posebnu pažnju posvećujemo funkcionalnosti, preciznosti
+          izrade i pravilnom uklapanju komponenti.
         </p>
       </article>
 
@@ -288,8 +442,10 @@
         <div class="icon">🔧</div>
         <h3>Reparacija reduktora</h3>
         <p>
-          Reparacija i obnova industrijskih reduktora radi
-          vraćanja njihove funkcionalnosti i pouzdanosti.
+          Obavljamo poslove reparacije i obnove industrijskih
+          reduktora. U zavisnosti od stanja opreme, radovi mogu
+          obuhvatiti pregled, demontažu, zamjenu ili obnovu
+          oštećenih dijelova te ponovno sastavljanje.
         </p>
       </article>
 
@@ -297,26 +453,60 @@
         <div class="icon">🏭</div>
         <h3>Remont i održavanje</h3>
         <p>
-          Remont i servisiranje reduktora za potrebe industrijskih
-          postrojenja i proizvodnih pogona.
+          Remont i održavanje predstavljaju važan dio očuvanja
+          proizvodne opreme. Cilj ovih aktivnosti je pravovremeno
+          prepoznavanje problema, smanjenje rizika od zastoja
+          i produženje radnog vijeka mašinskih sistema.
         </p>
       </article>
+
+      <article class="service">
+        <div class="icon">🔍</div>
+        <h3>Pregled i dijagnostika</h3>
+        <p>
+          Pregledom stanja reduktora moguće je utvrditi vidljiva
+          oštećenja, istrošenost i druge nepravilnosti u radu.
+          Na osnovu pregleda mogu se predložiti odgovarajući
+          naredni koraci za popravku ili održavanje.
+        </p>
+      </article>
+
     </div>
   </section>
 
+  <!-- O NAMA -->
   <section class="about" id="o-nama">
+
     <div>
       <h2>BOSNA NELES d.o.o. Lukavac</h2>
+
       <p>
-        Specijalizovani smo za izradu i reparaciju industrijskih
-        reduktora, namijenjenih radu u zahtjevnim industrijskim
-        uslovima.
+        BOSNA NELES d.o.o. je kompanija iz Lukavca čija je
+        djelatnost usmjerena na izradu i reparaciju industrijskih
+        reduktora, kao i remont i održavanje mašinske opreme.
       </p>
-      <br>
+
       <p>
-        Naš fokus je na funkcionalnosti, kvalitetu izrade i
-        pouzdanosti industrijske opreme.
+        Industrijski reduktori imaju važnu ulogu u radu brojnih
+        proizvodnih sistema. Njihova ispravnost i pouzdanost
+        direktno utiču na rad mašina, proizvodnih linija
+        i industrijskih postrojenja.
       </p>
+
+      <p>
+        Zbog toga se u našem radu pažnja posvećuje tehničkim
+        zahtjevima, stanju opreme i potrebama svakog pojedinačnog
+        projekta. Nastojimo pronaći praktična rješenja koja
+        odgovaraju namjeni i uslovima rada opreme.
+      </p>
+
+      <p>
+        Naš cilj je razvijati dugoročnu saradnju sa industrijskim
+        kompanijama i pružati podršku u održavanju njihove
+        mašinske opreme.
+      </p>
+
+      <a href="#kontakt" class="btn">Kontaktirajte nas</a>
     </div>
 
     <div>
@@ -324,57 +514,226 @@
         src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1000&q=85"
         alt="Industrijska mašinska oprema">
     </div>
+
   </section>
 
+  <!-- PREDNOSTI -->
+  <section id="prednosti">
+
+    <div class="section-title">
+      <h2>Naš pristup radu</h2>
+      <p>
+        Svakom projektu pristupamo sa fokusom na tehničke zahtjeve,
+        kvalitet izvedenih radova i potrebe klijenta.
+      </p>
+    </div>
+
+    <div class="advantages">
+
+      <div class="advantage">
+        <div class="icon">⚙️</div>
+        <h3>Tehnička rješenja</h3>
+        <p>
+          Rješenja prilagođena vrsti reduktora, njegovoj namjeni
+          i uslovima u kojima oprema radi.
+        </p>
+      </div>
+
+      <div class="advantage">
+        <div class="icon">🛠️</div>
+        <h3>Posvećenost kvalitetu</h3>
+        <p>
+          Pažnja prema detaljima i pravilnom izvođenju radova
+          na mašinskim sklopovima i komponentama.
+        </p>
+      </div>
+
+      <div class="advantage">
+        <div class="icon">🤝</div>
+        <h3>Saradnja sa klijentima</h3>
+        <p>
+          Razumijevanje potreba klijenata i dogovor o tehničkim
+          zahtjevima prije početka radova.
+        </p>
+      </div>
+
+      <div class="advantage">
+        <div class="icon">🏭</div>
+        <h3>Industrijska primjena</h3>
+        <p>
+          Fokus na opremu koja se koristi u zahtjevnim
+          industrijskim i proizvodnim okruženjima.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GALERIJA -->
+  <section class="gallery" id="galerija">
+
+    <div class="section-title">
+      <h2>Galerija naših radova</h2>
+      <p>
+        Pogledajte fotografije mašinske opreme, industrijskih
+        reduktora i radova iz naše galerije. Galerija sadrži
+        deset fotografija koje možete zamijeniti vlastitim
+        slikama kompanije i izvedenih projekata.
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+
+      <div class="gallery-item">
+        <img src="NILESS1.jpg" alt="Industrijski radovi 1">
+        <div class="gallery-caption">Fotografija 1</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="NILESS2.jpg" alt="Industrijski radovi 2">
+        <div class="gallery-caption">Fotografija 2</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="NILESS3.jpg" alt="Industrijski radovi 3">
+        <div class="gallery-caption">Fotografija 3</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="NILESS4.jpg" alt="Industrijski radovi 4">
+        <div class="gallery-caption">Fotografija 4</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="NILESS5.jpg" alt="Industrijski radovi 5">
+        <div class="gallery-caption">Fotografija 5</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="NILESS6.jpg" alt="Industrijski radovi 6">
+        <div class="gallery-caption">Fotografija 6</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="NILESS7.jpg" alt="Industrijski radovi 7">
+        <div class="gallery-caption">Fotografija 7</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="NILESS8.jpg" alt="Industrijski radovi 8">
+        <div class="gallery-caption">Fotografija 8</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="NILESS9.jpg" alt="Industrijski radovi 9">
+        <div class="gallery-caption">Fotografija 9</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="NILESS10.jpg" alt="Industrijski radovi 10">
+        <div class="gallery-caption">Fotografija 10</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- REFERENCE -->
   <section class="references" id="reference">
+
     <h2>Industrijske reference</h2>
-    <p>Među navedenim industrijskim subjektima su:</p>
+
+    <p>
+      U predstavljanju industrijskog okruženja u kojem se
+      primjenjuju usluge vezane za mašinsku opremu navodimo
+      sljedeće industrijske subjekte iz Lukavca i okoline.
+    </p>
 
     <div class="reference-list">
       <div class="reference">Cementara Lukavac</div>
       <div class="reference">Koksara Lukavac</div>
       <div class="reference">Rudnik Šikulje Lukavac</div>
     </div>
+
   </section>
 
+  <!-- KONTAKT -->
   <section id="kontakt">
+
     <div class="contact">
+
       <div class="contact-info">
         <h2>Kontaktirajte nas</h2>
+
+        <p>
+          Imate potrebu za izradom, reparacijom ili remontom
+          industrijskog reduktora? Pošaljite nam svoj upit
+          i navedite osnovne informacije o opremi i potrebnim
+          radovima.
+        </p>
+
+        <p>
+          Za precizniju procjenu možete pripremiti tehničke
+          podatke, fotografije, crteže ili opis problema.
+          Na osnovu dostavljenih informacija moguće je
+          razgovarati o narednim koracima i mogućnostima saradnje.
+        </p>
+
         <p><strong>Firma:</strong> BOSNA NELES d.o.o.</p>
-        <p><strong>Adresa:</strong> Prva rudarska bb, Lukavac, BiH</p>
-        <p><strong>E-mail:</strong>
+
+        <p>
+          <strong>Adresa:</strong>
+          Prva rudarska bb, Lukavac, Bosna i Hercegovina
+        </p>
+
+        <p>
+          <strong>E-mail:</strong>
           <a href="mailto:info@bosna-nelss.com">
             info@bosna-nelss.com
           </a>
         </p>
-        <p>
-          Za informacije, tehničke upite i ponude,
-          kontaktirajte nas putem e-maila.
-        </p>
+
+        <div class="contact-note">
+          <strong>Pošaljite nam upit</strong>
+          <p>
+            Rado ćemo razmotriti vaš zahtjev i pružiti dodatne
+            informacije o našim uslugama.
+          </p>
+        </div>
       </div>
 
       <div>
         <form action="mailto:info@bosna-nelss.com"
               method="post" enctype="text/plain">
-          <input type="text" name="Ime i prezime"
-                 placeholder="Ime i prezime" required>
 
-          <input type="email" name="Email"
-                 placeholder="Vaša e-mail adresa" required>
+          <input
+            type="text"
+            name="Ime i prezime"
+            placeholder="Ime i prezime"
+            required>
 
-          <input type="text" name="Predmet"
-                 placeholder="Predmet upita">
+          <input
+            type="email"
+            name="Email"
+            placeholder="Vaša e-mail adresa"
+            required>
 
-          <textarea name="Poruka"
-                    placeholder="Opišite vaš upit..."
-                    required></textarea>
+          <input
+            type="text"
+            name="Predmet"
+            placeholder="Predmet upita">
+
+          <textarea
+            name="Poruka"
+            placeholder="Opišite vaš upit..."
+            required></textarea>
 
           <button type="submit" class="btn">
             Pošalji upit
           </button>
+
         </form>
       </div>
+
     </div>
   </section>
 
