@@ -551,17 +551,19 @@
 
 
 <!-- Supabase biblioteka – učitava se samo jednom -->
+<!-- Supabase biblioteka – učitava se samo jednom -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 const SUPABASE_URL = "https://uduwpvdjmanrgpumdrfh.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45";
 
-const SUPABASE_ANON_KEY =
-    "";
-sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
-    SUPABASE_ANON_KEY
+    SUPABASE_ANON_KEY,
+    {
+        db: { schema: "BOSNA_NELES" }
+    }
 );
 
 // Automatska godina
@@ -574,7 +576,6 @@ const dugme = document.getElementById("dugme-slanje");
 const status = document.getElementById("status-poruke");
 
 forma.addEventListener("submit", async function(event) {
-
     event.preventDefault();
 
     if (!forma.reportValidity()) return;
@@ -593,10 +594,11 @@ forma.addEventListener("submit", async function(event) {
         TELEFON: document.getElementById("telefon").value.trim() || null,
         USLUGA: document.getElementById("usluga").value || null,
         PORUKA: document.getElementById("poruka").value.trim()
+        // Ako u tabeli KONTAKT_UPITI imaš kolonu PREDMET, otkomentariši liniju ispod:
+        // PREDMET: document.getElementById("predmet").value.trim() || null
     };
 
     try {
-
         const { error } = await supabaseClient
             .schema("BOSNA_NELES")
             .from("KONTAKT_UPITI")
@@ -606,34 +608,23 @@ forma.addEventListener("submit", async function(event) {
             throw error;
         }
 
-        console.log("USPJEŠAN UPIS!");
-
         status.textContent =
             "Poruka je uspješno poslana! Hvala što ste kontaktirali BOSNA NELES.";
-
         status.className = "success";
-
         forma.reset();
-
     } catch (error) {
-
         console.error("SUPABASE GREŠKA:", error);
-
         status.textContent =
             "GREŠKA: " + error.message +
             (error.code ? " | Kod: " + error.code : "");
-
         status.className = "error";
-
     } finally {
-
         dugme.disabled = false;
         dugme.textContent = "Pošalji poruku";
-
     }
-
 });
 </script>
+
 
 
 </body>
