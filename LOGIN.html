@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prijava | BOSNA NELES d.o.o. Lukavac</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #102b46;
+            --navy-dark: #091d31;
+            --orange: #f28c28;
+            --light: #f4f7fa;
+            --white: #ffffff;
+            --text: #293746;
+            --muted: #697887;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--navy-dark);
+            color: var(--white);
+            padding: 20px 6%;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--orange);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 8px 10px;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            background: var(--orange);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 9px 16px;
+            border-radius: 6px;
+            border: 2px solid var(--orange);
+            transition: 0.25s;
+        }
+
+        .nav-btn:hover {
+            background: #d97616;
+            border-color: #d97616;
+        }
+
+        .nav-btn-outline {
+            background: transparent;
+            color: #ffffff;
+            border-color: var(--orange);
+        }
+
+        .nav-btn-outline:hover,
+        .nav-btn-outline.active {
+            background: var(--orange);
+            color: #ffffff;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(9, 29, 49, 0.90), rgba(9, 29, 49, 0.90));
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 5vw, 42px);
+            margin-bottom: 10px;
+        }
+
+        .hero-line {
+            width: 75px;
+            height: 4px;
+            background: var(--orange);
+            margin: 15px auto;
+            border-radius: 5px;
+        }
+
+        main {
+            max-width: 480px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .form-card h2 {
+            color: var(--navy);
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .form-description {
+            color: var(--muted);
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: var(--navy);
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d6dee6;
+            border-radius: 7px;
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--text);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(242, 140, 40, 0.12);
+        }
+
+        .submit-button {
+            width: 100%;
+            border: none;
+            background: var(--orange);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-button:hover {
+            background: #d97616;
+        }
+
+        .submit-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #status-poruke {
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 7px;
+            display: none;
+            font-size: 14px;
+        }
+
+        #status-poruke.success {
+            display: block;
+            background: #e8f7ed;
+            color: #176b36;
+        }
+
+        #status-poruke.error {
+            display: block;
+            background: #fdeaea;
+            color: #a32323;
+        }
+
+        .extra-links {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .extra-links a {
+            color: var(--orange);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            background: var(--navy-dark);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="logo">BOSNA <span>NELES</span></div>
+        <nav class="nav-actions">
+            <a href="index.html" class="nav-link">Početna</a>
+            <a href="KONTAKKT.html" class="nav-btn">Pošalji upit</a>
+            <a href="REGOSTRACJA.html" class="nav-btn nav-btn-outline">Registracija</a>
+            <a href="LOGIN.html" class="nav-btn nav-btn-outline active">Prijava</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Prijava korisnika</h1>
+    <div class="hero-line"></div>
+    <p>Unesite svoj e-mail i lozinku za pristup nalogu.</p>
+</section>
+
+<main>
+    <section class="form-card">
+        <h2>Dobrodošli nazad</h2>
+        <p class="form-description">Prijavite se sa podacima koje ste koristili pri registraciji.</p>
+
+        <form id="login-forma">
+            <div class="form-group">
+                <label for="email">E-mail adresa *</label>
+                <input type="email" id="email" required autocomplete="email">
+            </div>
+
+            <div class="form-group">
+                <label for="lozinka">Lozinka *</label>
+                <input type="password" id="lozinka" required autocomplete="current-password">
+            </div>
+
+            <button type="submit" class="submit-button" id="dugme-prijava">
+                Prijavi se
+            </button>
+
+            <p id="status-poruke" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="extra-links">
+            Nemate nalog? <a href="REGOSTRACJA.html">Registrujte se ovdje</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© <span id="godina"></span> BOSNA NELES d.o.o. Lukavac. Sva prava zadržana.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://uduwpvdjmanrgpumdrfh.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+document.getElementById("godina").textContent = new Date().getFullYear();
+
+const forma = document.getElementById("login-forma");
+const dugme = document.getElementById("dugme-prijava");
+const status = document.getElementById("status-poruke");
+
+forma.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    if (!forma.reportValidity()) return;
+
+    dugme.disabled = true;
+    dugme.textContent = "Prijava u toku...";
+    status.textContent = "Provjera podataka...";
+    status.className = "success";
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("lozinka").value;
+
+    try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (error) throw error;
+
+        status.textContent = "Uspješno ste prijavljeni! Preusmjeravanje...";
+        status.className = "success";
+
+        // Preusmjerava na početnu stranicu nakon 1 sekunde
+        setTimeout(() => {
+            window.location.href = "index.html";
+        }, 1000);
+
+    } catch (error) {
+        console.error("LOGIN GREŠKA:", error);
+        status.textContent = "Pogrešan e-mail ili lozinka.";
+        status.className = "error";
+    } finally {
+        dugme.disabled = false;
+        dugme.textContent = "Prijavi se";
+    }
+});
+</script>
+
+</body>
+</html>
