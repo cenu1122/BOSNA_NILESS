@@ -86,33 +86,6 @@ nav a:hover {
     color: var(--orange);
 }
 
-.nav-btn {
-    display: inline-block;
-    background: var(--orange);
-    color: white;
-    padding: 8px 14px;
-    border-radius: 5px;
-    border: 2px solid var(--orange);
-    transition: .3s;
-}
-
-.nav-btn:hover {
-    background: #d87312;
-    border-color: #d87312;
-    color: white;
-}
-
-.nav-btn-outline {
-    background: transparent;
-    color: white;
-    border-color: var(--orange);
-}
-
-.nav-btn-outline:hover {
-    background: var(--orange);
-    color: white;
-}
-
 .language-select {
     padding: 9px 12px;
     border: 1px solid rgba(255,255,255,.4);
@@ -479,8 +452,6 @@ footer a {
             <a href="#novosti" data-i18n="navMedia">Novosti</a>
             <a href="#dokumenti">Dokumenti</a>
             <a href="#kontakt" data-i18n="navContact">Kontakt</a>
-            <a href="KONTAKKT.html" class="nav-btn">Pošalji upit</a>
-            <a href="REGOSTRACJA.html" class="nav-btn nav-btn-outline">Registracija</a>
 
             <select class="language-select" id="languageSelect" aria-label="Izbor jezika">
                 <option value="bs">BS</option>
@@ -500,7 +471,10 @@ footer a {
             <div class="hero-content">
                 <h1 data-i18n="heroTitle">Pouzdana rješenja za <span>industrijske pogone</span></h1>
                 <p data-i18n="heroText">Izrada, reparacija, remont i održavanje industrijskih reduktora, pogonske opreme i mašinskih elemenata.</p>
-                <a href="#usluge" class="btn" data-i18n="heroButton">Upoznajte naše usluge</a>
+                <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                    <a href="KONTAKKT.html" class="btn">Pošalji upit</a>
+                    <a href="REGOSTRACJA.html" class="btn" style="background:transparent; border:2px solid var(--orange);">Registracija</a>
+                </div>
             </div>
         </div>
     </section>
@@ -518,7 +492,11 @@ footer a {
     <div class="container">
         <p><strong>BOSNA NELES d.o.o. Lukavac</strong></p>
         <p data-i18n="footerText">Industrijski reduktori, pogonska oprema i mašinska obrada.</p>
-        <p>Kontakt: <a href="https://github.com/cenu1122" target="_blank" rel="noopener">cenu1122</a></p>
+        <p>
+            Kontakt: <a href="https://github.com/cenu1122" target="_blank" rel="noopener">cenu1122</a> ·
+            <a href="KONTAKKT.html">Pošalji upit</a> ·
+            <a href="REGOSTRACJA.html">Registracija</a>
+        </p>
         <p>© <span id="year"></span> BOSNA NELES d.o.o. <span data-i18n="rights">Sva prava zadržana.</span></p>
     </div>
 </footer>
