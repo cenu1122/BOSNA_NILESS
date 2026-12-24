@@ -555,88 +555,82 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-    // SUPABASE POVEZIVANJE
+const SUPABASE_URL = "https://uduwpvdjmanrgpumdrfh.supabase.co";
 
-    const SUPABASE_URL =
-        "https://uduwpvdjmanrgpumdrfh.supabase.co";
+const SUPABASE_ANON_KEY =
+    "sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45";
 
-    const SUPABASE_ANON_KEY =
-        "sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYO0y45";
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
 
-    const supabaseClient = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_ANON_KEY
-    );
+document.getElementById("godina").textContent =
+    new Date().getFullYear();
 
-    // GODINA
+const forma = document.getElementById("kontakt-forma");
+const dugme = document.getElementById("dugme-slanje");
+const status = document.getElementById("status-poruke");
 
-    document.getElementById("godina").textContent =
-        new Date().getFullYear();
+forma.addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-    // KONTAKT FORMA
+    if (!forma.reportValidity()) return;
 
-    const forma = document.getElementById("kontakt-forma");
-    const dugme = document.getElementById("dugme-slanje");
-    const status = document.getElementById("status-poruke");
+    dugme.disabled = true;
+    dugme.textContent = "Slanje u toku...";
 
-    forma.addEventListener("submit", async function(event) {
+    status.textContent = "Slanje poruke...";
+    status.className = "success";
 
-        event.preventDefault();
+    const podaci = {
+        IME: document.getElementById("ime").value.trim(),
+        PREZIME: document.getElementById("prezime").value.trim() || null,
+        KOMPANIJA: document.getElementById("kompanija").value.trim() || null,
+        EMAIL: document.getElementById("email").value.trim(),
+        TELEFON: document.getElementById("telefon").value.trim() || null,
+        USLUGA: document.getElementById("usluga").value || null,
+        PORUKA: document.getElementById("poruka").value.trim()
+    };
 
-        if (!forma.reportValidity()) return;
+    try {
+        const { data, error } = await supabaseClient
+            .schema("BOSNA_NELES")
+            .from("KONTAKT_UPITI")
+            .insert([podaci])
+            .select();
 
-        dugme.disabled = true;
-        dugme.textContent = "Slanje u toku...";
-
-        status.textContent = "Pokušavamo poslati vašu poruku...";
-        status.className = "success";
-
-        const podaci = {
-            IME: document.getElementById("ime").value.trim(),
-            PREZIME: document.getElementById("prezime").value.trim() || null,
-            KOMPANIJA: document.getElementById("kompanija").value.trim() || null,
-            EMAIL: document.getElementById("email").value.trim(),
-            TELEFON: document.getElementById("telefon").value.trim() || null,
-            USLUGA: document.getElementById("usluga").value || null,
-            PORUKA: document.getElementById("poruka").value.trim()
-        };
-
-        try {
-
-            const { error } = await supabaseClient
-                .schema("BOSNA_NELES")
-                .from("KONTAKT_UPITI")
-                .insert([podaci]);
-
-            if (error) {
-                throw error;
-            }
-
-            status.textContent =
-                "Uspješno! Vaša poruka je zaprimljena. Hvala što ste kontaktirali BOSNA NELES.";
-
-            status.className = "success";
-
-            forma.reset();
-
-        } catch (error) {
-
-            console.error("GREŠKA SUPABASE:", error);
-
-            status.textContent =
-                "Greška pri slanju poruke: " + error.message;
-
-            status.className = "error";
-
-        } finally {
-
-            dugme.disabled = false;
-            dugme.textContent = "Pošalji poruku";
-
+        if (error) {
+            console.error("SUPABASE GREŠKA:", error);
+            throw error;
         }
 
-    });
+        console.log("USPJEŠAN UPIS:", data);
+
+        status.textContent =
+            "Poruka je uspješno poslana! Hvala što ste kontaktirali BOSNA NELES.";
+
+        status.className = "success";
+        forma.reset();
+
+    } catch (error) {
+        console.error("GREŠKA:", error);
+
+        status.textContent =
+            "GREŠKA: " + error.message +
+            (error.code ? " | Kod: " + error.code : "");
+
+        status.className = "error";
+
+    } finally {
+        dugme.disabled = false;
+        dugme.textContent = "Pošalji poruku";
+    }
+});
 </script>
 
 
