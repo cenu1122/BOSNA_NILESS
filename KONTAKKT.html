@@ -549,13 +549,8 @@
     </p>
 </footer>
 
-<!-- Supabase JavaScript biblioteka -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-
+<!-- Supabase biblioteka – učitava se samo jednom -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -569,14 +564,17 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_ANON_KEY
 );
 
+// Automatska godina
 document.getElementById("godina").textContent =
     new Date().getFullYear();
 
+// Kontakt forma
 const forma = document.getElementById("kontakt-forma");
 const dugme = document.getElementById("dugme-slanje");
 const status = document.getElementById("status-poruke");
 
 forma.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
     if (!forma.reportValidity()) return;
@@ -598,27 +596,28 @@ forma.addEventListener("submit", async function(event) {
     };
 
     try {
-        const { data, error } = await supabaseClient
+
+        const { error } = await supabaseClient
             .schema("BOSNA_NELES")
             .from("KONTAKT_UPITI")
-            .insert([podaci])
-            .select();
+            .insert([podaci]);
 
         if (error) {
-            console.error("SUPABASE GREŠKA:", error);
             throw error;
         }
 
-        console.log("USPJEŠAN UPIS:", data);
+        console.log("USPJEŠAN UPIS!");
 
         status.textContent =
             "Poruka je uspješno poslana! Hvala što ste kontaktirali BOSNA NELES.";
 
         status.className = "success";
+
         forma.reset();
 
     } catch (error) {
-        console.error("GREŠKA:", error);
+
+        console.error("SUPABASE GREŠKA:", error);
 
         status.textContent =
             "GREŠKA: " + error.message +
@@ -627,9 +626,12 @@ forma.addEventListener("submit", async function(event) {
         status.className = "error";
 
     } finally {
+
         dugme.disabled = false;
         dugme.textContent = "Pošalji poruku";
+
     }
+
 });
 </script>
 
