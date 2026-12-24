@@ -238,24 +238,6 @@ section {
     font-size: 20px;
 }
 
-.advantages-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.advantage {
-    padding: 25px;
-    border-left: 4px solid var(--orange);
-    background: var(--light);
-    border-radius: 5px;
-}
-
-.advantage h3 {
-    color: var(--navy);
-    margin-bottom: 10px;
-}
-
 .references {
     background: var(--navy);
     color: white;
@@ -358,6 +340,31 @@ section {
     font-size: 14px;
 }
 
+.pagehead {
+    background: var(--navy);
+    color: #fff;
+    padding: 42px 0;
+}
+
+.pagehead .crumb {
+    font-size: 13px;
+    opacity: .8;
+    margin-bottom: 8px;
+}
+
+.pagehead h1 {
+    font-size: 32px;
+    margin-bottom: 6px;
+}
+
+.notice {
+    background: #fff8e6;
+    border-left: 4px solid var(--orange);
+    padding: 14px 16px;
+    border-radius: 5px;
+    margin-top: 18px;
+}
+
 footer {
     background: #091d30;
     color: white;
@@ -384,8 +391,7 @@ footer a {
         justify-content: center;
     }
 
-    .service-grid,
-    .advantages-grid {
+    .service-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
@@ -398,7 +404,6 @@ footer a {
     .about-grid,
     .contact-grid,
     .service-grid,
-    .advantages-grid,
     .reference-grid {
         grid-template-columns: 1fr;
     }
@@ -440,12 +445,13 @@ footer a {
 
         <nav>
             <a href="#home" data-i18n="navHome">Početna</a>
-            <a href="#about" data-i18n="navAbout">O nama</a>
-            <a href="#services" data-i18n="navServices">Usluge</a>
-            <a href="#references" data-i18n="navReferences">Reference</a>
-            <a href="#media" data-i18n="navMedia">U medijima</a>
-            <a href="#gallery" data-i18n="navGallery">Galerija</a>
-            <a href="#contact" data-i18n="navContact">Kontakt</a>
+            <a href="#o-nama" data-i18n="navAbout">O nama</a>
+            <a href="#usluge" data-i18n="navServices">Usluge</a>
+            <a href="#reference" data-i18n="navReferences">Reference</a>
+            <a href="#galerija" data-i18n="navGallery">Galerija</a>
+            <a href="#novosti" data-i18n="navMedia">Novosti</a>
+            <a href="#dokumenti">Dokumenti</a>
+            <a href="#kontakt" data-i18n="navContact">Kontakt</a>
 
             <select class="language-select" id="languageSelect" aria-label="Izbor jezika">
                 <option value="bs">BS</option>
@@ -460,22 +466,29 @@ footer a {
 </header>
 
 <main id="sectionsRoot">
-    <div data-section="SEKCIJE/o-nama.html"><div class="section-placeholder">Učitavanje sekcije...</div></div>
-    <div data-section="SEKCIJE/usluge.html"><div class="section-placeholder">Učitavanje sekcije...</div></div>
-    <div data-section="SEKCIJE/reference.html"><div class="section-placeholder">Učitavanje sekcije...</div></div>
-    <div data-section="SEKCIJE/novosti.html"><div class="section-placeholder">Učitavanje sekcije...</div></div>
-    <div data-section="SEKCIJE/dokumenti.html"><div class="section-placeholder">Učitavanje sekcije...</div></div>
-    <div data-section="SEKCIJE/galerija.html"><div class="section-placeholder">Učitavanje sekcije...</div></div>
-    <div data-section="SEKCIJE/kontakt.html"><div class="section-placeholder">Učitavanje sekcije...</div></div>
-</main>
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-i18n="heroTitle">Pouzdana rješenja za <span>industrijske pogone</span></h1>
+                <p data-i18n="heroText">Izrada, reparacija, remont i održavanje industrijskih reduktora, pogonske opreme i mašinskih elemenata.</p>
+                <a href="#usluge" class="btn" data-i18n="heroButton">Upoznajte naše usluge</a>
+            </div>
+        </div>
+    </section>
 
+    <div id="o-nama" data-section="SEKCIJE/o-nama.html"><div class="section-placeholder">Učitavanje: O nama...</div></div>
+    <div id="usluge" data-section="SEKCIJE/usluge.html"><div class="section-placeholder">Učitavanje: Usluge...</div></div>
+    <div id="reference" data-section="SEKCIJE/reference.html"><div class="section-placeholder">Učitavanje: Reference...</div></div>
+    <div id="galerija" data-section="SEKCIJE/galerija.html"><div class="section-placeholder">Učitavanje: Galerija...</div></div>
+    <div id="novosti" data-section="SEKCIJE/novosti.html"><div class="section-placeholder">Učitavanje: Novosti...</div></div>
+    <div id="dokumenti" data-section="SEKCIJE/dokumenti.html"><div class="section-placeholder">Učitavanje: Dokumenti...</div></div>
+    <div id="kontakt" data-section="SEKCIJE/kontakt.html"><div class="section-placeholder">Učitavanje: Kontakt...</div></div>
+</main>
 
 <footer>
     <div class="container">
         <p><strong>BOSNA NELES d.o.o. Lukavac</strong></p>
-        <p data-i18n="footerText">
-            Industrijski reduktori, pogonska oprema i mašinska obrada.
-        </p>
+        <p data-i18n="footerText">Industrijski reduktori, pogonska oprema i mašinska obrada.</p>
         <p>© <span id="year"></span> BOSNA NELES d.o.o. <span data-i18n="rights">Sva prava zadržana.</span></p>
     </div>
 </footer>
@@ -484,129 +497,43 @@ footer a {
 const translations = {
     bs: {
         navHome:"Početna", navAbout:"O nama", navServices:"Usluge",
-        navReferences:"Reference", navMedia:"U medijima", navGallery:"Galerija", navContact:"Kontakt",
+        navReferences:"Reference", navMedia:"Novosti", navGallery:"Galerija", navContact:"Kontakt",
         heroTitle:'Pouzdana rješenja za <span>industrijske pogone</span>',
         heroText:"Izrada, reparacija, remont i održavanje industrijskih reduktora, pogonske opreme i mašinskih elemenata.",
         heroButton:"Upoznajte naše usluge",
-        aboutTitle:"O nama",
-        aboutIntro:"BOSNA NELES d.o.o. Lukavac – tehnička rješenja za industriju.",
-        aboutHeading:"BOSNA NELES d.o.o. Lukavac",
-        aboutP1:"BOSNA NELES d.o.o. Lukavac bavi se poslovima izrade, reparacije, remonta i održavanja industrijskih reduktora i pogonske opreme.",
-        aboutP2:"Naš rad usmjeren je na tehničku ispravnost, funkcionalnost i pouzdan rad mašinskih sklopova koji se koriste u industrijskim postrojenjima.",
-        aboutP3:"Pored radova na reduktorima i pogonskoj opremi, obavljamo i mašinsku obradu dijelova na glodalicama i strugovima, prema tehničkoj dokumentaciji i zahtjevima kupaca.",
-        aboutP4:"Cilj nam je ponuditi praktična tehnička rješenja, kvalitetnu obradu i odgovoran pristup svakom radnom zadatku.",
-        servicesTitle:"Naše usluge",
-        servicesIntro:"Nudimo usluge iz oblasti industrijske mehanike, remonta, održavanja i mašinske obrade.",
-        service1Title:"Izrada industrijskih reduktora",
-        service1Text:"Izrada i prilagođavanje elemenata industrijskih reduktora i pogonskih sklopova prema tehničkoj dokumentaciji i konkretnim potrebama postrojenja.",
-        service2Title:"Reparacija reduktora",
-        service2Text:"Pregled, dijagnostika i reparacija istrošenih ili oštećenih dijelova reduktora, uz procjenu potrebnih zahvata i zamjene komponenti.",
-        service3Title:"Remont i održavanje",
-        service3Text:"Demontaža, pregled, servisiranje i ponovno sastavljanje mašinskih sklopova radi održavanja njihove funkcionalnosti i pouzdanosti u radu.",
-        service4Title:"Pogonska oprema",
-        service4Text:"Radovi na pogonskim mehanizmima i pripadajućim mašinskim komponentama koje se koriste u industrijskim sistemima i proizvodnim postrojenjima.",
-        service5Title:"Mašinska obrada – glodanje i tokarenje",
-        service5Text:"Mašinska obrada dijelova na glodalicama i strugovima. Usluge obuhvataju tokarenje, glodanje, obradu osovina, čahura, prirubnica i drugih mašinskih elemenata prema tehničkim crtežima i zadanim dimenzijama.",
-        service6Title:"Izrada i obrada mašinskih dijelova",
-        service6Text:"Izrada, dorada i prilagođavanje različitih mašinskih komponenti za potrebe industrijskih mašina, remontnih zahvata i proizvodnih sistema.",
-        advantagesTitle:"Zašto BOSNA NELES?",
-        advantagesIntro:"Pristup zasnovan na tehničkom znanju, praktičnom radu i razumijevanju industrijskih potreba.",
-        adv1Title:"Industrijska specijalizacija",
-        adv1Text:"Fokus na industrijske reduktore, pogonsku opremu i mašinske sklopove.",
-        adv2Title:"Raznovrsne usluge",
-        adv2Text:"Kombinacija remonta, reparacije, održavanja i mašinske obrade.",
-        adv3Title:"Tehnički pristup",
-        adv3Text:"Rad prema tehničkoj dokumentaciji, dimenzijama i konkretnim zahtjevima zadatka.",
-        adv4Title:"Praktična rješenja",
-        adv4Text:"Usmjerenost na funkcionalnost i potrebe industrijskih sistema.",
-        adv5Title:"Mašinska obrada",
-        adv5Text:"Mogućnost obrade različitih mašinskih dijelova na glodalicama i strugovima.",
-        adv6Title:"Odgovoran odnos",
-        adv6Text:"Pažnja prema zahtjevima kupaca i tehničkim detaljima svakog posla.",
-        referencesTitle:"Industrijsko okruženje i reference",
-        referencesIntro:"Lukavac i okolina imaju dugu industrijsku tradiciju i značajne proizvodne sisteme.",
-        referenceText:"Industrijsko okruženje i proizvodni sistemi.",
-        galleryTitle:"Galerija",
-        galleryIntro:"Prikaz industrijske opreme, mašinskih elemenata i radnog okruženja.",
-        contactTitle:"Kontaktirajte nas",
-        contactIntro:"Za informacije o uslugama, tehničkim zahtjevima i mogućnostima saradnje, obratite nam se.",
-        contactDetails:"Kontakt podaci",
-        companyLabel:"Firma:",
-        addressLabel:"Adresa:",
-        emailLabel:"E-mail:",
-        contactNote:"Za upite možete navesti vrstu opreme, opis problema, potrebnu obradu ili priložiti tehničku dokumentaciju putem e-maila.",
-        sendMessage:"Pošaljite upit",
-        namePlaceholder:"Vaše ime",
-        emailPlaceholder:"Vaša e-mail adresa",
-        subjectPlaceholder:"Predmet upita",
-        messagePlaceholder:"Opišite šta vam je potrebno...",
-        sendButton:"Pošaljite poruku",
         footerText:"Industrijski reduktori, pogonska oprema i mašinska obrada.",
         rights:"Sva prava zadržana."
     },
     en: {
         navHome:"Home", navAbout:"About us", navServices:"Services",
-        navReferences:"References", navMedia:"In the media", navGallery:"Gallery", navContact:"Contact",
+        navReferences:"References", navMedia:"News", navGallery:"Gallery", navContact:"Contact",
         heroTitle:'Reliable solutions for <span>industrial facilities</span>',
         heroText:"Manufacturing, repair, overhaul and maintenance of industrial gearboxes, drive equipment and mechanical components.",
         heroButton:"Explore our services",
-        aboutTitle:"About us",
-        aboutIntro:"BOSNA NELES d.o.o. Lukavac – technical solutions for industry.",
-        aboutHeading:"BOSNA NELES d.o.o. Lukavac",
-        aboutP1:"BOSNA NELES d.o.o. Lukavac provides manufacturing, repair, overhaul and maintenance services for industrial gearboxes and drive equipment.",
-        aboutP2:"Our work focuses on the technical condition, functionality and reliable operation of mechanical assemblies used in industrial facilities.",
-        aboutP3:"In addition to gearbox and drive equipment services, we provide machining of components using milling machines and lathes, according to technical documentation and customer requirements.",
-        aboutP4:"Our aim is to provide practical technical solutions, quality machining and a responsible approach to every task.",
-        servicesTitle:"Our services",
-        servicesIntro:"We provide services in industrial mechanics, overhauling, maintenance and machining.",
-        service1Title:"Industrial gearbox manufacturing",
-        service1Text:"Manufacturing and adaptation of industrial gearbox components and drive assemblies according to technical documentation and the specific needs of industrial facilities.",
-        service2Title:"Gearbox repair",
-        service2Text:"Inspection, diagnostics and repair of worn or damaged gearbox components, including assessment of the required work and replacement parts.",
-        service3Title:"Overhaul and maintenance",
-        service3Text:"Disassembly, inspection, servicing and reassembly of mechanical assemblies to maintain their functionality and operational reliability.",
-        service4Title:"Drive equipment",
-        service4Text:"Work on drive mechanisms and related mechanical components used in industrial systems and production facilities.",
-        service5Title:"Machining – milling and turning",
-        service5Text:"Machining of components using milling machines and lathes. Services include turning, milling and machining of shafts, bushings, flanges and other mechanical components according to technical drawings and specified dimensions.",
-        service6Title:"Manufacturing and machining of mechanical parts",
-        service6Text:"Manufacturing, finishing and adaptation of various mechanical components for industrial machinery, overhaul work and production systems.",
-        advantagesTitle:"Why BOSNA NELES?",
-        advantagesIntro:"An approach based on technical knowledge, practical work and an understanding of industrial requirements.",
-        adv1Title:"Industrial specialisation",
-        adv1Text:"Focus on industrial gearboxes, drive equipment and mechanical assemblies.",
-        adv2Title:"A range of services",
-        adv2Text:"A combination of overhauling, repair, maintenance and machining.",
-        adv3Title:"Technical approach",
-        adv3Text:"Work based on technical documentation, dimensions and specific job requirements.",
-        adv4Title:"Practical solutions",
-        adv4Text:"A focus on functionality and the needs of industrial systems.",
-        adv5Title:"Machining",
-        adv5Text:"Machining of various mechanical components using milling machines and lathes.",
-        adv6Title:"Responsible approach",
-        adv6Text:"Attention to customer requirements and technical details on every job.",
-        referencesTitle:"Industrial environment and references",
-        referencesIntro:"Lukavac and the surrounding area have a long industrial tradition and significant production systems.",
-        referenceText:"Industrial environment and production systems.",
-        galleryTitle:"Gallery",
-        galleryIntro:"Overview of industrial equipment, mechanical elements and the working environment.",
-        contactTitle:"Contact us",
-        contactIntro:"For information on services, technical requirements and cooperation opportunities, contact us.",
-        contactDetails:"Contact details",
-        companyLabel:"Company:",
-        addressLabel:"Address:",
-        emailLabel:"E-mail:",
-        contactNote:"In your inquiry, you can specify the type of equipment, description of the issue, required machining or attach technical documentation via e-mail.",
-        sendMessage:"Send an inquiry",
-        namePlaceholder:"Your name",
-        emailPlaceholder:"Your e-mail address",
-        subjectPlaceholder:"Subject",
-        messagePlaceholder:"Describe what you need...",
-        sendButton:"Send message",
         footerText:"Industrial gearboxes, drive equipment and machining.",
         rights:"All rights reserved."
     }
 };
+
+function fixRelativeUrls(container) {
+    container.querySelectorAll("[src]").forEach(el => {
+        const val = el.getAttribute("src");
+        if (val && val.startsWith("../")) {
+            el.setAttribute("src", val.slice(3));
+        }
+    });
+    container.querySelectorAll("[href]").forEach(el => {
+        const val = el.getAttribute("href");
+        if (!val) return;
+        if (val.startsWith("../index.html")) {
+            el.setAttribute("href", "#home");
+        } else if (val.startsWith("../")) {
+            el.setAttribute("href", val.slice(3));
+        } else if (!val.startsWith("http") && !val.startsWith("mailto:") && !val.startsWith("#") && val.endsWith(".html")) {
+            el.setAttribute("href", "SEKCIJE/" + val);
+        }
+    });
+}
 
 function applyLanguage(lang) {
     const dict = translations[lang] || translations.bs;
@@ -615,23 +542,19 @@ function applyLanguage(lang) {
         const key = el.getAttribute("data-i18n");
         if (dict[key] !== undefined) el.innerHTML = dict[key];
     });
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
-        const key = el.getAttribute("data-i18n-placeholder");
-        if (dict[key] !== undefined) el.placeholder = dict[key];
-    });
     try { localStorage.setItem("bosnaNelesLanguage", lang); } catch (_) {}
 }
 
 function bindContactForm() {
-    const form = document.getElementById("contactForm");
+    const form = document.querySelector("#kontakt form, #contactForm");
     if (!form || form.dataset.bound) return;
     form.dataset.bound = "1";
     form.addEventListener("submit", e => {
         e.preventDefault();
-        const name = document.getElementById("formName").value.trim();
-        const email = document.getElementById("formEmail").value.trim();
-        const subject = document.getElementById("formSubject").value.trim() || "Upit sa web stranice";
-        const message = document.getElementById("formMessage").value.trim();
+        const name = (form.querySelector("#formName, [name='name']")?.value || "").trim();
+        const email = (form.querySelector("#formEmail, [name='email']")?.value || "").trim();
+        const subject = (form.querySelector("#formSubject, [name='subject']")?.value || "Upit sa web stranice").trim();
+        const message = (form.querySelector("#formMessage, [name='message']")?.value || "").trim();
         const body = encodeURIComponent(`Ime: ${name}\nE-mail: ${email}\n\n${message}`);
         window.location.href = `mailto:info@bosna-neles.com?subject=${encodeURIComponent(subject)}&body=${body}`;
     });
@@ -639,14 +562,24 @@ function bindContactForm() {
 
 async function loadSections() {
     const slots = [...document.querySelectorAll("[data-section]")];
+    const parser = new DOMParser();
+
     await Promise.all(slots.map(async slot => {
         const url = slot.getAttribute("data-section");
         try {
             const res = await fetch(url, { cache: "no-cache" });
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            slot.innerHTML = await res.text();
+            const html = await res.text();
+            const doc = parser.parseFromString(html, "text/html");
+            const content = doc.querySelector("#sadrzaj, main") || doc.body;
+
+            // Ukloni ugniježđeni header/footer ako ih fajl slučajno ima
+            content.querySelectorAll("header, footer").forEach(n => n.remove());
+
+            slot.innerHTML = content.innerHTML;
+            fixRelativeUrls(slot);
         } catch (err) {
-            slot.innerHTML = `<div class="section-placeholder">Nije moguće učitati sekciju <b>${url}</b> (${err.message}).</div>`;
+            slot.innerHTML = `<div class="section-placeholder">Nije moguće učitati <b>${url}</b> (${err.message}).</div>`;
         }
     }));
 
