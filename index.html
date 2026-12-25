@@ -77,13 +77,22 @@ nav {
     display: flex;
     align-items: center;
     gap: 18px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    min-width: 0;
+    flex: 1;
+    justify-content: flex-end;
+    overflow-x: auto;
+    scrollbar-width: none;
 }
 
-nav a {
-    font-size: 14px;
-    font-weight: bold;
-    transition: .3s;
+nav::-webkit-scrollbar {
+    display: none;
+}
+
+nav a,
+nav .notif-wrapper,
+nav .language-select {
+    flex-shrink: 0;
 }
 
 nav a:hover {
@@ -325,8 +334,12 @@ footer a {
     }
 
     nav {
-        justify-content: center;
+        width: 100%;
+        flex: none;
+        justify-content: flex-start;
+        gap: 14px;
     }
+}
 }
 
 @media(max-width: 650px) {
@@ -348,6 +361,12 @@ footer a {
     }
 }
     #languageSelect {
+    width: 75px;
+    min-width: 75px;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+    .language-select {
     width: 75px;
     min-width: 75px;
     flex-shrink: 0;
