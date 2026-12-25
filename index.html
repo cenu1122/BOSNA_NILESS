@@ -340,7 +340,6 @@ footer a {
         gap: 14px;
     }
 }
-}
 
 @media(max-width: 650px) {
     nav {
@@ -1099,6 +1098,22 @@ document.addEventListener("click", (e) => {
     }
 });
 
+function t(key) {
+    const langSelect = document.getElementById("languageSelect");
+    const lang = (langSelect && langSelect.value) || "bs";
+    const dict = (typeof translations !== "undefined" && (translations[lang] || translations.bs)) || {};
+    return dict[key] ?? key;
+}
+
+function escapeHtml(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 function renderEmptyNotificationsIfNeeded() {
     const emptyEl = notifList.querySelector(".notif-empty");
 
@@ -1108,171 +1123,110 @@ function renderEmptyNotificationsIfNeeded() {
 }
 
 function formatirajNotifikaciju(row) {
-    const naslov =
-        row.NASLOV || row.naslov || t("notice");
-
-    const tekst =
-        row.PORUKA ||
-        row.poruka ||
-        row.TEKST ||
-        row.tekst ||
-        "";
-
-    const vrijeme =
-        row.DATUM_KREIRANJA ||
-        row.created_at ||
-        "";
-
-    const datumStr = vrijeme
-        ? new Date(vrijeme).toLocaleString(
-            document.documentElement.lang || "bs"
-          )
-        : "";
-
-    const escapeHTML = value =>
-        String(value).replace(/[&<>"']/g, char => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        })[char]);
+    const naslov = row.NASLOV || row.naslov || t("notice");
+    const tekst = row.PORUKA || row.poruka || row.TEKST || row.tekst || "";
+    const rawDate = row.DATUM_KREIRANJA || row.datum_kreiranja || row.created_at || null;
+    const vrijeme = rawDate ? new Date(rawDate).toLocaleString("bs-BA") : "";
 
     return `
         <div class="notif-item">
-            <strong>${escapeHTML(naslov)}</strong>
-            <div>${escapeHTML(tekst)}</div>
-            ${datumStr ? `<small>${escapeHTML(datumStr)}</small>` : ""}
+            <strong>${escapeHtml(naslov)}</strong>
+            <div>${escapeHtml(tekst)}</div>
+            ${vrijeme ? `<small>${escapeHtml(vrijeme)}</small>` : ""}
         </div>
     `;
 }
 
+function prependNotification(row, incrementUnread = false) {
+    const emptyEl = notifList.querySelector(".notif-empty");
+    if (emptyEl) emptyEl.remove();
+
+    notifList.insertAdjacentHTML("afterbegin", formatirajNotifikaciju(row));
+
+    if (incrementUnread && !notifDropdown.classList.contains("open")) {
+        unreadCount += 1;
+        notifBadge.textContent = String(unreadCount);
+        notifBadge.style.display = "inline-block";
+    }
+}
+
 async function ucitajNotifikacije() {
+    notifStatus.textContent = t("live");
+
     const { data, error } = await supabaseClient
         .schema("BOSNA_NELES")
         .from("NOTIFIKACIJE")
         .select("*")
-        .limit(5);
+        .order("id", { ascending: false })
+        .limit(15);
 
     if (error) {
-        notifList.innerHTML = `
-            <div class="notif-empty">${t("notificationError")}</div>
-        `;
-
+        console.error("Greška pri učitavanju notifikacija:", error);
         notifStatus.textContent = t("error");
+        notifList.innerHTML = `<div class="notif-empty">${escapeHtml(t("notificationError"))}</div>`;
         return;
     }
 
     if (!data || data.length === 0) {
-        notifList.innerHTML = `
-            <div class="notif-empty">${t("noNotifications")}</div>
-        `;
-
-        notifBadge.style.display = "none";
+        notifList.innerHTML = `<div class="notif-empty">${escapeHtml(t("noNotifications"))}</div>`;
         return;
     }
 
     notifList.innerHTML = data.map(formatirajNotifikaciju).join("");
-
-    notifBadge.textContent = data.length;
-    notifBadge.style.display = "inline-block";
 }
 
-function pokreniRealtimeNotifikacije() {
+function subscribeToNotifications() {
     supabaseClient
-        .channel("notifikacije-promjene")
+        .channel("bosna-neles-notifikacije")
         .on(
             "postgres_changes",
             {
-                event: "*",
+                event: "INSERT",
                 schema: "BOSNA_NELES",
                 table: "NOTIFIKACIJE"
             },
             (payload) => {
-
-                if (payload.eventType === "INSERT" && payload.new) {
-                    const emptyEl =
-                        notifList.querySelector(".notif-empty");
-
-                    if (emptyEl) {
-                        notifList.innerHTML = "";
-                    }
-
-                    notifList.insertAdjacentHTML(
-                        "afterbegin",
-                        formatirajNotifikaciju(payload.new)
-                    );
-
-                    if (!notifDropdown.classList.contains("open")) {
-                        unreadCount++;
-
-                        notifBadge.textContent = unreadCount;
-                        notifBadge.style.display = "inline-block";
-                    }
-
-                } else {
-                    ucitajNotifikacije();
+                if (payload && payload.new) {
+                    prependNotification(payload.new, true);
                 }
             }
         )
-        .subscribe();
+        .subscribe((status) => {
+            if (status === "SUBSCRIBED") {
+                notifStatus.textContent = t("live");
+            }
+        });
 }
 
-
-/* =====================================================
-   POKRETANJE STRANICE I IZBOR JEZIKA
-===================================================== */
-
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-/* IZBOR JEZIKA */
+const yearEl = document.getElementById("year");
+if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+}
 
 const languageSelect = document.getElementById("languageSelect");
+const savedLang = (() => {
+    try {
+        return localStorage.getItem("bosnaNelesLanguage");
+    } catch (_) {
+        return null;
+    }
+})();
+const initialLang = (typeof translations !== "undefined" && translations[savedLang]) ? savedLang : "bs";
 
-let savedLanguage = "bs";
-
-try {
-    savedLanguage =
-        localStorage.getItem("bosnaNelesLanguage") || "bs";
-} catch (error) {
-    savedLanguage = "bs";
+if (languageSelect) {
+    languageSelect.value = initialLang;
+    languageSelect.addEventListener("change", () => {
+        applyLanguage(languageSelect.value);
+        renderEmptyNotificationsIfNeeded();
+    });
 }
 
-if (!translations[savedLanguage]) {
-    savedLanguage = "bs";
-}
-
-languageSelect.value = savedLanguage;
-
-/* PROMJENA JEZIKA */
-
-languageSelect.addEventListener("change", function () {
-    applyLanguage(this.value);
-    renderEmptyNotificationsIfNeeded();
-
-    // Ažuriranje teksta dugmeta za odjavu
-    provjeriSesiju();
-});
-
-/* Primijeni jezik odmah */
-
-applyLanguage(savedLanguage);
-
-/* Učitaj sekcije pa primijeni izabrani jezik */
-
-loadSections().then(() => {
-    applyLanguage(languageSelect.value);
-    bindContactForm();
-});
-
-/* Ostale funkcije */
-
+applyLanguage(initialLang);
+bindContactForm();
+loadSections().then(() => bindContactForm());
 provjeriSesiju();
 ucitajNotifikacije();
-pokreniRealtimeNotifikacije();
-
+subscribeToNotifications();
 </script>
-
 </body>
 </html>
