@@ -67,6 +67,9 @@ header {
     width: 175px;
     max-height: 65px;
     object-fit: contain;
+    background: #ffffff;
+    padding: 4px 8px;
+    border-radius: 6px;
 }
 
 nav {
@@ -187,34 +190,58 @@ nav a:hover {
     font-size: 13px;
 }
 
-.hero {
-    min-height: 620px;
+/* Naslovna slika + prošireni tekst ISPOD slike */
+.hero-banner {
+    width: 100%;
+    background: var(--navy);
+}
+
+.hero-banner img {
+    width: 100%;
+    max-height: 540px;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-bar {
+    background: linear-gradient(90deg, #091d31 0%, #102b46 100%);
+    color: #ffffff;
+    padding: 46px 0;
+    border-top: 4px solid var(--orange);
+}
+
+.hero-bar-inner {
     display: flex;
     align-items: center;
-    color: white;
-    background:
-        linear-gradient(rgba(8,28,48,.58),rgba(8,28,48,.58)),
-        url("NALSOVNA.jpg") center/cover no-repeat;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
 }
 
-.hero-content {
-    max-width: 780px;
-    padding: 80px 0;
+.hero-copy {
+    max-width: 760px;
 }
 
-.hero h1 {
-    font-size: clamp(34px, 5vw, 58px);
-    line-height: 1.15;
-    margin-bottom: 25px;
+.hero-bar h1 {
+    font-size: clamp(26px, 3.4vw, 40px);
+    line-height: 1.2;
+    margin-bottom: 14px;
 }
 
-.hero h1 span {
+.hero-bar h1 span {
     color: var(--orange);
 }
 
-.hero p {
-    font-size: 19px;
-    margin-bottom: 30px;
+.hero-bar p {
+    color: #dce6f0;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.hero-bar p.hero-sub {
+    color: #b7c8d8;
+    font-size: 14.5px;
+    margin-bottom: 0;
 }
 
 .hero-actions {
@@ -227,12 +254,13 @@ nav a:hover {
     display: inline-block;
     background: var(--orange);
     color: white;
-    padding: 14px 27px;
+    padding: 13px 24px;
     border-radius: 5px;
     font-weight: bold;
     border: 2px solid var(--orange);
     transition: .3s;
     cursor: pointer;
+    font-size: 14px;
 }
 
 .btn:hover {
@@ -242,7 +270,7 @@ nav a:hover {
 }
 
 .btn-outline {
-    background: rgba(9,29,48,.45);
+    background: transparent;
     border: 2px solid var(--orange);
 }
 
@@ -254,225 +282,11 @@ section {
     padding: 85px 0;
 }
 
-.section-title {
-    text-align: center;
-    margin-bottom: 45px;
-}
-
-.section-title h2 {
-    color: var(--navy);
-    font-size: 34px;
-    margin-bottom: 12px;
-}
-
-.section-title p {
-    max-width: 750px;
-    margin: auto;
-    color: #687786;
-}
-
-.section-title::after {
-    content: "";
-    display: block;
-    width: 65px;
-    height: 4px;
-    background: var(--orange);
-    margin: 18px auto 0;
-}
-
-.about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 45px;
-    align-items: center;
-}
-
-.about-image img {
-    width: 100%;
-    height: 400px;
-    object-fit: cover;
-    border-radius: 8px;
-}
-
-.about-text h3 {
-    font-size: 27px;
-    color: var(--navy);
-    margin-bottom: 18px;
-}
-
-.about-text p {
-    margin-bottom: 15px;
-}
-
-.services {
-    background: var(--light);
-}
-
-.service-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.service-card {
-    background: white;
-    padding: 30px;
-    border-radius: 8px;
-    border-bottom: 4px solid var(--orange);
-    box-shadow: 0 5px 20px rgba(0,0,0,.06);
-    transition: .3s;
-}
-
-.service-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 10px 25px rgba(0,0,0,.1);
-}
-
-.service-number {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--navy);
-    color: white;
-    font-weight: bold;
-    font-size: 19px;
-    margin-bottom: 20px;
-}
-
-.service-card h3 {
-    color: var(--navy);
-    margin-bottom: 12px;
-    font-size: 20px;
-}
-
-.references {
-    background: var(--navy);
-    color: white;
-}
-
-.references .section-title h2,
-.references .section-title p {
-    color: white;
-}
-
-.reference-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.reference-item {
-    padding: 30px;
-    background: rgba(255,255,255,.08);
-    border: 1px solid rgba(255,255,255,.15);
-    text-align: center;
-    border-radius: 7px;
-}
-
-.reference-item h3 {
-    color: var(--orange);
-    font-size: 22px;
-    margin-bottom: 10px;
-}
-
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-}
-
-.gallery-grid img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 6px;
-    transition: .3s;
-}
-
-.gallery-grid img:hover {
-    transform: scale(1.03);
-}
-
-.contact {
-    background: var(--light);
-}
-
-.contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 45px;
-}
-
-.contact-info h3,
-.contact-form h3 {
-    color: var(--navy);
-    font-size: 24px;
-    margin-bottom: 20px;
-}
-
-.contact-info p {
-    margin-bottom: 14px;
-}
-
-.contact-info strong {
-    color: var(--navy);
-}
-
-.contact-form input,
-.contact-form textarea {
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 15px;
-    border: 1px solid #d5dce2;
-    border-radius: 5px;
-    font-family: inherit;
-    font-size: 15px;
-}
-
-.contact-form textarea {
-    min-height: 140px;
-    resize: vertical;
-}
-
-.contact-form button {
-    border: none;
-    cursor: pointer;
-    font-size: 16px;
-}
-
 .section-placeholder {
     padding: 40px 0;
     text-align: center;
     color: #687786;
     font-size: 14px;
-}
-
-.pagehead {
-    background: var(--navy);
-    color: #fff;
-    padding: 42px 0;
-}
-
-.pagehead .crumb {
-    font-size: 13px;
-    opacity: .8;
-    margin-bottom: 8px;
-}
-
-.pagehead h1 {
-    font-size: 32px;
-    margin-bottom: 6px;
-}
-
-.notice {
-    background: #fff8e6;
-    border-left: 4px solid var(--orange);
-    padding: 14px 16px;
-    border-radius: 5px;
-    margin-top: 18px;
 }
 
 footer {
@@ -500,32 +314,9 @@ footer a {
     nav {
         justify-content: center;
     }
-
-    .service-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
 }
 
 @media(max-width: 650px) {
-    .about-grid,
-    .contact-grid,
-    .service-grid,
-    .reference-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        min-height: 520px;
-    }
-
-    .hero p {
-        font-size: 16px;
-    }
-
     nav {
         gap: 12px;
     }
@@ -537,10 +328,6 @@ footer a {
     section {
         padding: 60px 0;
     }
-
-    .gallery-grid img {
-        height: 170px;
-    }
 }
 </style>
 </head>
@@ -550,7 +337,7 @@ footer a {
 <header>
     <div class="container header-inner">
         <a href="#home" class="logo">
-            <img src="LOGO.png" alt="BOSNA NELES d.o.o. logo">
+            <img src="SLIKE/LOGO.png" alt="BOSNA NELES d.o.o. logo">
         </a>
 
         <nav>
@@ -592,11 +379,19 @@ footer a {
 </header>
 
 <main id="sectionsRoot">
-    <section class="hero" id="home">
-        <div class="container">
-            <div class="hero-content">
-                <h1 data-i18n="heroTitle">Pouzdana rješenja za <span>industrijske pogone</span></h1>
-                <p data-i18n="heroText">Izrada, reparacija, remont i održavanje industrijskih reduktora, pogonske opreme i mašinskih elemenata.</p>
+    <section class="hero-banner" id="home">
+        <img src="SLIKE/NALSOVNA.jpg" alt="BOSNA NELESS d.o.o. Lukavac – industrijska rješenja">
+        <div class="hero-bar">
+            <div class="container hero-bar-inner">
+                <div class="hero-copy">
+                    <h1 data-i18n="heroTitle">Pouzdana rješenja za <span>industrijske pogone</span></h1>
+                    <p data-i18n="heroText">
+                        Izrada, reparacija, remont i održavanje industrijskih reduktora, pogonske opreme i mašinskih elemenata prema tehničkoj dokumentaciji i zahtjevima kupca.
+                    </p>
+                    <p class="hero-sub" data-i18n="heroSub">
+                        Fokusirani smo na dugoročnu pouzdanost, brzu dijagnostiku, preciznu mašinsku obradu na glodalicama i strugovima te kontinuiranu tehničku podršku za rudarstvo, energetiku i tešku industriju.
+                    </p>
+                </div>
                 <div class="hero-actions">
                     <a href="KONTAKKT.html" class="btn">Pošalji upit</a>
                     <a href="REGOSTRACJA.html" class="btn btn-outline">Registracija</a>
@@ -646,8 +441,8 @@ const translations = {
         navHome:"Početna", navAbout:"O nama", navServices:"Usluge",
         navReferences:"Reference", navMedia:"Novosti", navGallery:"Galerija", navContact:"Kontakt",
         heroTitle:'Pouzdana rješenja za <span>industrijske pogone</span>',
-        heroText:"Izrada, reparacija, remont i održavanje industrijskih reduktora, pogonske opreme i mašinskih elemenata.",
-        heroButton:"Upoznajte naše usluge",
+        heroText:"Izrada, reparacija, remont i održavanje industrijskih reduktora, pogonske opreme i mašinskih elemenata prema tehničkoj dokumentaciji i zahtjevima kupca.",
+        heroSub:"Fokusirani smo na dugoročnu pouzdanost, brzu dijagnostiku, preciznu mašinsku obradu na glodalicama i strugovima te kontinuiranu tehničku podršku za rudarstvo, energetiku i tešku industriju.",
         footerText:"Industrijski reduktori, pogonska oprema i mašinska obrada.",
         rights:"Sva prava zadržana."
     },
@@ -655,8 +450,8 @@ const translations = {
         navHome:"Home", navAbout:"About us", navServices:"Services",
         navReferences:"References", navMedia:"News", navGallery:"Gallery", navContact:"Contact",
         heroTitle:'Reliable solutions for <span>industrial facilities</span>',
-        heroText:"Manufacturing, repair, overhaul and maintenance of industrial gearboxes, drive equipment and mechanical components.",
-        heroButton:"Explore our services",
+        heroText:"Manufacturing, repair, overhaul and maintenance of industrial gearboxes, drive equipment and mechanical components built to technical specifications.",
+        heroSub:"Focused on long-term reliability, fast diagnostics, precision milling and turning, and continuous technical support for mining, energy and heavy industry.",
         footerText:"Industrial gearboxes, drive equipment and machining.",
         rights:"All rights reserved."
     }
