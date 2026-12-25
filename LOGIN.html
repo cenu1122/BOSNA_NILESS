@@ -328,9 +328,9 @@ forma.addEventListener("submit", async function (event) {
         status.textContent = "Uspješno ste prijavljeni! Preusmjeravanje...";
         status.className = "success";
 
-        // Preusmjerava na početnu stranicu nakon 1 sekunde
+        // Preusmjerava na dashboard nakon 1 sekunde
         setTimeout(() => {
-            window.location.href = "index.html";
+            window.location.href = "dashboard.html";
         }, 1000);
 
     } catch (error) {
