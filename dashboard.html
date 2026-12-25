@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | BOSNA NELES d.o.o. Lukavac</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --navy: #102b46;
+            --navy-dark: #091d31;
+            --orange: #f28c28;
+            --light: #f4f7fa;
+            --white: #ffffff;
+            --text: #293746;
+            --muted: #697887;
+            --border: #d6dee6;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.5;
+        }
+        header {
+            background: var(--navy-dark);
+            color: var(--white);
+            padding: 14px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+        }
+        .header-inner {
+            max-width: 1320px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .brand img {
+            max-height: 44px;
+            background: #fff;
+            padding: 3px 7px;
+            border-radius: 6px;
+        }
+        .brand span {
+            color: var(--orange);
+        }
+        .user-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+        .user-email {
+            color: #dce6f0;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--orange);
+            color: #fff;
+            text-decoration: none;
+            border: 2px solid var(--orange);
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn:hover {
+            background: #d97616;
+            border-color: #d97616;
+        }
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+        .btn-outline:hover {
+            border-color: var(--orange);
+            background: var(--orange);
+        }
+        main {
+            max-width: 1320px;
+            margin: 30px auto 60px;
+            padding: 0 20px;
+        }
+        .top-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .top-title h1 {
+            color: var(--navy);
+            font-size: 28px;
+        }
+        .top-title p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 26px;
+        }
+        .stat-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 20px 22px;
+            border-left: 5px solid var(--orange);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+        }
+        .stat-card .label {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+        .stat-card .value {
+            font-size: 30px;
+            font-weight: bold;
+            color: var(--navy);
+        }
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .link-card {
+            background: var(--navy);
+            color: #fff;
+            text-decoration: none;
+            padding: 14px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.2s;
+        }
+        .link-card:hover {
+            background: var(--orange);
+            transform: translateY(-1px);
+        }
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 26px;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        .card-header h2 {
+            color: var(--navy);
+            font-size: 20px;
+        }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+        .tab-btn {
+            background: #e9eff5;
+            color: var(--navy);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background: var(--navy);
+            color: #fff;
+        }
+        .tab-panel {
+            display: none;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        .table-wrap {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+        th, td {
+            padding: 11px 12px;
+            border-bottom: 1px solid #e6ecf2;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background: #f1f5f9;
+            color: var(--navy);
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        tr:hover td {
+            background: #f8fafc;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: bold;
+            background: #fff3e0;
+            color: #b45309;
+        }
+        .empty {
+            padding: 20px;
+            text-align: center;
+            color: var(--muted);
+        }
+        .err {
+            padding: 12px 14px;
+            background: #fdeaea;
+            color: #a32323;
+            border-radius: 7px;
+            font-size: 13.5px;
+            margin-bottom: 12px;
+        }
+        footer {
+            background: var(--navy-dark);
+            color: #d3dce4;
+            text-align: center;
+            padding: 22px 20px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a href="index.html" class="brand">
+            <img src="LOGO.png" alt="BOSNA NELES logo">
+            <span>BOSNA NELES</span>
+        </a>
+        <div class="user-bar">
+            <span class="user-email" id="userEmail">Provjera sesije...</span>
+            <a href="index.html" class="btn btn-outline">Web stranica</a>
+            <a href="https://github.com/cenu1122/BOSNA_NILESS/tree/main" target="_blank" rel="noopener" class="btn btn-outline">GitHub Repo</a>
+            <button type="button" class="btn" id="logoutBtn">Odjava</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="top-title">
+        <div>
+            <h1>Kontrolna tabla (Dashboard)</h1>
+            <p>Pregled ponuda, kontakt upita, notifikacija i brzih linkova projekta BOSNA_NILESS.</p>
+        </div>
+        <button type="button" class="btn" id="refreshBtn">Osvježi podatke</button>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="label">Zahtjevi za ponudu (PONUDE)</div>
+            <div class="value" id="statPonude">-</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">Kontakt upiti (KONTAKT_UPITI)</div>
+            <div class="value" id="statUpiti">-</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">Notifikacije (NOTIFIKACIJE)</div>
+            <div class="value" id="statNotif">-</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Brzi linkovi iz GitHub repozitorija (main)</h2>
+        </div>
+        <div class="links-grid">
+            <a class="link-card" href="index.html">Početna (index.html) <span>→</span></a>
+            <a class="link-card" href="KONTAKKT.html">Kontakt (KONTAKKT.html) <span>→</span></a>
+            <a class="link-card" href="SEKCIJE/ZAHTJEV_ZA_PONUDU.html">Zahtjev za ponudu <span>→</span></a>
+            <a class="link-card" href="REGOSTRACJA.html">Registracija <span>→</span></a>
+            <a class="link-card" href="LOGIN.html">Prijava (LOGIN.html) <span>→</span></a>
+            <a class="link-card" href="https://github.com/cenu1122/BOSNA_NILESS/tree/main" target="_blank" rel="noopener">GitHub / tree/main <span>↗</span></a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="tabs">
+            <button type="button" class="tab-btn active" data-tab="ponude">Ponude (PONUDE)</button>
+            <button type="button" class="tab-btn" data-tab="upiti">Kontakt upiti (KONTAKT_UPITI)</button>
+            <button type="button" class="tab-btn" data-tab="notifikacije">Notifikacije (NOTIFIKACIJE)</button>
+        </div>
+
+        <div id="tab-ponude" class="tab-panel active">
+            <div id="err-ponude"></div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Datum</th>
+                            <th>Firma / Ime</th>
+                            <th>Kontakt</th>
+                            <th>Usluga / Oprema</th>
+                            <th>Kol.</th>
+                            <th>Hitnost</th>
+                            <th>Status</th>
+                            <th>Opis</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-ponude">
+                        <tr><td colspan="8" class="empty">Učitavanje ponuda...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="tab-upiti" class="tab-panel">
+            <div id="err-upiti"></div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ime / Prezime</th>
+                            <th>Kompanija</th>
+                            <th>E-mail / Telefon</th>
+                            <th>Usluga</th>
+                            <th>Poruka</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-upiti">
+                        <tr><td colspan="5" class="empty">Učitavanje upita...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="tab-notifikacije" class="tab-panel">
+            <div id="err-notifikacije"></div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Datum</th>
+                            <th>Naslov</th>
+                            <th>Poruka</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-notifikacije">
+                        <tr><td colspan="3" class="empty">Učitavanje notifikacija...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    © <span id="year"></span> BOSNA NELES d.o.o. Lukavac · Dashboard
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://uduwpvdjmanrgpumdrfh.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY,
+    { db: { schema: "BOSNA_NELES" } }
+);
+
+document.getElementById("year").textContent = String(new Date().getFullYear());
+
+function esc(v) {
+    return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function fmtDate(val) {
+    if (!val) return "-";
+    const d = new Date(val);
+    return isNaN(d.getTime()) ? String(val) : d.toLocaleString("bs-BA");
+}
+
+/* Tabovi */
+document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    });
+});
+
+async function provjeriSesiju() {
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error || !data.session) {
+        window.location.href = "LOGIN.html";
+        return false;
+    }
+    document.getElementById("userEmail").textContent = data.session.user.email || "Prijavljen";
+    return true;
+}
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+    await supabaseClient.auth.signOut();
+    window.location.href = "LOGIN.html";
+});
+
+async function ucitajPonude() {
+    const errEl = document.getElementById("err-ponude");
+    const tbody = document.getElementById("tbody-ponude");
+    errEl.innerHTML = "";
+
+    const { data, error } = await supabaseClient
+        .schema("BOSNA_NELES")
+        .from("PONUDE")
+        .select("*")
+        .order("id", { ascending: false })
+        .limit(50);
+
+    if (error) {
+        errEl.innerHTML = `<div class="err">Greška (PONUDE): ${esc(error.message)}</div>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="empty">Nema pristupa tabeli PONUDE.</td></tr>`;
+        document.getElementById("statPonude").textContent = "!";
+        return;
+    }
+
+    document.getElementById("statPonude").textContent = String(data.length);
+    if (!data.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="empty">Trenutno nema zahtjeva za ponudu.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = data.map(r => `
+        <tr>
+            <td>${esc(fmtDate(r.DATUM_KREIRANJA || r.created_at))}</td>
+            <td><strong>${esc(r.KOMPANIJA || "-")}</strong><br>${esc(r.IME || "")}</td>
+            <td>${esc(r.EMAIL || "-")}<br>${esc(r.TELEFON || "")}</td>
+            <td>${esc(r.USLUGA || "-")}<br><small>${esc(r.TIP_OPREME || "")}</small></td>
+            <td>${esc(r.KOLICINA ?? 1)}</td>
+            <td>${esc(r.HITNOST || "-")}</td>
+            <td><span class="badge">${esc(r.STATUS || "Novo")}</span></td>
+            <td>${esc(r.OPIS || r.NAPOMENA || "-")}</td>
+        </tr>
+    `).join("");
+}
+
+async function ucitajUpite() {
+    const errEl = document.getElementById("err-upiti");
+    const tbody = document.getElementById("tbody-upiti");
+    errEl.innerHTML = "";
+
+    const { data, error } = await supabaseClient
+        .schema("BOSNA_NELES")
+        .from("KONTAKT_UPITI")
+        .select("*")
+        .limit(50);
+
+    if (error) {
+        errEl.innerHTML = `<div class="err">Greška (KONTAKT_UPITI): ${esc(error.message)}</div>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="empty">Nema pristupa tabeli KONTAKT_UPITI.</td></tr>`;
+        document.getElementById("statUpiti").textContent = "!";
+        return;
+    }
+
+    document.getElementById("statUpiti").textContent = String(data.length);
+    if (!data.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty">Trenutno nema kontakt upita.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = data.map(r => `
+        <tr>
+            <td><strong>${esc(r.IME || "")} ${esc(r.PREZIME || "")}</strong></td>
+            <td>${esc(r.KOMPANIJA || "-")}</td>
+            <td>${esc(r.EMAIL || "-")}<br>${esc(r.TELEFON || "")}</td>
+            <td>${esc(r.USLUGA || "-")}</td>
+            <td>${esc(r.PORUKA || "-")}</td>
+        </tr>
+    `).join("");
+}
+
+async function ucitajNotifikacije() {
+    const errEl = document.getElementById("err-notifikacije");
+    const tbody = document.getElementById("tbody-notifikacije");
+    errEl.innerHTML = "";
+
+    const { data, error } = await supabaseClient
+        .schema("BOSNA_NELES")
+        .from("NOTIFIKACIJE")
+        .select("*")
+        .order("id", { ascending: false })
+        .limit(50);
+
+    if (error) {
+        errEl.innerHTML = `<div class="err">Greška (NOTIFIKACIJE): ${esc(error.message)}</div>`;
+        tbody.innerHTML = `<tr><td colspan="3" class="empty">Nema pristupa tabeli NOTIFIKACIJE.</td></tr>`;
+        document.getElementById("statNotif").textContent = "!";
+        return;
+    }
+
+    document.getElementById("statNotif").textContent = String(data.length);
+    if (!data.length) {
+        tbody.innerHTML = `<tr><td colspan="3" class="empty">Trenutno nema notifikacija.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = data.map(r => `
+        <tr>
+            <td>${esc(fmtDate(r.DATUM_KREIRANJA || r.created_at))}</td>
+            <td><strong>${esc(r.NASLOV || "Obavještenje")}</strong></td>
+            <td>${esc(r.PORUKA || "")}</td>
+        </tr>
+    `).join("");
+}
+
+async function osvjeziSve() {
+    await Promise.all([ucitajPonude(), ucitajUpite(), ucitajNotifikacije()]);
+}
+
+document.getElementById("refreshBtn").addEventListener("click", osvjeziSve);
+
+(async () => {
+    const ok = await provjeriSesiju();
+    if (ok) {
+        await osvjeziSve();
+    }
+})();
+</script>
+</body>
+</html>
