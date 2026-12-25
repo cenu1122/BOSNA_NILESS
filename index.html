@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bs">
 <head>
@@ -190,7 +191,7 @@ nav a:hover {
     font-size: 13px;
 }
 
-/* Naslovna slika + prošireni tekst ISPOD slike */
+/* Naslovna slika */
 .hero-banner {
     width: 100%;
     background: var(--navy);
@@ -328,6 +329,11 @@ footer a {
     section {
         padding: 60px 0;
     }
+
+    .notif-dropdown {
+        right: -70px;
+        width: min(300px, 90vw);
+    }
 }
 </style>
 </head>
@@ -347,86 +353,167 @@ footer a {
             <a href="#reference" data-i18n="navReferences">Reference</a>
             <a href="#galerija" data-i18n="navGallery">Galerija</a>
             <a href="#novosti" data-i18n="navMedia">Novosti</a>
-            <a href="#dokumenti">Dokumenti</a>
+            <a href="#dokumenti" data-i18n="navDocuments">Dokumenti</a>
             <a href="#kontakt" data-i18n="navContact">Kontakt</a>
 
-            <!-- Notifikacije (tabela BOSNA_NELES.NOTIFIKACIJE) -->
             <div class="notif-wrapper">
-                <button type="button" class="notif-btn" id="notifToggle" aria-label="Notifikacije">
+                <button type="button" class="notif-btn" id="notifToggle"
+                        aria-label="Notifikacije" data-i18n-aria="notifications">
                     🔔 <span class="notif-badge" id="notifBadge">0</span>
                 </button>
+
                 <div class="notif-dropdown" id="notifDropdown">
                     <div class="notif-header">
-                        <span>Notifikacije</span>
-                        <span id="notifStatus">uživo</span>
+                        <span data-i18n="notifications">Notifikacije</span>
+                        <span id="notifStatus" data-i18n="live">uživo</span>
                     </div>
                     <div id="notifList">
-                        <div class="notif-empty">Učitavanje notifikacija...</div>
+                        <div class="notif-empty" data-i18n="loadingNotifications">
+                            Učitavanje notifikacija...
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <select class="language-select" id="languageSelect" aria-label="Izbor jezika">
+            <select class="language-select" id="languageSelect"
+                    aria-label="Izbor jezika" data-i18n-aria="chooseLanguage">
                 <option value="bs">BS</option>
                 <option value="en">EN</option>
                 <option value="de">DE</option>
                 <option value="it">IT</option>
                 <option value="es">ES</option>
                 <option value="fr">FR</option>
+                <option value="nl">NL</option>
             </select>
         </nav>
     </div>
 </header>
 
 <main id="sectionsRoot">
+
     <section class="hero-banner" id="home">
-        <img src="SLIKE/NALSOVNA.jpg" alt="BOSNA NELESS d.o.o. Lukavac – industrijska rješenja">
+        <img src="SLIKE/NALSOVNA.jpg"
+             alt="BOSNA NELES d.o.o. Lukavac – industrijska rješenja">
+
         <div class="hero-bar">
             <div class="container hero-bar-inner">
                 <div class="hero-copy">
-                    <h1 data-i18n="heroTitle">Pouzdana rješenja za <span>industrijske pogone</span></h1>
+                    <h1 data-i18n="heroTitle">
+                        Pouzdana rješenja za <span>industrijske pogone</span>
+                    </h1>
+
                     <p data-i18n="heroText">
-                        Izrada, reparacija, remont i održavanje industrijskih reduktora, pogonske opreme i mašinskih elemenata prema tehničkoj dokumentaciji i zahtjevima kupca.
+                        Izrada, reparacija, remont i održavanje industrijskih reduktora,
+                        pogonske opreme i mašinskih elemenata prema tehničkoj
+                        dokumentaciji i zahtjevima kupca.
                     </p>
+
                     <p class="hero-sub" data-i18n="heroSub">
-                        Fokusirani smo na dugoročnu pouzdanost, brzu dijagnostiku, preciznu mašinsku obradu na glodalicama i strugovima te kontinuiranu tehničku podršku za rudarstvo, energetiku i tešku industriju.
+                        Fokusirani smo na dugoročnu pouzdanost, brzu dijagnostiku,
+                        preciznu mašinsku obradu na glodalicama i strugovima te
+                        kontinuiranu tehničku podršku za rudarstvo, energetiku i
+                        tešku industriju.
                     </p>
                 </div>
+
                 <div class="hero-actions">
-                    <a href="KONTAKKT.html" class="btn">Pošalji upit</a>
-                    <a href="REGOSTRACJA.html" class="btn btn-outline">Registracija</a>
-                    <a href="LOGIN.html" class="btn btn-outline" id="loginBtnHero">Prijava</a>
-                    <button type="button" class="btn btn-outline" id="logoutBtnHero" style="display:none;">Odjava</button>
+                    <a href="KONTAKKT.html" class="btn" data-i18n="btnInquiry">
+                        Pošalji upit
+                    </a>
+
+                    <a href="REGOSTRACJA.html" class="btn btn-outline"
+                       data-i18n="btnRegister">
+                        Registracija
+                    </a>
+
+                    <a href="LOGIN.html" class="btn btn-outline"
+                       id="loginBtnHero" data-i18n="btnLogin">
+                        Prijava
+                    </a>
+
+                    <button type="button" class="btn btn-outline"
+                            id="logoutBtnHero" style="display:none;">
+                        Odjava
+                    </button>
                 </div>
             </div>
         </div>
     </section>
 
-    <div id="o-nama" data-section="SEKCIJE/o-nama.html"><div class="section-placeholder">Učitavanje: O nama...</div></div>
-    <div id="usluge" data-section="SEKCIJE/usluge.html"><div class="section-placeholder">Učitavanje: Usluge...</div></div>
-    <div id="reference" data-section="SEKCIJE/reference.html"><div class="section-placeholder">Učitavanje: Reference...</div></div>
-    <div id="galerija" data-section="SEKCIJE/galerija.html"><div class="section-placeholder">Učitavanje: Galerija...</div></div>
-    <div id="novosti" data-section="SEKCIJE/novosti.html"><div class="section-placeholder">Učitavanje: Novosti...</div></div>
-    <div id="dokumenti" data-section="SEKCIJE/dokumenti.html"><div class="section-placeholder">Učitavanje: Dokumenti...</div></div>
-    <div id="kontakt" data-section="SEKCIJE/kontakt.html"><div class="section-placeholder">Učitavanje: Kontakt...</div></div>
+    <div id="o-nama" data-section="SEKCIJE/o-nama.html">
+        <div class="section-placeholder" data-i18n="loadingAbout">
+            Učitavanje: O nama...
+        </div>
+    </div>
+
+    <div id="usluge" data-section="SEKCIJE/usluge.html">
+        <div class="section-placeholder" data-i18n="loadingServices">
+            Učitavanje: Usluge...
+        </div>
+    </div>
+
+    <div id="reference" data-section="SEKCIJE/reference.html">
+        <div class="section-placeholder" data-i18n="loadingReferences">
+            Učitavanje: Reference...
+        </div>
+    </div>
+
+    <div id="galerija" data-section="SEKCIJE/galerija.html">
+        <div class="section-placeholder" data-i18n="loadingGallery">
+            Učitavanje: Galerija...
+        </div>
+    </div>
+
+    <div id="novosti" data-section="SEKCIJE/novosti.html">
+        <div class="section-placeholder" data-i18n="loadingNews">
+            Učitavanje: Novosti...
+        </div>
+    </div>
+
+    <div id="dokumenti" data-section="SEKCIJE/dokumenti.html">
+        <div class="section-placeholder" data-i18n="loadingDocuments">
+            Učitavanje: Dokumenti...
+        </div>
+    </div>
+
+    <div id="kontakt" data-section="SEKCIJE/kontakt.html">
+        <div class="section-placeholder" data-i18n="loadingContact">
+            Učitavanje: Kontakt...
+        </div>
+    </div>
+
 </main>
 
 <footer>
     <div class="container">
         <p><strong>BOSNA NELES d.o.o. Lukavac</strong></p>
-        <p data-i18n="footerText">Industrijski reduktori, pogonska oprema i mašinska obrada.</p>
-        <p>
-            Kontakt: <a href="https://github.com/cenu1122" target="_blank" rel="noopener">cenu1122</a> ·
-            <a href="KONTAKKT.html">Pošalji upit</a> ·
-            <a href="REGOSTRACJA.html">Registracija</a> ·
-            <a href="LOGIN.html">Prijava</a>
+
+        <p data-i18n="footerText">
+            Industrijski reduktori, pogonska oprema i mašinska obrada.
         </p>
-        <p>© <span id="year"></span> BOSNA NELES d.o.o. <span data-i18n="rights">Sva prava zadržana.</span></p>
+
+        <p>
+            <span data-i18n="contactLabel">Kontakt:</span>
+            <a href="https://github.com/cenu1122" target="_blank" rel="noopener">cenu1122</a>
+            · <a href="KONTAKKT.html" data-i18n="btnInquiry">Pošalji upit</a>
+            · <a href="REGOSTRACJA.html" data-i18n="btnRegister">Registracija</a>
+            · <a href="LOGIN.html" data-i18n="btnLogin">Prijava</a>
+        </p>
+
+        <p>
+            © <span id="year"></span> BOSNA NELES d.o.o.
+            <span data-i18n="rights">Sva prava zadržana.</span>
+        </p>
     </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+/* =====================================================
+   SUPABASE POVEZIVANJE
+===================================================== */
+
 const SUPABASE_URL = "https://uduwpvdjmanrgpumdrfh.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45";
 
@@ -436,66 +523,426 @@ const supabaseClient = window.supabase.createClient(
     { db: { schema: "BOSNA_NELES" } }
 );
 
+
+/* =====================================================
+   PREVODI – 7 JEZIKA
+===================================================== */
+
 const translations = {
+
+    /* BOSANSKI */
     bs: {
-        navHome:"Početna", navAbout:"O nama", navServices:"Usluge",
-        navReferences:"Reference", navMedia:"Novosti", navGallery:"Galerija", navContact:"Kontakt",
+        navHome:"Početna",
+        navAbout:"O nama",
+        navServices:"Usluge",
+        navReferences:"Reference",
+        navMedia:"Novosti",
+        navGallery:"Galerija",
+        navDocuments:"Dokumenti",
+        navContact:"Kontakt",
+
         heroTitle:'Pouzdana rješenja za <span>industrijske pogone</span>',
         heroText:"Izrada, reparacija, remont i održavanje industrijskih reduktora, pogonske opreme i mašinskih elemenata prema tehničkoj dokumentaciji i zahtjevima kupca.",
         heroSub:"Fokusirani smo na dugoročnu pouzdanost, brzu dijagnostiku, preciznu mašinsku obradu na glodalicama i strugovima te kontinuiranu tehničku podršku za rudarstvo, energetiku i tešku industriju.",
+
+        btnInquiry:"Pošalji upit",
+        btnRegister:"Registracija",
+        btnLogin:"Prijava",
+        btnLogout:"Odjava",
+
+        notifications:"Notifikacije",
+        live:"uživo",
+        loadingNotifications:"Učitavanje notifikacija...",
+        noNotifications:"Trenutno nema notifikacija.",
+        notificationError:"Nema pristupa tabeli NOTIFIKACIJE.",
+        error:"greška",
+        notice:"Obavještenje",
+
+        loadingAbout:"Učitavanje: O nama...",
+        loadingServices:"Učitavanje: Usluge...",
+        loadingReferences:"Učitavanje: Reference...",
+        loadingGallery:"Učitavanje: Galerija...",
+        loadingNews:"Učitavanje: Novosti...",
+        loadingDocuments:"Učitavanje: Dokumenti...",
+        loadingContact:"Učitavanje: Kontakt...",
+        sectionError:"Nije moguće učitati",
+
         footerText:"Industrijski reduktori, pogonska oprema i mašinska obrada.",
-        rights:"Sva prava zadržana."
+        contactLabel:"Kontakt:",
+        rights:"Sva prava zadržana.",
+
+        chooseLanguage:"Izbor jezika"
     },
+
+    /* ENGLESKI */
     en: {
-        navHome:"Home", navAbout:"About us", navServices:"Services",
-        navReferences:"References", navMedia:"News", navGallery:"Gallery", navContact:"Contact",
+        navHome:"Home",
+        navAbout:"About us",
+        navServices:"Services",
+        navReferences:"References",
+        navMedia:"News",
+        navGallery:"Gallery",
+        navDocuments:"Documents",
+        navContact:"Contact",
+
         heroTitle:'Reliable solutions for <span>industrial facilities</span>',
-        heroText:"Manufacturing, repair, overhaul and maintenance of industrial gearboxes, drive equipment and mechanical components built to technical specifications.",
-        heroSub:"Focused on long-term reliability, fast diagnostics, precision milling and turning, and continuous technical support for mining, energy and heavy industry.",
+        heroText:"Manufacturing, repair, overhaul and maintenance of industrial gearboxes, drive equipment and mechanical components according to technical documentation and customer requirements.",
+        heroSub:"We focus on long-term reliability, fast diagnostics, precision milling and turning, and continuous technical support for mining, energy and heavy industry.",
+
+        btnInquiry:"Send an inquiry",
+        btnRegister:"Register",
+        btnLogin:"Login",
+        btnLogout:"Logout",
+
+        notifications:"Notifications",
+        live:"live",
+        loadingNotifications:"Loading notifications...",
+        noNotifications:"There are currently no notifications.",
+        notificationError:"No access to the NOTIFIKACIJE table.",
+        error:"error",
+        notice:"Notice",
+
+        loadingAbout:"Loading: About us...",
+        loadingServices:"Loading: Services...",
+        loadingReferences:"Loading: References...",
+        loadingGallery:"Loading: Gallery...",
+        loadingNews:"Loading: News...",
+        loadingDocuments:"Loading: Documents...",
+        loadingContact:"Loading: Contact...",
+        sectionError:"Unable to load",
+
         footerText:"Industrial gearboxes, drive equipment and machining.",
-        rights:"All rights reserved."
+        contactLabel:"Contact:",
+        rights:"All rights reserved.",
+
+        chooseLanguage:"Choose language"
+    },
+
+    /* NJEMAČKI */
+    de: {
+        navHome:"Startseite",
+        navAbout:"Über uns",
+        navServices:"Dienstleistungen",
+        navReferences:"Referenzen",
+        navMedia:"Neuigkeiten",
+        navGallery:"Galerie",
+        navDocuments:"Dokumente",
+        navContact:"Kontakt",
+
+        heroTitle:'Zuverlässige Lösungen für <span>Industrieanlagen</span>',
+        heroText:"Herstellung, Reparatur, Überholung und Wartung von Industriegetrieben, Antriebstechnik und Maschinenelementen nach technischen Unterlagen und Kundenanforderungen.",
+        heroSub:"Wir konzentrieren uns auf langfristige Zuverlässigkeit, schnelle Diagnose, präzise Fräs- und Dreharbeiten sowie kontinuierliche technische Unterstützung für Bergbau, Energie und Schwerindustrie.",
+
+        btnInquiry:"Anfrage senden",
+        btnRegister:"Registrieren",
+        btnLogin:"Anmelden",
+        btnLogout:"Abmelden",
+
+        notifications:"Benachrichtigungen",
+        live:"live",
+        loadingNotifications:"Benachrichtigungen werden geladen...",
+        noNotifications:"Zurzeit gibt es keine Benachrichtigungen.",
+        notificationError:"Kein Zugriff auf die Tabelle NOTIFIKACIJE.",
+        error:"Fehler",
+        notice:"Mitteilung",
+
+        loadingAbout:"Wird geladen: Über uns...",
+        loadingServices:"Wird geladen: Dienstleistungen...",
+        loadingReferences:"Wird geladen: Referenzen...",
+        loadingGallery:"Wird geladen: Galerie...",
+        loadingNews:"Wird geladen: Neuigkeiten...",
+        loadingDocuments:"Wird geladen: Dokumente...",
+        loadingContact:"Wird geladen: Kontakt...",
+        sectionError:"Konnte nicht geladen werden",
+
+        footerText:"Industriegetriebe, Antriebstechnik und mechanische Bearbeitung.",
+        contactLabel:"Kontakt:",
+        rights:"Alle Rechte vorbehalten.",
+
+        chooseLanguage:"Sprache auswählen"
+    },
+
+    /* ITALIJANSKI */
+    it: {
+        navHome:"Home",
+        navAbout:"Chi siamo",
+        navServices:"Servizi",
+        navReferences:"Referenze",
+        navMedia:"Notizie",
+        navGallery:"Galleria",
+        navDocuments:"Documenti",
+        navContact:"Contatto",
+
+        heroTitle:'Soluzioni affidabili per <span>impianti industriali</span>',
+        heroText:"Produzione, riparazione, revisione e manutenzione di riduttori industriali, apparecchiature di trasmissione e componenti meccanici secondo la documentazione tecnica e le esigenze del cliente.",
+        heroSub:"Ci concentriamo sull'affidabilità a lungo termine, sulla diagnostica rapida, sulla lavorazione di precisione con fresatrici e torni e sul supporto tecnico continuo per l'industria mineraria, energetica e pesante.",
+
+        btnInquiry:"Invia richiesta",
+        btnRegister:"Registrazione",
+        btnLogin:"Accedi",
+        btnLogout:"Esci",
+
+        notifications:"Notifiche",
+        live:"in diretta",
+        loadingNotifications:"Caricamento notifiche...",
+        noNotifications:"Al momento non ci sono notifiche.",
+        notificationError:"Nessun accesso alla tabella NOTIFIKACIJE.",
+        error:"errore",
+        notice:"Avviso",
+
+        loadingAbout:"Caricamento: Chi siamo...",
+        loadingServices:"Caricamento: Servizi...",
+        loadingReferences:"Caricamento: Referenze...",
+        loadingGallery:"Caricamento: Galleria...",
+        loadingNews:"Caricamento: Notizie...",
+        loadingDocuments:"Caricamento: Documenti...",
+        loadingContact:"Caricamento: Contatto...",
+        sectionError:"Impossibile caricare",
+
+        footerText:"Riduttori industriali, apparecchiature di trasmissione e lavorazioni meccaniche.",
+        contactLabel:"Contatto:",
+        rights:"Tutti i diritti riservati.",
+
+        chooseLanguage:"Seleziona lingua"
+    },
+
+    /* ŠPANSKI */
+    es: {
+        navHome:"Inicio",
+        navAbout:"Sobre nosotros",
+        navServices:"Servicios",
+        navReferences:"Referencias",
+        navMedia:"Noticias",
+        navGallery:"Galería",
+        navDocuments:"Documentos",
+        navContact:"Contacto",
+
+        heroTitle:'Soluciones fiables para <span>instalaciones industriales</span>',
+        heroText:"Fabricación, reparación, revisión y mantenimiento de reductores industriales, equipos de transmisión y componentes mecánicos según la documentación técnica y los requisitos del cliente.",
+        heroSub:"Nos centramos en la fiabilidad a largo plazo, el diagnóstico rápido, el mecanizado de precisión mediante fresadoras y tornos, y el soporte técnico continuo para la minería, la energía y la industria pesada.",
+
+        btnInquiry:"Enviar consulta",
+        btnRegister:"Registrarse",
+        btnLogin:"Iniciar sesión",
+        btnLogout:"Cerrar sesión",
+
+        notifications:"Notificaciones",
+        live:"en directo",
+        loadingNotifications:"Cargando notificaciones...",
+        noNotifications:"Actualmente no hay notificaciones.",
+        notificationError:"No hay acceso a la tabla NOTIFIKACIJE.",
+        error:"error",
+        notice:"Aviso",
+
+        loadingAbout:"Cargando: Sobre nosotros...",
+        loadingServices:"Cargando: Servicios...",
+        loadingReferences:"Cargando: Referencias...",
+        loadingGallery:"Cargando: Galería...",
+        loadingNews:"Cargando: Noticias...",
+        loadingDocuments:"Cargando: Documentos...",
+        loadingContact:"Cargando: Contacto...",
+        sectionError:"No se pudo cargar",
+
+        footerText:"Reductores industriales, equipos de transmisión y mecanizado.",
+        contactLabel:"Contacto:",
+        rights:"Todos los derechos reservados.",
+
+        chooseLanguage:"Elegir idioma"
+    },
+
+    /* FRANCUSKI */
+    fr: {
+        navHome:"Accueil",
+        navAbout:"À propos",
+        navServices:"Services",
+        navReferences:"Références",
+        navMedia:"Actualités",
+        navGallery:"Galerie",
+        navDocuments:"Documents",
+        navContact:"Contact",
+
+        heroTitle:'Des solutions fiables pour les <span>installations industrielles</span>',
+        heroText:"Fabrication, réparation, révision et maintenance de réducteurs industriels, d'équipements d'entraînement et de composants mécaniques selon la documentation technique et les exigences du client.",
+        heroSub:"Nous nous concentrons sur la fiabilité à long terme, le diagnostic rapide, l'usinage de précision sur fraiseuses et tours, ainsi que le support technique continu pour les secteurs minier, énergétique et industriel lourd.",
+
+        btnInquiry:"Envoyer une demande",
+        btnRegister:"Inscription",
+        btnLogin:"Connexion",
+        btnLogout:"Déconnexion",
+
+        notifications:"Notifications",
+        live:"en direct",
+        loadingNotifications:"Chargement des notifications...",
+        noNotifications:"Il n'y a actuellement aucune notification.",
+        notificationError:"Accès impossible à la table NOTIFIKACIJE.",
+        error:"erreur",
+        notice:"Avis",
+
+        loadingAbout:"Chargement : À propos...",
+        loadingServices:"Chargement : Services...",
+        loadingReferences:"Chargement : Références...",
+        loadingGallery:"Chargement : Galerie...",
+        loadingNews:"Chargement : Actualités...",
+        loadingDocuments:"Chargement : Documents...",
+        loadingContact:"Chargement : Contact...",
+        sectionError:"Impossible de charger",
+
+        footerText:"Réducteurs industriels, équipements d'entraînement et usinage mécanique.",
+        contactLabel:"Contact :",
+        rights:"Tous droits réservés.",
+
+        chooseLanguage:"Choisir la langue"
+    },
+
+    /* HOLANDSKI / NIZOZEMSKI */
+    nl: {
+        navHome:"Home",
+        navAbout:"Over ons",
+        navServices:"Diensten",
+        navReferences:"Referenties",
+        navMedia:"Nieuws",
+        navGallery:"Galerij",
+        navDocuments:"Documenten",
+        navContact:"Contact",
+
+        heroTitle:'Betrouwbare oplossingen voor <span>industriële installaties</span>',
+        heroText:"Productie, reparatie, revisie en onderhoud van industriële tandwielkasten, aandrijfapparatuur en mechanische onderdelen volgens technische documentatie en de eisen van de klant.",
+        heroSub:"Wij richten ons op betrouwbaarheid op lange termijn, snelle diagnose, nauwkeurige verspaning met freesmachines en draaibanken en voortdurende technische ondersteuning voor de mijnbouw, energiesector en zware industrie.",
+
+        btnInquiry:"Aanvraag versturen",
+        btnRegister:"Registreren",
+        btnLogin:"Inloggen",
+        btnLogout:"Uitloggen",
+
+        notifications:"Meldingen",
+        live:"live",
+        loadingNotifications:"Meldingen laden...",
+        noNotifications:"Er zijn momenteel geen meldingen.",
+        notificationError:"Geen toegang tot de tabel NOTIFIKACIJE.",
+        error:"fout",
+        notice:"Bericht",
+
+        loadingAbout:"Laden: Over ons...",
+        loadingServices:"Laden: Diensten...",
+        loadingReferences:"Laden: Referenties...",
+        loadingGallery:"Laden: Galerij...",
+        loadingNews:"Laden: Nieuws...",
+        loadingDocuments:"Laden: Documenten...",
+        loadingContact:"Laden: Contact...",
+        sectionError:"Kan niet worden geladen",
+
+        footerText:"Industriële tandwielkasten, aandrijfapparatuur en mechanische bewerking.",
+        contactLabel:"Contact:",
+        rights:"Alle rechten voorbehouden.",
+
+        chooseLanguage:"Taal kiezen"
     }
 };
+
+
+/* =====================================================
+   FUNKCIJE ZA JEZIK
+===================================================== */
+
+function t(key) {
+    const lang = document.getElementById("languageSelect")?.value || "bs";
+    const dict = translations[lang] || translations.bs;
+    return dict[key] ?? translations.bs[key] ?? key;
+}
+
+function applyLanguage(lang) {
+    if (!translations[lang]) {
+        lang = "bs";
+    }
+
+    const dict = translations[lang];
+
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+
+        if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+        }
+    });
+
+    document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+        const key = el.getAttribute("data-i18n-aria");
+
+        if (dict[key] !== undefined) {
+            el.setAttribute("aria-label", dict[key]);
+        }
+    });
+
+    const logoutBtn = document.getElementById("logoutBtnHero");
+
+    if (logoutBtn && logoutBtn.dataset.email) {
+        logoutBtn.textContent =
+            t("btnLogout") + " (" + logoutBtn.dataset.email + ")";
+    }
+
+    try {
+        localStorage.setItem("bosnaNelesLanguage", lang);
+    } catch (_) {}
+}
+
+
+/* =====================================================
+   POPRAVKA RELATIVNIH LINKOVA I SLIKA
+===================================================== */
 
 function fixRelativeUrls(container) {
     container.querySelectorAll("[src]").forEach(el => {
         const val = el.getAttribute("src");
+
         if (val && val.startsWith("../")) {
             el.setAttribute("src", val.slice(3));
         }
     });
+
     container.querySelectorAll("[href]").forEach(el => {
         const val = el.getAttribute("href");
+
         if (!val) return;
+
         if (val.startsWith("../index.html")) {
             el.setAttribute("href", "#home");
         } else if (val.startsWith("../")) {
             el.setAttribute("href", val.slice(3));
-        } else if (!val.startsWith("http") && !val.startsWith("mailto:") && !val.startsWith("#") && val.endsWith(".html")) {
+        } else if (
+            !val.startsWith("http") &&
+            !val.startsWith("mailto:") &&
+            !val.startsWith("#") &&
+            val.endsWith(".html")
+        ) {
             el.setAttribute("href", "SEKCIJE/" + val);
         }
     });
 }
 
-function applyLanguage(lang) {
-    const dict = translations[lang] || translations.bs;
-    document.documentElement.lang = lang;
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key] !== undefined) el.innerHTML = dict[key];
-    });
-    try { localStorage.setItem("bosnaNelesLanguage", lang); } catch (_) {}
-}
+
+/* =====================================================
+   KONTAKT FORMA
+===================================================== */
 
 function bindContactForm() {
     const form = document.querySelector("#kontakt form, #contactForm");
+
     if (!form || form.dataset.bound) return;
+
     form.dataset.bound = "1";
+
     form.addEventListener("submit", e => {
         e.preventDefault();
         window.location.href = "KONTAKKT.html";
     });
 }
+
+
+/* =====================================================
+   UČITAVANJE SEKCIJA
+===================================================== */
 
 async function loadSections() {
     const slots = [...document.querySelectorAll("[data-section]")];
@@ -503,67 +950,125 @@ async function loadSections() {
 
     await Promise.all(slots.map(async slot => {
         const url = slot.getAttribute("data-section");
+
         try {
             const res = await fetch(url, { cache: "no-cache" });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+            if (!res.ok) {
+                throw new Error(`HTTP ${res.status}`);
+            }
+
             const html = await res.text();
             const doc = parser.parseFromString(html, "text/html");
-            const content = doc.querySelector("#sadrzaj, main") || doc.body;
+
+            const content =
+                doc.querySelector("#sadrzaj, main") || doc.body;
 
             content.querySelectorAll("header, footer").forEach(n => n.remove());
 
             slot.innerHTML = content.innerHTML;
+
             fixRelativeUrls(slot);
+
         } catch (err) {
-            slot.innerHTML = `<div class="section-placeholder">Nije moguće učitati <b>${url}</b> (${err.message}).</div>`;
+            slot.innerHTML = `
+                <div class="section-placeholder">
+                    ${t("sectionError")}
+                    <b>${url}</b> (${err.message}).
+                </div>
+            `;
         }
     }));
 
     const langSelect = document.getElementById("languageSelect");
-    const savedLang = (() => {
-        try { return localStorage.getItem("bosnaNelesLanguage"); } catch (_) { return null; }
-    })();
+
+    let savedLang = null;
+
+    try {
+        savedLang = localStorage.getItem("bosnaNelesLanguage");
+    } catch (_) {}
+
     const activeLang = translations[savedLang] ? savedLang : "bs";
+
     if (langSelect) {
         langSelect.value = activeLang;
-        langSelect.addEventListener("change", () => applyLanguage(langSelect.value));
+
+        langSelect.addEventListener("change", () => {
+            applyLanguage(langSelect.value);
+            renderEmptyNotificationsIfNeeded();
+        });
     }
+
     applyLanguage(activeLang);
     bindContactForm();
 }
 
-/* --- Login / Sesija --- */
+
+/* =====================================================
+   PRIJAVA I ODJAVA KORISNIKA
+===================================================== */
+
 const loginBtnHero = document.getElementById("loginBtnHero");
 const logoutBtnHero = document.getElementById("logoutBtnHero");
 
 async function provjeriSesiju() {
-    const { data: { session } } = await supabaseClient.auth.getSession();
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error) {
+        console.error("Greška pri provjeri sesije:", error);
+        return;
+    }
+
+    const session = data.session;
+
     if (session && session.user) {
         loginBtnHero.style.display = "none";
         logoutBtnHero.style.display = "inline-block";
-        logoutBtnHero.textContent = "Odjava (" + session.user.email + ")";
+
+        logoutBtnHero.dataset.email = session.user.email || "";
+        logoutBtnHero.textContent =
+            t("btnLogout") + " (" + (session.user.email || "") + ")";
+
     } else {
         loginBtnHero.style.display = "inline-block";
         logoutBtnHero.style.display = "none";
+        delete logoutBtnHero.dataset.email;
     }
 }
 
 logoutBtnHero.addEventListener("click", async () => {
-    await supabaseClient.auth.signOut();
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        console.error("Greška pri odjavi:", error);
+        return;
+    }
+
     provjeriSesiju();
 });
 
-/* --- Notifikacije (BOSNA_NELES.NOTIFIKACIJE) --- */
+supabaseClient.auth.onAuthStateChange(() => {
+    provjeriSesiju();
+});
+
+
+/* =====================================================
+   NOTIFIKACIJE – BOSNA_NELES.NOTIFIKACIJE
+===================================================== */
+
 const notifToggle = document.getElementById("notifToggle");
 const notifDropdown = document.getElementById("notifDropdown");
 const notifBadge = document.getElementById("notifBadge");
 const notifList = document.getElementById("notifList");
 const notifStatus = document.getElementById("notifStatus");
+
 let unreadCount = 0;
 
 notifToggle.addEventListener("click", (e) => {
     e.stopPropagation();
+
     notifDropdown.classList.toggle("open");
+
     if (notifDropdown.classList.contains("open")) {
         unreadCount = 0;
         notifBadge.style.display = "none";
@@ -577,16 +1082,50 @@ document.addEventListener("click", (e) => {
     }
 });
 
+function renderEmptyNotificationsIfNeeded() {
+    const emptyEl = notifList.querySelector(".notif-empty");
+
+    if (emptyEl) {
+        emptyEl.textContent = t("noNotifications");
+    }
+}
+
 function formatirajNotifikaciju(row) {
-    const naslov = row.NASLOV || row.naslov || "Obavještenje";
-    const tekst = row.PORUKA || row.poruka || row.TEKST || row.tekst || "";
-    const vrijeme = row.DATUM_KREIRANJA || row.created_at || "";
-    const datumStr = vrijeme ? new Date(vrijeme).toLocaleString("bs-BA") : "";
+    const naslov =
+        row.NASLOV || row.naslov || t("notice");
+
+    const tekst =
+        row.PORUKA ||
+        row.poruka ||
+        row.TEKST ||
+        row.tekst ||
+        "";
+
+    const vrijeme =
+        row.DATUM_KREIRANJA ||
+        row.created_at ||
+        "";
+
+    const datumStr = vrijeme
+        ? new Date(vrijeme).toLocaleString(
+            document.documentElement.lang || "bs"
+          )
+        : "";
+
+    const escapeHTML = value =>
+        String(value).replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+
     return `
         <div class="notif-item">
-            <strong>${naslov}</strong>
-            <div>${tekst}</div>
-            ${datumStr ? `<small>${datumStr}</small>` : ""}
+            <strong>${escapeHTML(naslov)}</strong>
+            <div>${escapeHTML(tekst)}</div>
+            ${datumStr ? `<small>${escapeHTML(datumStr)}</small>` : ""}
         </div>
     `;
 }
@@ -599,17 +1138,25 @@ async function ucitajNotifikacije() {
         .limit(5);
 
     if (error) {
-        notifList.innerHTML = `<div class="notif-empty">Nema pristupa tabeli NOTIFIKACIJE.</div>`;
-        notifStatus.textContent = "greška";
+        notifList.innerHTML = `
+            <div class="notif-empty">${t("notificationError")}</div>
+        `;
+
+        notifStatus.textContent = t("error");
         return;
     }
 
     if (!data || data.length === 0) {
-        notifList.innerHTML = `<div class="notif-empty">Trenutno nema notifikacija.</div>`;
+        notifList.innerHTML = `
+            <div class="notif-empty">${t("noNotifications")}</div>
+        `;
+
+        notifBadge.style.display = "none";
         return;
     }
 
     notifList.innerHTML = data.map(formatirajNotifikaciju).join("");
+
     notifBadge.textContent = data.length;
     notifBadge.style.display = "inline-block";
 }
@@ -619,17 +1166,33 @@ function pokreniRealtimeNotifikacije() {
         .channel("notifikacije-promjene")
         .on(
             "postgres_changes",
-            { event: "*", schema: "BOSNA_NELES", table: "NOTIFIKACIJE" },
+            {
+                event: "*",
+                schema: "BOSNA_NELES",
+                table: "NOTIFIKACIJE"
+            },
             (payload) => {
+
                 if (payload.eventType === "INSERT" && payload.new) {
-                    const emptyEl = notifList.querySelector(".notif-empty");
-                    if (emptyEl) notifList.innerHTML = "";
-                    notifList.insertAdjacentHTML("afterbegin", formatirajNotifikaciju(payload.new));
+                    const emptyEl =
+                        notifList.querySelector(".notif-empty");
+
+                    if (emptyEl) {
+                        notifList.innerHTML = "";
+                    }
+
+                    notifList.insertAdjacentHTML(
+                        "afterbegin",
+                        formatirajNotifikaciju(payload.new)
+                    );
+
                     if (!notifDropdown.classList.contains("open")) {
                         unreadCount++;
+
                         notifBadge.textContent = unreadCount;
                         notifBadge.style.display = "inline-block";
                     }
+
                 } else {
                     ucitajNotifikacije();
                 }
@@ -638,11 +1201,20 @@ function pokreniRealtimeNotifikacije() {
         .subscribe();
 }
 
-document.getElementById("year").textContent = new Date().getFullYear();
+
+/* =====================================================
+   POKRETANJE STRANICE
+===================================================== */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
 loadSections();
 provjeriSesiju();
 ucitajNotifikacije();
 pokreniRealtimeNotifikacije();
+
 </script>
+
 </body>
 </html>
