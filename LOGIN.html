@@ -294,6 +294,11 @@
 const SUPABASE_URL = "https://uduwpvdjmanrgpumdrfh.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45";
 
+// Ovdje upiši e-mail adrese administratora (mala slova)
+const ADMIN_EMAILS = [
+    "admin@bosnaniles.ba"
+];
+
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_ANON_KEY
@@ -304,6 +309,16 @@ document.getElementById("godina").textContent = new Date().getFullYear();
 const forma = document.getElementById("login-forma");
 const dugme = document.getElementById("dugme-prijava");
 const status = document.getElementById("status-poruke");
+
+function odrediOdrediste(user) {
+    const email = (user?.email || "").toLowerCase().trim();
+    const role = String(user?.user_metadata?.role || user?.app_metadata?.role || "").toLowerCase().trim();
+
+    if (role === "admin" || ADMIN_EMAILS.includes(email)) {
+        return "ADMIN/DASHBOARD.html";
+    }
+    return "KORISNIK/DASHBOARD.html";
+}
 
 forma.addEventListener("submit", async function (event) {
     event.preventDefault();
@@ -325,13 +340,14 @@ forma.addEventListener("submit", async function (event) {
 
         if (error) throw error;
 
+        const targetUrl = odrediOdrediste(data.user);
+
         status.textContent = "Uspješno ste prijavljeni! Preusmjeravanje...";
         status.className = "success";
 
-        // Preusmjerava na dashboard nakon 1 sekunde
         setTimeout(() => {
-            window.location.href = "dashboard.html";
-        }, 1000);
+            window.location.href = targetUrl;
+        }, 800);
 
     } catch (error) {
         console.error("LOGIN GREŠKA:", error);
