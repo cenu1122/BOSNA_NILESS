@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Zahtjev za ponudu – BOSNA NELES d.o.o. Lukavac. Izrada, reparacija, remont i mašinska obrada.">
+    <title>Zahtjev za ponudu | BOSNA NELES d.o.o. Lukavac</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --navy: #102b46;
+            --navy-dark: #091d31;
+            --orange: #f28c28;
+            --light: #f4f7fa;
+            --white: #ffffff;
+            --text: #293746;
+            --muted: #697887;
+            --border: #d6dee6;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        header {
+            background: var(--navy-dark);
+            color: var(--white);
+            padding: 16px 6%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 21px;
+            font-weight: bold;
+        }
+        .logo img {
+            max-height: 48px;
+            background: #ffffff;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+        .logo span {
+            color: var(--orange);
+        }
+        nav {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: color 0.25s;
+        }
+        nav a:hover,
+        nav a.active {
+            color: var(--orange);
+        }
+        .hero {
+            background:
+                linear-gradient(rgba(9, 29, 49, 0.88), rgba(9, 29, 49, 0.88)),
+                url("NALSOVNA.jpg") center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 72px 20px;
+        }
+        .hero h1 {
+            font-size: clamp(30px, 4.5vw, 44px);
+            margin-bottom: 12px;
+        }
+        .hero-line {
+            width: 75px;
+            height: 4px;
+            background: var(--orange);
+            margin: 16px auto;
+            border-radius: 5px;
+        }
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+            color: #dce6f0;
+            font-size: 16px;
+        }
+        main {
+            max-width: 1060px;
+            margin: 48px auto 70px;
+            padding: 0 20px;
+        }
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 36px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        }
+        .block-title {
+            color: var(--navy);
+            font-size: 19px;
+            margin: 28px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #edf2f7;
+        }
+        .block-title:first-child {
+            margin-top: 0;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .field {
+            margin-bottom: 16px;
+        }
+        .field.full {
+            grid-column: 1 / -1;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            color: var(--navy);
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+        .hint {
+            display: block;
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--text);
+            background: #fff;
+        }
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(242, 140, 40, 0.14);
+        }
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+        .checks {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(220px, 1fr));
+            gap: 10px 18px;
+            margin-bottom: 18px;
+        }
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: normal;
+            cursor: pointer;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 10px 12px;
+            border-radius: 7px;
+        }
+        .check-item input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+            accent-color: var(--orange);
+        }
+        .submit-btn {
+            width: 100%;
+            border: none;
+            background: var(--orange);
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 15px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.25s, transform 0.25s;
+            margin-top: 10px;
+        }
+        .submit-btn:hover {
+            background: #d97616;
+            transform: translateY(-1px);
+        }
+        .submit-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+        #status-poruke {
+            margin-top: 18px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            display: none;
+            font-size: 14px;
+        }
+        #status-poruke.success {
+            display: block;
+            background: #e8f7ed;
+            color: #176b36;
+            border: 1px solid #86efac;
+        }
+        #status-poruke.error {
+            display: block;
+            background: #fdeaea;
+            color: #a32323;
+            border: 1px solid #fca5a5;
+        }
+        footer {
+            background: var(--navy-dark);
+            color: #d3dce4;
+            text-align: center;
+            padding: 28px 20px;
+            font-size: 14px;
+        }
+        footer a {
+            color: var(--orange);
+            text-decoration: none;
+        }
+        @media (max-width: 820px) {
+            .grid-2, .grid-3, .checks {
+                grid-template-columns: 1fr;
+            }
+            .card {
+                padding: 22px;
+            }
+            .header-content {
+                justify-content: center;
+            }
+            nav {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <a href="index.html" class="logo">
+            <img src="LOGO.png" alt="BOSNA NELES logo">
+            <span>BOSNA NELES</span>
+        </a>
+        <nav>
+            <a href="index.html">Početna</a>
+            <a href="KONTAKKT.html">Kontakt</a>
+            <a href="ZAHTJEV_ZA_PONUDU.html" class="active">Zahtjev za ponudu</a>
+            <a href="REGOSTRACJA.html">Registracija</a>
+            <a href="LOGIN.html">Prijava</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Zahtjev za ponudu</h1>
+    <div class="hero-line"></div>
+    <p>
+        Popunite tehničke podatke kako bismo vam mogli pripremiti tačnu ponudu,
+        rok izrade i okvirnu cijenu.
+    </p>
+</section>
+
+<main>
+    <div class="card">
+        <form id="ponuda-forma">
+            <h2 class="block-title">1. Kontakt i podaci o kupcu</h2>
+            <div class="grid-2">
+                <div class="field">
+                    <label for="ime">Ime i prezime *</label>
+                    <input type="text" id="ime" required placeholder="npr. Mirza Kovačević">
+                </div>
+                <div class="field">
+                    <label for="kompanija">Naziv firme / pogona *</label>
+                    <input type="text" id="kompanija" required placeholder="npr. Rudnik / Fabrika d.o.o.">
+                </div>
+                <div class="field">
+                    <label for="email">E-mail adresa *</label>
+                    <input type="email" id="email" required placeholder="nabavka@firma.ba">
+                </div>
+                <div class="field">
+                    <label for="telefon">Telefon / Viber / WhatsApp *</label>
+                    <input type="tel" id="telefon" required placeholder="+387 ...">
+                </div>
+            </div>
+
+            <h2 class="block-title">2. Šta vam je potrebno?</h2>
+            <div class="checks">
+                <label class="check-item">
+                    <input type="checkbox" name="usluge" value="Izrada novog reduktora">
+                    Izrada novog reduktora
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" name="usluge" value="Remont / reparacija reduktora">
+                    Remont / reparacija reduktora
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" name="usluge" value="Izrada zupčanika / vratila">
+                    Izrada zupčanika / vratila
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" name="usluge" value="Mašinska obrada (struganje / glodanje)">
+                    Mašinska obrada (struganje / glodanje)
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" name="usluge" value="Dijagnostika i terenski uviđaj">
+                    Dijagnostika i terenski uviđaj
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" name="usluge" value="Spojnice / pogonska oprema">
+                    Spojnice / pogonska oprema
+                </label>
+            </div>
+
+            <h2 class="block-title">3. Tehnički podaci i količina</h2>
+            <div class="grid-3">
+                <div class="field">
+                    <label for="tip-opreme">Tip / oznaka opreme ili dijela</label>
+                    <input type="text" id="tip-opreme" placeholder="npr. TS-400, pužni reduktor...">
+                </div>
+                <div class="field">
+                    <label for="kolicina">Količina (kom) *</label>
+                    <input type="number" id="kolicina" min="1" value="1" required>
+                </div>
+                <div class="field">
+                    <label for="hitnost">Hitnost / prioritet</label>
+                    <select id="hitnost">
+                        <option value="Standardno">Standardno</option>
+                        <option value="Hitno (havarija / zastoj)">Hitno (havarija / zastoj)</option>
+                        <option value="Plansko održavanje">Plansko održavanje</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="field">
+                    <label for="prenosni-odnos">Prenosni odnos / snaga / obrtaji</label>
+                    <input type="text" id="prenosni-odnos" placeholder="npr. i = 28.5, P = 37 kW, 1450 o/min">
+                </div>
+                <div class="field">
+                    <label for="rok">Željeni rok isporuke</label>
+                    <input type="text" id="rok" placeholder="npr. do 15.01. ili što prije">
+                </div>
+                <div class="field full">
+                    <label for="dokumentacija">Imate li crtež, uzorak ili fotografije?</label>
+                    <select id="dokumentacija">
+                        <option value="Da, imamo tehnički crtež / nacrt">Da, imamo tehnički crtež / nacrt</option>
+                        <option value="Da, šaljemo uzorak / oštećeni dio">Da, šaljemo uzorak / oštećeni dio</option>
+                        <option value="Imamo samo fotografije i natpisnu pločicu">Imamo samo fotografije i natpisnu pločicu</option>
+                        <option value="Nemamo dokumentaciju – potrebna izmjera">Nemamo dokumentaciju – potrebna izmjera</option>
+                    </select>
+                </div>
+                <div class="field full">
+                    <label for="opis">Detaljan opis zahtjeva i napomene *</label>
+                    <textarea id="opis" required placeholder="Opišite kvar, dimenzije, materijal, način preuzimanja/dostave i sve dodatne zahtjeve..."></textarea>
+                    <span class="hint">Ako imate PDF/CAD fajlove ili slike, možete ih poslati naknadno nakon potvrde upita.</span>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="dugme-slanje">Pošalji zahtjev za ponudu</button>
+            <div id="status-poruke" role="status" aria-live="polite"></div>
+        </form>
+    </div>
+</main>
+
+<footer>
+    <p>© <span id="godina"></span> BOSNA NELES d.o.o. Lukavac · <a href="index.html">Početna</a> · <a href="KONTAKKT.html">Kontakt</a></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://uduwpvdjmanrgpumdrfh.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY,
+    { db: { schema: "BOSNA_NELES" } }
+);
+
+document.getElementById("godina").textContent = new Date().getFullYear();
+
+const forma = document.getElementById("ponuda-forma");
+const dugme = document.getElementById("dugme-slanje");
+const statusEl = document.getElementById("status-poruke");
+
+function prikaziStatus(tip, poruka) {
+    statusEl.className = tip;
+    statusEl.textContent = poruka;
+}
+
+forma.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!forma.reportValidity()) return;
+
+    const izabraneUsluge = [...document.querySelectorAll('input[name="usluge"]:checked')]
+        .map(el => el.value);
+
+    const tipOpreme = document.getElementById("tip-opreme").value.trim();
+    const kolicina = Number(document.getElementById("kolicina").value) || 1;
+    const hitnost = document.getElementById("hitnost").value;
+    const prenosniOdnos = document.getElementById("prenosni-odnos").value.trim();
+    const rok = document.getElementById("rok").value.trim();
+    const dokumentacija = document.getElementById("dokumentacija").value;
+    const opis = document.getElementById("opis").value.trim();
+
+    const slozenaNapomena = [
+        "Usluge: " + (izabraneUsluge.length ? izabraneUsluge.join(", ") : "Nije označeno"),
+        "Hitnost: " + hitnost,
+        "Prenosni odnos/snaga: " + (prenosniOdnos || "-"),
+        "Željeni rok: " + (rok || "-"),
+        "Dokumentacija: " + dokumentacija,
+        "Opis: " + opis
+    ].join("\n");
+
+    const podaci = {
+        IME: document.getElementById("ime").value.trim(),
+        KOMPANIJA: document.getElementById("kompanija").value.trim(),
+        EMAIL: document.getElementById("email").value.trim(),
+        TELEFON: document.getElementById("telefon").value.trim(),
+        USLUGA: izabraneUsluge.join(", ") || "Zahtjev za ponudu",
+        TIP_OPREME: tipOpreme || null,
+        KOLICINA: kolicina,
+        HITNOST: hitnost,
+        PRENOSNI_ODNOS: prenosniOdnos || null,
+        ROK_ISPORUKE: rok || null,
+        DOKUMENTACIJA: dokumentacija,
+        OPIS: opis,
+        NAPOMENA: slozenaNapomena
+    };
+
+    dugme.disabled = true;
+    dugme.textContent = "Slanje zahtjeva...";
+    prikaziStatus("success", "Slanje zahtjeva za ponudu...");
+
+    try {
+        const { error } = await supabaseClient
+            .schema("BOSNA_NELES")
+            .from("PONUDE")
+            .insert([podaci]);
+
+        if (error) throw error;
+
+        await supabaseClient
+            .schema("BOSNA_NELES")
+            .from("NOTIFIKACIJE")
+            .insert([{
+                NASLOV: "Novi zahtjev za ponudu",
+                PORUKA: `${podaci.KOMPANIJA} (${podaci.IME}) – ${kolicina} kom`
+            }]);
+
+        prikaziStatus("success", "Zahtjev za ponudu je uspješno sačuvan u tabeli PONUDE.");
+        forma.reset();
+    } catch (err) {
+        prikaziStatus("error", "Greška pri slanju u PONUDE: " + err.message);
+    } finally {
+        dugme.disabled = false;
+        dugme.textContent = "Pošalji zahtjev za ponudu";
+    }
+});
+</script>
+</body>
+</html>
