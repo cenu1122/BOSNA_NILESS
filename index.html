@@ -91,12 +91,24 @@ nav a:hover {
 }
 
 .language-select {
-    padding: 9px 12px;
-    border: 1px solid rgba(255,255,255,.4);
-    border-radius: 5px;
-    background: var(--navy-light);
-    color: white;
+    display: inline-block;
+    min-width: 65px;
+    padding: 10px 12px;
+    border: 2px solid #f28c28;
+    border-radius: 6px;
+    background-color: #193e60;
+    color: #ffffff;
     cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    position: relative;
+    z-index: 2000;
+    pointer-events: auto;
+}
+
+.language-select option {
+    background: #ffffff;
+    color: #102b46;
 }
 
 /* Notifikacije */
@@ -980,27 +992,7 @@ async function loadSections() {
         }
     }));
 
-    const langSelect = document.getElementById("languageSelect");
-
-    let savedLang = null;
-
-    try {
-        savedLang = localStorage.getItem("bosnaNelesLanguage");
-    } catch (_) {}
-
-    const activeLang = translations[savedLang] ? savedLang : "bs";
-
-    if (langSelect) {
-        langSelect.value = activeLang;
-
-        langSelect.addEventListener("change", () => {
-            applyLanguage(langSelect.value);
-            renderEmptyNotificationsIfNeeded();
-        });
-    }
-
-    applyLanguage(activeLang);
-    bindContactForm();
+    
 }
 
 
@@ -1213,7 +1205,29 @@ loadSections();
 provjeriSesiju();
 ucitajNotifikacije();
 pokreniRealtimeNotifikacije();
+/* IZBOR JEZIKA – POKREĆE SE ODMAH */
 
+const languageSelect = document.getElementById("languageSelect");
+
+let savedLanguage = "bs";
+
+try {
+    savedLanguage =
+        localStorage.getItem("bosnaNelesLanguage") || "bs";
+} catch (error) {}
+
+if (!translations[savedLanguage]) {
+    savedLanguage = "bs";
+}
+
+languageSelect.value = savedLanguage;
+
+languageSelect.addEventListener("change", function () {
+    applyLanguage(this.value);
+    renderEmptyNotificationsIfNeeded();
+});
+
+applyLanguage(savedLanguage);
 </script>
 
 </body>
