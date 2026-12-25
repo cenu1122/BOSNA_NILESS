@@ -3,9 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="BOSNA NELES d.o.o. Lukavac – izrada, remont i reparacija industrijskih reduktora, pogonske opreme i mašinska obrada na glodalicama i strugovima.">
-<title>BOSNA NELES d.o.o. Lukavac</title>
-
+<title>Kontakt / Upit | BOSNA NELES d.o.o. Lukavac</title>
 <style>
 :root {
     --navy: #102b46;
@@ -15,463 +13,90 @@
     --white: #ffffff;
     --text: #263746;
 }
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--text);
-    line-height: 1.7;
-    background: var(--white);
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-img {
-    max-width: 100%;
-    display: block;
-}
-
-.container {
-    width: 90%;
-    max-width: 1200px;
-    margin: auto;
-}
-
-header {
-    background: var(--navy);
-    color: white;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 3px 12px rgba(0,0,0,.15);
-}
-
-.header-inner {
-    min-height: 85px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.logo img {
-    width: 175px;
-    max-height: 65px;
-    object-fit: contain;
-    background: #ffffff;
-    padding: 4px 8px;
-    border-radius: 6px;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    flex-wrap: wrap;
-}
-
-nav a {
-    font-size: 14px;
-    font-weight: bold;
-    transition: .3s;
-}
-
-nav a:hover {
-    color: var(--orange);
-}
-
-.language-select {
-    padding: 9px 12px;
-    border: 1px solid rgba(255,255,255,.4);
-    border-radius: 5px;
-    background: var(--navy-light);
-    color: white;
-    cursor: pointer;
-}
-
-/* Notifikacije */
-.notif-wrapper {
-    position: relative;
-}
-
-.notif-btn {
-    background: var(--navy-light);
-    color: white;
-    border: 1px solid rgba(255,255,255,.35);
-    border-radius: 5px;
-    padding: 7px 11px;
-    cursor: pointer;
-    font-size: 15px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.notif-btn:hover {
-    border-color: var(--orange);
-}
-
-.notif-badge {
-    background: var(--orange);
-    color: white;
-    font-size: 11px;
-    font-weight: bold;
-    padding: 2px 6px;
-    border-radius: 10px;
-    display: none;
-}
-
-.notif-dropdown {
-    display: none;
-    position: absolute;
-    right: 0;
-    top: calc(100% + 10px);
-    width: 300px;
-    max-height: 340px;
-    overflow-y: auto;
-    background: white;
-    color: var(--text);
-    border-radius: 8px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.22);
-    z-index: 1200;
-    border: 1px solid #e1e6ec;
-}
-
-.notif-dropdown.open {
-    display: block;
-}
-
-.notif-header {
-    padding: 12px 14px;
-    background: var(--navy);
-    color: white;
-    font-size: 13px;
-    font-weight: bold;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.notif-item {
-    padding: 12px 14px;
-    border-bottom: 1px solid #eef1f5;
-    font-size: 13px;
-    line-height: 1.45;
-}
-
-.notif-item:last-child {
-    border-bottom: none;
-}
-
-.notif-item strong {
-    display: block;
-    color: var(--navy);
-    margin-bottom: 3px;
-}
-
-.notif-item small {
-    color: #778696;
-    font-size: 11px;
-}
-
-.notif-empty {
-    padding: 18px 14px;
-    text-align: center;
-    color: #687786;
-    font-size: 13px;
-}
-
-/* Naslovna slika + blok ispod */
-.hero-banner {
-    width: 100%;
-    background: var(--navy);
-}
-
-.hero-banner img {
-    width: 100%;
-    max-height: 520px;
-    object-fit: cover;
-    display: block;
-}
-
-.hero-bar {
-    background: linear-gradient(90deg, #091d31 0%, #102b46 100%);
-    color: #ffffff;
-    padding: 40px 0;
-    border-top: 4px solid var(--orange);
-}
-
-.hero-bar-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 28px;
-    flex-wrap: wrap;
-}
-
-.hero-copy {
-    max-width: 740px;
-}
-
-.hero-bar h1 {
-    font-size: clamp(25px, 3.3vw, 38px);
-    line-height: 1.2;
-    margin-bottom: 10px;
-}
-
-.hero-bar h1 span {
-    color: var(--orange);
-}
-
-.hero-bar p {
-    color: #dce6f0;
-    font-size: 16px;
-    margin-bottom: 10px;
-}
-
-.hero-sub {
-    color: #b7c8d8;
-    font-size: 14px;
-}
-
-.hero-actions {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.btn {
-    display: inline-block;
-    background: var(--orange);
-    color: white;
-    padding: 13px 24px;
-    border-radius: 5px;
-    font-weight: bold;
-    border: 2px solid var(--orange);
-    transition: .3s;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-.btn:hover {
-    background: #d87312;
-    border-color: #d87312;
-    transform: translateY(-2px);
-}
-
-.btn-outline {
-    background: transparent;
-    border: 2px solid var(--orange);
-}
-
-.btn-outline:hover {
-    background: var(--orange);
-}
-
-section {
-    padding: 85px 0;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 45px;
-}
-
-.section-title h2 {
-    color: var(--navy);
-    font-size: 34px;
-    margin-bottom: 12px;
-}
-
-.section-title p {
-    max-width: 750px;
-    margin: auto;
-    color: #687786;
-}
-
-.section-title::after {
-    content: "";
-    display: block;
-    width: 65px;
-    height: 4px;
-    background: var(--orange);
-    margin: 18px auto 0;
-}
-
-.section-placeholder {
-    padding: 40px 0;
-    text-align: center;
-    color: #687786;
-    font-size: 14px;
-}
-
-.pagehead {
-    background: var(--navy);
-    color: #fff;
-    padding: 42px 0;
-}
-
-.pagehead .crumb {
-    font-size: 13px;
-    opacity: .8;
-    margin-bottom: 8px;
-}
-
-.pagehead h1 {
-    font-size: 32px;
-    margin-bottom: 6px;
-}
-
-.notice {
-    background: #fff8e6;
-    border-left: 4px solid var(--orange);
-    padding: 14px 16px;
-    border-radius: 5px;
-    margin-top: 18px;
-}
-
-footer {
-    background: #091d30;
-    color: white;
-    padding: 35px 0;
-    text-align: center;
-}
-
-footer p {
-    margin: 5px 0;
-    color: #d3dce4;
-}
-
-footer a {
-    color: var(--orange);
-}
-
-@media(max-width: 900px) {
-    .header-inner {
-        flex-direction: column;
-        padding: 15px 0;
-    }
-
-    nav {
-        justify-content: center;
-    }
-}
-
-@media(max-width: 650px) {
-    nav {
-        gap: 12px;
-    }
-
-    nav a {
-        font-size: 12px;
-    }
-
-    section {
-        padding: 60px 0;
-    }
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, Helvetica, sans-serif; background: var(--light); color: var(--text); line-height: 1.6; }
+header { background: var(--navy); color: #fff; padding: 14px 0; }
+.container { width: 90%; max-width: 1100px; margin: auto; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.logo img { max-height: 56px; background: #fff; padding: 4px 8px; border-radius: 6px; }
+nav { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+nav a { color: #fff; text-decoration: none; font-weight: bold; font-size: 14px; }
+nav a:hover { color: var(--orange); }
+.pagehead { background: var(--navy); color: #fff; padding: 36px 0; border-bottom: 4px solid var(--orange); }
+.pagehead h1 { font-size: 30px; margin-bottom: 6px; }
+main { padding: 40px 0 60px; }
+.card { background: #fff; padding: 28px; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.06); max-width: 720px; margin: auto; }
+label { display: block; font-weight: bold; margin-bottom: 6px; color: var(--navy); font-size: 14px; }
+input, textarea, select { width: 100%; padding: 12px 14px; margin-bottom: 16px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 15px; }
+textarea { min-height: 140px; resize: vertical; }
+.btn { background: var(--orange); color: #fff; border: none; padding: 13px 24px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 15px; }
+.btn:hover { background: #d87312; }
+.status { margin-top: 16px; padding: 12px 14px; border-radius: 6px; display: none; font-size: 14px; }
+.status.ok { display: block; background: #e8f7ee; color: #166534; border: 1px solid #86efac; }
+.status.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
+footer { background: #091d30; color: #d3dce4; text-align: center; padding: 28px 0; font-size: 14px; }
+footer a { color: var(--orange); text-decoration: none; }
 </style>
 </head>
-
 <body>
 
 <header>
     <div class="container header-inner">
-        <a href="#home" class="logo">
-            <img src="LOGO.png" alt="BOSNA NELES d.o.o. logo">
+        <a href="index.html" class="logo">
+            <img src="SLIKE/LOGO.png" alt="BOSNA NELES d.o.o. logo">
         </a>
-
         <nav>
-            <a href="#home" data-i18n="navHome">Početna</a>
-            <a href="#o-nama" data-i18n="navAbout">O nama</a>
-            <a href="#usluge" data-i18n="navServices">Usluge</a>
-            <a href="#reference" data-i18n="navReferences">Reference</a>
-            <a href="#galerija" data-i18n="navGallery">Galerija</a>
-            <a href="#novosti" data-i18n="navMedia">Novosti</a>
-            <a href="#dokumenti">Dokumenti</a>
-            <a href="#kontakt" data-i18n="navContact">Kontakt</a>
-
-            <!-- Notifikacije (tabela BOSNA_NELES.NOTIFIKACIJE) -->
-            <div class="notif-wrapper">
-                <button type="button" class="notif-btn" id="notifToggle" aria-label="Notifikacije">
-                    🔔 <span class="notif-badge" id="notifBadge">0</span>
-                </button>
-                <div class="notif-dropdown" id="notifDropdown">
-                    <div class="notif-header">
-                        <span>Notifikacije</span>
-                        <span id="notifStatus">uživo</span>
-                    </div>
-                    <div id="notifList">
-                        <div class="notif-empty">Učitavanje notifikacija...</div>
-                    </div>
-                </div>
-            </div>
-
-            <select class="language-select" id="languageSelect" aria-label="Izbor jezika">
-                <option value="bs">BS</option>
-                <option value="en">EN</option>
-                <option value="de">DE</option>
-                <option value="it">IT</option>
-                <option value="es">ES</option>
-                <option value="fr">FR</option>
-            </select>
+            <a href="index.html">Početna</a>
+            <a href="REGOSTRACJA.html">Registracija</a>
+            <a href="LOGIN.html">Prijava</a>
+            <a href="https://github.com/cenu1122" target="_blank" rel="noopener">GitHub</a>
         </nav>
     </div>
 </header>
 
-<main id="sectionsRoot">
-    <section class="hero-banner" id="home">
-        <img src="NALSOVNA.jpg" alt="BOSNA NELESS d.o.o. Lukavac – industrijska rješenja">
-        <div class="hero-bar">
-            <div class="container hero-bar-inner">
-                <div class="hero-copy">
-                    <h1 data-i18n="heroTitle">Pouzdana rješenja za <span>industrijske pogone</span></h1>
-                    <p data-i18n="heroText">
-                        Izrada, reparacija, remont i održavanje industrijskih reduktora, pogonske opreme i mašinskih elemenata prema tehničkoj dokumentaciji i zahtjevima kupca.
-                    </p>
-                    <p class="hero-sub" data-i18n="heroSub">
-                        Fokusirani smo na dugoročnu pouzdanost, brzu dijagnostiku, preciznu obradu na glodalicama i strugovima te tehničku podršku za rudarstvo, energetiku i tešku industriju.
-                    </p>
-                </div>
-                <div class="hero-actions">
-                    <a href="KONTAKKT.html" class="btn">Pošalji upit</a>
-                    <a href="REGOSTRACJA.html" class="btn btn-outline">Registracija</a>
-                    <a href="LOGIN.html" class="btn btn-outline" id="loginBtnHero">Prijava</a>
-                    <button type="button" class="btn btn-outline" id="logoutBtnHero" style="display:none;">Odjava</button>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="pagehead">
+    <div class="container">
+        <h1>Pošalji upit</h1>
+        <p>BOSNA NELES d.o.o. Lukavac – direktan upit u bazu podataka</p>
+    </div>
+</section>
 
-    <div id="o-nama" data-section="SEKCIJE/o-nama.html"><div class="section-placeholder">Učitavanje: O nama...</div></div>
-    <div id="usluge" data-section="SEKCIJE/usluge.html"><div class="section-placeholder">Učitavanje: Usluge...</div></div>
-    <div id="reference" data-section="SEKCIJE/reference.html"><div class="section-placeholder">Učitavanje: Reference...</div></div>
-    <div id="galerija" data-section="SEKCIJE/galerija.html"><div class="section-placeholder">Učitavanje: Galerija...</div></div>
-    <div id="novosti" data-section="SEKCIJE/novosti.html"><div class="section-placeholder">Učitavanje: Novosti...</div></div>
-    <div id="dokumenti" data-section="SEKCIJE/dokumenti.html"><div class="section-placeholder">Učitavanje: Dokumenti...</div></div>
-    <div id="kontakt" data-section="SEKCIJE/kontakt.html"><div class="section-placeholder">Učitavanje: Kontakt...</div></div>
+<main>
+    <div class="container">
+        <div class="card">
+            <form id="kontaktUpitForm">
+                <label for="ime">Ime i prezime / Naziv firme *</label>
+                <input type="text" id="ime" name="ime" required placeholder="npr. Nermin Hodžić / Firma d.o.o.">
+
+                <label for="email">E-mail adresa *</label>
+                <input type="email" id="email" name="email" required placeholder="ime@firma.ba">
+
+                <label for="telefon">Telefon</label>
+                <input type="text" id="telefon" name="telefon" placeholder="+387 ...">
+
+                <label for="predmet">Predmet upita</label>
+                <select id="predmet" name="predmet">
+                    <option value="Remont reduktora">Remont reduktora</option>
+                    <option value="Izrada novih dijelova">Izrada novih dijelova</option>
+                    <option value="Mašinska obrada">Mašinska obrada</option>
+                    <option value="Poslovna saradnja">Poslovna saradnja</option>
+                    <option value="Ostalo">Ostalo</option>
+                </select>
+
+                <label for="poruka">Poruka / tehnički opis *</label>
+                <textarea id="poruka" name="poruka" required placeholder="Opišite upit, dimenzije ili rok..."></textarea>
+
+                <button type="submit" class="btn" id="submitBtn">Pošalji upit</button>
+                <div id="statusBox" class="status"></div>
+            </form>
+        </div>
+    </div>
 </main>
 
 <footer>
     <div class="container">
-        <p><strong>BOSNA NELES d.o.o. Lukavac</strong></p>
-        <p data-i18n="footerText">Industrijski reduktori, pogonska oprema i mašinska obrada.</p>
-        <p>
-            Kontakt: <a href="https://github.com/cenu1122" target="_blank" rel="noopener">cenu1122</a> ·
-            <a href="KONTAKKT.html">Pošalji upit</a> ·
-            <a href="REGOSTRACJA.html">Registracija</a> ·
-            <a href="LOGIN.html">Prijava</a>
-        </p>
-        <p>© <span id="year"></span> BOSNA NELES d.o.o. <span data-i18n="rights">Sva prava zadržana.</span></p>
+        <p><strong>BOSNA NELES d.o.o. Lukavac</strong> · <a href="https://github.com/cenu1122" target="_blank" rel="noopener">cenu1122</a></p>
+        <p><a href="index.html">Početna</a> · <a href="REGOSTRACJA.html">Registracija</a> · <a href="LOGIN.html">Prijava</a></p>
     </div>
 </footer>
 
@@ -486,213 +111,52 @@ const supabaseClient = window.supabase.createClient(
     { db: { schema: "BOSNA_NELES" } }
 );
 
-const translations = {
-    bs: {
-        navHome:"Početna", navAbout:"O nama", navServices:"Usluge",
-        navReferences:"Reference", navMedia:"Novosti", navGallery:"Galerija", navContact:"Kontakt",
-        heroTitle:'Pouzdana rješenja za <span>industrijske pogone</span>',
-        heroText:"Izrada, reparacija, remont i održavanje industrijskih reduktora, pogonske opreme i mašinskih elemenata prema tehničkoj dokumentaciji i zahtjevima kupca.",
-        heroSub:"Fokusirani smo na dugoročnu pouzdanost, brzu dijagnostiku, preciznu obradu na glodalicama i strugovima te tehničku podršku za rudarstvo, energetiku i tešku industriju.",
-        footerText:"Industrijski reduktori, pogonska oprema i mašinska obrada.",
-        rights:"Sva prava zadržana."
-    },
-    en: {
-        navHome:"Home", navAbout:"About us", navServices:"Services",
-        navReferences:"References", navMedia:"News", navGallery:"Gallery", navContact:"Contact",
-        heroTitle:'Reliable solutions for <span>industrial facilities</span>',
-        heroText:"Manufacturing, repair, overhaul and maintenance of industrial gearboxes, drive equipment and mechanical components built to technical specifications.",
-        heroSub:"Focused on long-term reliability, fast diagnostics, precision milling and turning, and technical support for mining, energy and heavy industry.",
-        footerText:"Industrial gearboxes, drive equipment and machining.",
-        rights:"All rights reserved."
-    }
-};
+const form = document.getElementById("kontaktUpitForm");
+const statusBox = document.getElementById("statusBox");
+const submitBtn = document.getElementById("submitBtn");
 
-function fixRelativeUrls(container) {
-    container.querySelectorAll("[src]").forEach(el => {
-        const val = el.getAttribute("src");
-        if (val && val.startsWith("../")) {
-            el.setAttribute("src", val.slice(3));
-        }
-    });
-    container.querySelectorAll("[href]").forEach(el => {
-        const val = el.getAttribute("href");
-        if (!val) return;
-        if (val.startsWith("../index.html")) {
-            el.setAttribute("href", "#home");
-        } else if (val.startsWith("../")) {
-            el.setAttribute("href", val.slice(3));
-        } else if (!val.startsWith("http") && !val.startsWith("mailto:") && !val.startsWith("#") && val.endsWith(".html")) {
-            el.setAttribute("href", "SEKCIJE/" + val);
-        }
-    });
+function prikaziStatus(tip, tekst) {
+    statusBox.className = "status " + tip;
+    statusBox.textContent = tekst;
 }
 
-function applyLanguage(lang) {
-    const dict = translations[lang] || translations.bs;
-    document.documentElement.lang = lang;
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key] !== undefined) el.innerHTML = dict[key];
-    });
-    try { localStorage.setItem("bosnaNelesLanguage", lang); } catch (_) {}
-}
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    prikaziStatus("ok", "Slanje upita...");
 
-function bindContactForm() {
-    const form = document.querySelector("#kontakt form, #contactForm");
-    if (!form || form.dataset.bound) return;
-    form.dataset.bound = "1";
-    form.addEventListener("submit", e => {
-        e.preventDefault();
-        window.location.href = "KONTAKKT.html";
-    });
-}
+    const payload = {
+        IME: document.getElementById("ime").value.trim(),
+        EMAIL: document.getElementById("email").value.trim(),
+        TELEFON: document.getElementById("telefon").value.trim() || null,
+        PREDMET: document.getElementById("predmet").value,
+        PORUKA: document.getElementById("poruka").value.trim()
+    };
 
-async function loadSections() {
-    const slots = [...document.querySelectorAll("[data-section]")];
-    const parser = new DOMParser();
-
-    await Promise.all(slots.map(async slot => {
-        const url = slot.getAttribute("data-section");
-        try {
-            const res = await fetch(url, { cache: "no-cache" });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const html = await res.text();
-            const doc = parser.parseFromString(html, "text/html");
-            const content = doc.querySelector("#sadrzaj, main") || doc.body;
-
-            content.querySelectorAll("header, footer").forEach(n => n.remove());
-
-            slot.innerHTML = content.innerHTML;
-            fixRelativeUrls(slot);
-        } catch (err) {
-            slot.innerHTML = `<div class="section-placeholder">Nije moguće učitati <b>${url}</b> (${err.message}).</div>`;
-        }
-    }));
-
-    const langSelect = document.getElementById("languageSelect");
-    const savedLang = (() => {
-        try { return localStorage.getItem("bosnaNelesLanguage"); } catch (_) { return null; }
-    })();
-    const activeLang = translations[savedLang] ? savedLang : "bs";
-    if (langSelect) {
-        langSelect.value = activeLang;
-        langSelect.addEventListener("change", () => applyLanguage(langSelect.value));
-    }
-    applyLanguage(activeLang);
-    bindContactForm();
-}
-
-/* --- Login / Sesija --- */
-const loginBtnHero = document.getElementById("loginBtnHero");
-const logoutBtnHero = document.getElementById("logoutBtnHero");
-
-async function provjeriSesiju() {
-    const { data: { session } } = await supabaseClient.auth.getSession();
-    if (session && session.user) {
-        loginBtnHero.style.display = "none";
-        logoutBtnHero.style.display = "inline-block";
-        logoutBtnHero.textContent = "Odjava (" + session.user.email + ")";
-    } else {
-        loginBtnHero.style.display = "inline-block";
-        logoutBtnHero.style.display = "none";
-    }
-}
-
-logoutBtnHero.addEventListener("click", async () => {
-    await supabaseClient.auth.signOut();
-    provjeriSesiju();
-});
-
-/* --- Notifikacije (BOSNA_NELES.NOTIFIKACIJE) --- */
-const notifToggle = document.getElementById("notifToggle");
-const notifDropdown = document.getElementById("notifDropdown");
-const notifBadge = document.getElementById("notifBadge");
-const notifList = document.getElementById("notifList");
-const notifStatus = document.getElementById("notifStatus");
-let unreadCount = 0;
-
-notifToggle.addEventListener("click", (e) => {
-    e.stopPropagation();
-    notifDropdown.classList.toggle("open");
-    if (notifDropdown.classList.contains("open")) {
-        unreadCount = 0;
-        notifBadge.style.display = "none";
-        notifBadge.textContent = "0";
-    }
-});
-
-document.addEventListener("click", (e) => {
-    if (!e.target.closest(".notif-wrapper")) {
-        notifDropdown.classList.remove("open");
-    }
-});
-
-function formatirajNotifikaciju(row) {
-    const naslov = row.NASLOV || row.naslov || "Obavještenje";
-    const tekst = row.PORUKA || row.poruka || row.TEKST || row.tekst || "";
-    const vrijeme = row.DATUM_KREIRANJA || row.created_at || "";
-    const datumStr = vrijeme ? new Date(vrijeme).toLocaleString("bs-BA") : "";
-    return `
-        <div class="notif-item">
-            <strong>${naslov}</strong>
-            <div>${tekst}</div>
-            ${datumStr ? `<small>${datumStr}</small>` : ""}
-        </div>
-    `;
-}
-
-async function ucitajNotifikacije() {
-    const { data, error } = await supabaseClient
+    const { error } = await supabaseClient
         .schema("BOSNA_NELES")
-        .from("NOTIFIKACIJE")
-        .select("*")
-        .limit(5);
+        .from("KONTAKT_UPITI")
+        .insert([payload]);
 
     if (error) {
-        notifList.innerHTML = `<div class="notif-empty">Nema pristupa tabeli NOTIFIKACIJE.</div>`;
-        notifStatus.textContent = "greška";
+        prikaziStatus("err", "Greška pri slanju: " + error.message);
+        submitBtn.disabled = false;
         return;
     }
 
-    if (!data || data.length === 0) {
-        notifList.innerHTML = `<div class="notif-empty">Trenutno nema notifikacija.</div>`;
-        return;
-    }
+    // Opciono: zabilježi notifikaciju za Realtime zvonce na index.html
+    await supabaseClient
+        .schema("BOSNA_NELES")
+        .from("NOTIFIKACIJE")
+        .insert([{
+            NASLOV: "Novi kontakt upit",
+            PORUKA: payload.IME + " (" + payload.PREDMET + ")"
+        }]);
 
-    notifList.innerHTML = data.map(formatirajNotifikaciju).join("");
-    notifBadge.textContent = data.length;
-    notifBadge.style.display = "inline-block";
-}
-
-function pokreniRealtimeNotifikacije() {
-    supabaseClient
-        .channel("notifikacije-promjene")
-        .on(
-            "postgres_changes",
-            { event: "*", schema: "BOSNA_NELES", table: "NOTIFIKACIJE" },
-            (payload) => {
-                if (payload.eventType === "INSERT" && payload.new) {
-                    const emptyEl = notifList.querySelector(".notif-empty");
-                    if (emptyEl) notifList.innerHTML = "";
-                    notifList.insertAdjacentHTML("afterbegin", formatirajNotifikaciju(payload.new));
-                    if (!notifDropdown.classList.contains("open")) {
-                        unreadCount++;
-                        notifBadge.textContent = unreadCount;
-                        notifBadge.style.display = "inline-block";
-                    }
-                } else {
-                    ucitajNotifikacije();
-                }
-            }
-        )
-        .subscribe();
-}
-
-document.getElementById("year").textContent = new Date().getFullYear();
-loadSections();
-provjeriSesiju();
-ucitajNotifikacije();
-pokreniRealtimeNotifikacije();
+    prikaziStatus("ok", "Upit je uspješno sačuvan u bazi.");
+    form.reset();
+    submitBtn.disabled = false;
+});
 </script>
 </body>
 </html>
