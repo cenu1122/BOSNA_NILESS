@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odgovori na ponude | BOSNA NELES d.o.o. Lukavac</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --navy: #102b46;
+            --navy-dark: #091d31;
+            --orange: #f28c28;
+            --light: #f4f7fa;
+            --white: #ffffff;
+            --text: #293746;
+            --muted: #697887;
+            --border: #d6dee6;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.5;
+        }
+        header {
+            background: var(--navy-dark);
+            color: var(--white);
+            padding: 14px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+        }
+        .header-inner {
+            max-width: 1360px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .brand img {
+            max-height: 44px;
+            background: #fff;
+            padding: 3px 7px;
+            border-radius: 6px;
+        }
+        .brand span {
+            color: var(--orange);
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .user-email {
+            color: #dce6f0;
+            font-size: 13px;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--orange);
+            color: #fff;
+            text-decoration: none;
+            border: 2px solid var(--orange);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn:hover {
+            background: #d97616;
+            border-color: #d97616;
+        }
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+        .btn-outline:hover {
+            border-color: var(--orange);
+            background: var(--orange);
+        }
+        main {
+            max-width: 1360px;
+            margin: 28px auto 60px;
+            padding: 0 20px;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .top-bar h1 {
+            color: var(--navy);
+            font-size: 26px;
+        }
+        .top-bar p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+        .toolbar {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 16px 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: #e9eff5;
+            color: var(--navy);
+            border: none;
+            padding: 9px 15px;
+            border-radius: 7px;
+            font-size: 13.5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .filter-btn.active {
+            background: var(--navy);
+            color: #fff;
+        }
+        .search-input {
+            min-width: 240px;
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font-size: 14px;
+        }
+        .layout {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+        @media (max-width: 1000px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+        }
+        .card h2 {
+            color: var(--navy);
+            font-size: 18px;
+            margin-bottom: 14px;
+        }
+        .ponuda-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 72vh;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .ponuda-item {
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid var(--orange);
+            border-radius: 9px;
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: 0.15s;
+            background: #fff;
+        }
+        .ponuda-item.answered {
+            border-left-color: #15803d;
+        }
+        .ponuda-item:hover,
+        .ponuda-item.selected {
+            border-color: var(--navy);
+            background: #f8fafc;
+        }
+        .ponuda-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: bold;
+            background: #fff3e0;
+            color: #b45309;
+        }
+        .badge.done {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .meta {
+            font-size: 12.5px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+        .desc {
+            font-size: 13.5px;
+            color: var(--text);
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            color: var(--navy);
+            font-size: 13.5px;
+            margin-bottom: 6px;
+        }
+        select, textarea, input[type="text"] {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text);
+        }
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+        .check-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+            margin-bottom: 14px;
+        }
+        .details-box {
+            background: #f4f7fa;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            font-size: 13.5px;
+        }
+        .status-msg {
+            margin-top: 12px;
+            padding: 11px 13px;
+            border-radius: 7px;
+            display: none;
+            font-size: 13.5px;
+        }
+        .status-msg.ok {
+            display: block;
+            background: #e8f7ed;
+            color: #176b36;
+        }
+        .status-msg.err {
+            display: block;
+            background: #fdeaea;
+            color: #a32323;
+        }
+        .empty {
+            padding: 24px;
+            text-align: center;
+            color: var(--muted);
+        }
+        footer {
+            background: var(--navy-dark);
+            color: #d3dce4;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a href="index.html" class="brand">
+            <img src="LOGO.png" alt="BOSNA NELES logo">
+            <span>BOSNA NELES</span>
+        </a>
+        <div class="header-actions">
+            <span class="user-email" id="userEmail">Provjera sesije...</span>
+            <a href="dashboard.html" class="btn btn-outline">Dashboard</a>
+            <a href="index.html" class="btn btn-outline">Početna</a>
+            <button type="button" class="btn" id="logoutBtn">Odjava</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="top-bar">
+        <div>
+            <h1>Odgovori na ponude</h1>
+            <p>Filtrirajte ponude po statusu, otvorite zahtjev i pošaljite odgovor.</p>
+        </div>
+        <button type="button" class="btn" id="refreshBtn">Osvježi listu</button>
+    </div>
+
+    <div class="toolbar">
+        <div class="filters">
+            <button type="button" class="filter-btn active" data-filter="all">Sve (<span id="cntAll">0</span>)</button>
+            <button type="button" class="filter-btn" data-filter="unanswered">Neodgovorene (<span id="cntUnans">0</span>)</button>
+            <button type="button" class="filter-btn" data-filter="answered">Odgovorene (<span id="cntAns">0</span>)</button>
+        </div>
+        <input type="text" class="search-input" id="searchInput" placeholder="Pretraga (firma, ime, e-mail, usluga)...">
+    </div>
+
+    <div class="layout">
+        <section class="card">
+            <h2>Lista ponuda</h2>
+            <div class="ponuda-list" id="ponudaList">
+                <div class="empty">Učitavanje ponuda...</div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Odgovor na ponudu</h2>
+            <div id="selectedDetails" class="details-box">
+                Odaberite ponudu sa liste lijevo.
+            </div>
+
+            <form id="replyForm">
+                <div class="form-group">
+                    <label for="statusSelect">Status ponude</label>
+                    <select id="statusSelect">
+                        <option value="Odgovoreno">Odgovoreno</option>
+                        <option value="U obradi">U obradi</option>
+                        <option value="Prihvaćeno">Prihvaćeno</option>
+                        <option value="Odbijeno">Odbijeno</option>
+                        <option value="Novo">Novo (neodgovoreno)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="replyText">Tekst odgovora / ponude *</label>
+                    <textarea id="replyText" required placeholder="Unesite cijenu, rok isporuke, tehničku napomenu ili odgovor klijentu..."></textarea>
+                </div>
+
+                <label class="check-row">
+                    <input type="checkbox" id="createNotifCheck" checked>
+                    Objavi kratku notifikaciju u <code>NOTIFIKACIJE</code>
+                </label>
+
+                <label class="check-row">
+                    <input type="checkbox" id="openMailCheck">
+                    Otvori e-mail klijent (<code>mailto:</code>) nakon slanja
+                </label>
+
+                <button type="submit" class="btn" id="sendReplyBtn" disabled>Pošalji odgovor</button>
+                <div id="replyStatus" class="status-msg" role="status" aria-live="polite"></div>
+            </form>
+        </section>
+    </div>
+</main>
+
+<footer>
+    © <span id="year"></span> BOSNA NELES d.o.o. Lukavac · Upravljanje ponudama
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://uduwpvdjmanrgpumdrfh.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY,
+    { db: { schema: "BOSNA_NELES" } }
+);
+
+document.getElementById("year").textContent = String(new Date().getFullYear());
+
+let allPonude = [];
+let currentFilter = "all";
+let selectedId = null;
+
+function esc(v) {
+    return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function fmtDate(val) {
+    if (!val) return "-";
+    const d = new Date(val);
+    return isNaN(d.getTime()) ? String(val) : d.toLocaleString("bs-BA");
+}
+
+function isAnsweredRow(r) {
+    const status = String(r.STATUS || "").toLowerCase().trim();
+    const hasReply = Boolean(String(r.ODGOVOR || r.odgovor || "").trim());
+    return hasReply || ["odgovoreno", "odgovorena", "prihvaćeno", "prihvaceno", "odbijeno", "završeno", "zavrseno"].includes(status);
+}
+
+function showMsg(text, isError = false) {
+    const el = document.getElementById("replyStatus");
+    el.textContent = text;
+    el.className = "status-msg " + (isError ? "err" : "ok");
+}
+
+function updateCounts() {
+    const total = allPonude.length;
+    const ans = allPonude.filter(isAnsweredRow).length;
+    const unans = total - ans;
+    document.getElementById("cntAll").textContent = String(total);
+    document.getElementById("cntAns").textContent = String(ans);
+    document.getElementById("cntUnans").textContent = String(unans);
+}
+
+function renderList() {
+    const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+    const listEl = document.getElementById("ponudaList");
+
+    const filtered = allPonude.filter(r => {
+        const answered = isAnsweredRow(r);
+        if (currentFilter === "answered" && !answered) return false;
+        if (currentFilter === "unanswered" && answered) return false;
+
+        if (!q) return true;
+        const hay = [
+            r.id, r.KOMPANIJA, r.IME, r.EMAIL, r.TELEFON, r.USLUGA, r.TIP_OPREME, r.OPIS, r.STATUS
+        ].map(x => String(x ?? "").toLowerCase()).join(" ");
+        return hay.includes(q);
+    });
+
+    if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty">Nema ponuda za odabrani filter.</div>`;
+        return;
+    }
+
+    listEl.innerHTML = filtered.map(r => {
+        const answered = isAnsweredRow(r);
+        const isSel = String(r.id) === String(selectedId);
+        return `
+            <div class="ponuda-item ${answered ? "answered" : ""} ${isSel ? "selected" : ""}" data-id="${esc(r.id)}">
+                <div class="ponuda-top">
+                    <strong>#${esc(r.id)} · ${esc(r.KOMPANIJA || r.IME || "Bez naziva")}</strong>
+                    <span class="badge ${answered ? "done" : ""}">${esc(r.STATUS || (answered ? "Odgovoreno" : "Novo"))}</span>
+                </div>
+                <div class="meta">
+                    ${esc(r.IME || "")} · ${esc(r.EMAIL || "-")} · ${esc(fmtDate(r.DATUM_KREIRANJA || r.created_at))}
+                </div>
+                <div class="desc">
+                    <strong>${esc(r.USLUGA || "Usluga")}</strong> (${esc(r.KOLICINA ?? 1)} kom.) — ${esc(r.OPIS || r.NAPOMENA || "")}
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    listEl.querySelectorAll(".ponuda-item").forEach(item => {
+        item.addEventListener("click", () => selectPonuda(item.dataset.id));
+    });
+}
+
+function selectPonuda(id) {
+    const row = allPonude.find(r => String(r.id) === String(id));
+    if (!row) return;
+
+    selectedId = row.id;
+    document.getElementById("sendReplyBtn").disabled = false;
+    document.getElementById("statusSelect").value = row.STATUS || "Odgovoreno";
+    document.getElementById("replyText").value = row.ODGOVOR || row.odgovor || "";
+
+    document.getElementById("selectedDetails").innerHTML = `
+        <div><strong>Ponuda #${esc(row.id)}</strong> — <span class="badge ${isAnsweredRow(row) ? "done" : ""}">${esc(row.STATUS || "Novo")}</span></div>
+        <div><strong>Kompanija / Kontakt:</strong> ${esc(row.KOMPANIJA || "-")} (${esc(row.IME || "-")})</div>
+        <div><strong>E-mail / Telefon:</strong> ${esc(row.EMAIL || "-")} / ${esc(row.TELEFON || "-")}</div>
+        <div><strong>Usluga / Oprema:</strong> ${esc(row.USLUGA || "-")} · ${esc(row.TIP_OPREME || "-")} · Kol: ${esc(row.KOLICINA ?? 1)}</div>
+        <div><strong>Opis:</strong> ${esc(row.OPIS || row.NAPOMENA || "-")}</div>
+    `;
+
+    renderList();
+}
+
+async function loadPonude() {
+    const { data, error } = await supabaseClient
+        .schema("BOSNA_NELES")
+        .from("PONUDE")
+        .select("*")
+        .order("id", { ascending: false })
+        .limit(200);
+
+    if (error) {
+        document.getElementById("ponudaList").innerHTML =
+            `<div class="empty">Greška pri učitavanju PONUDE: ${esc(error.message)}</div>`;
+        return;
+    }
+
+    allPonude = data || [];
+    updateCounts();
+    renderList();
+
+    const params = new URLSearchParams(window.location.search);
+    const paramId = params.get("id");
+    if (paramId && allPonude.some(r => String(r.id) === String(paramId))) {
+        selectPonuda(paramId);
+    } else if (selectedId && allPonude.some(r => String(r.id) === String(selectedId))) {
+        selectPonuda(selectedId);
+    }
+}
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderList();
+    });
+});
+
+document.getElementById("searchInput").addEventListener("input", renderList);
+document.getElementById("refreshBtn").addEventListener("click", loadPonude);
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+    await supabaseClient.auth.signOut();
+    window.location.href = "LOGIN.html";
+});
+
+document.getElementById("replyForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!selectedId) return;
+
+    const row = allPonude.find(r => String(r.id) === String(selectedId));
+    if (!row) return;
+
+    const statusVal = document.getElementById("statusSelect").value;
+    const replyVal = document.getElementById("replyText").value.trim();
+    const createNotif = document.getElementById("createNotifCheck").checked;
+    const openMail = document.getElementById("openMailCheck").checked;
+
+    if (!replyVal) {
+        showMsg("Unesite tekst odgovora.", true);
+        return;
+    }
+
+    const sendBtn = document.getElementById("sendReplyBtn");
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Slanje...";
+
+    try {
+        let res = await supabaseClient
+            .schema("BOSNA_NELES")
+            .from("PONUDE")
+            .update({
+                STATUS: statusVal,
+                ODGOVOR: replyVal,
+                DATUM_ODGOVORA: new Date().toISOString()
+            })
+            .eq("id", selectedId);
+
+        if (res.error) {
+            const fallbackNote = `[ODGOVOR ${new Date().toLocaleDateString("bs-BA")}]: ${replyVal}`;
+            res = await supabaseClient
+                .schema("BOSNA_NELES")
+                .from("PONUDE")
+                .update({
+                    STATUS: statusVal,
+                    NAPOMENA: row.NAPOMENA ? `${row.NAPOMENA}\n${fallbackNote}` : fallbackNote
+                })
+                .eq("id", selectedId);
+        }
+
+        if (res.error) throw res.error;
+
+        if (createNotif) {
+            await supabaseClient
+                .schema("BOSNA_NELES")
+                .from("NOTIFIKACIJE")
+                .insert({
+                    NASLOV: `Odgovor na ponudu #${selectedId}`,
+                    PORUKA: `${row.KOMPANIJA || row.IME || "Klijent"} — status: ${statusVal}`
+                });
+        }
+
+        showMsg("Odgovor je uspješno sačuvan.");
+        await loadPonude();
+
+        if (openMail && row.EMAIL) {
+            const subj = encodeURIComponent(`Odgovor na zahtjev za ponudu #${selectedId} — BOSNA NELES`);
+            const body = encodeURIComponent(replyVal);
+            window.location.href = `mailto:${row.EMAIL}?subject=${subj}&body=${body}`;
+        }
+    } catch (err) {
+        console.error(err);
+        showMsg("Greška pri slanju odgovora: " + (err.message || err), true);
+    } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Pošalji odgovor";
+    }
+});
+
+(async () => {
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error || !data.session) {
+        window.location.href = "LOGIN.html";
+        return;
+    }
+    document.getElementById("userEmail").textContent = data.session.user.email || "Admin";
+    await loadPonude();
+})();
+</script>
+</body>
+</html>
