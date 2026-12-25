@@ -1195,17 +1195,13 @@ function pokreniRealtimeNotifikacije() {
 
 
 /* =====================================================
-   POKRETANJE STRANICE
+   POKRETANJE STRANICE I IZBOR JEZIKA
 ===================================================== */
 
 document.getElementById("year").textContent =
     new Date().getFullYear();
 
-loadSections();
-provjeriSesiju();
-ucitajNotifikacije();
-pokreniRealtimeNotifikacije();
-/* IZBOR JEZIKA – POKREĆE SE ODMAH */
+/* IZBOR JEZIKA */
 
 const languageSelect = document.getElementById("languageSelect");
 
@@ -1214,7 +1210,9 @@ let savedLanguage = "bs";
 try {
     savedLanguage =
         localStorage.getItem("bosnaNelesLanguage") || "bs";
-} catch (error) {}
+} catch (error) {
+    savedLanguage = "bs";
+}
 
 if (!translations[savedLanguage]) {
     savedLanguage = "bs";
@@ -1222,12 +1220,33 @@ if (!translations[savedLanguage]) {
 
 languageSelect.value = savedLanguage;
 
+/* PROMJENA JEZIKA */
+
 languageSelect.addEventListener("change", function () {
     applyLanguage(this.value);
     renderEmptyNotificationsIfNeeded();
+
+    // Ažuriranje teksta dugmeta za odjavu
+    provjeriSesiju();
 });
 
+/* Primijeni jezik odmah */
+
 applyLanguage(savedLanguage);
+
+/* Učitaj sekcije pa primijeni izabrani jezik */
+
+loadSections().then(() => {
+    applyLanguage(languageSelect.value);
+    bindContactForm();
+});
+
+/* Ostale funkcije */
+
+provjeriSesiju();
+ucitajNotifikacije();
+pokreniRealtimeNotifikacije();
+
 </script>
 
 </body>
