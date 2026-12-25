@@ -226,15 +226,6 @@
             color: var(--navy);
             white-space: nowrap;
         }
-        .badge {
-            display: inline-block;
-            padding: 3px 8px;
-            border-radius: 999px;
-            font-size: 11.5px;
-            font-weight: bold;
-            background: #fff3e0;
-            color: #b45309;
-        }
         .empty {
             padding: 18px;
             text-align: center;
@@ -267,6 +258,7 @@
         </a>
         <div class="header-actions">
             <a href="SEKCIJE/ZAHTJEV_ZA_PONUDU.html" class="btn">+ Novi zahtjev za ponudu</a>
+            <a href="odgovori-ponude.html" class="btn btn-outline">Odgovori na ponude</a>
             <a href="KONTAKKT.html" class="btn btn-outline">Kontakt</a>
             <a href="index.html" class="btn btn-outline">Početna</a>
             <button type="button" class="btn btn-outline" id="logoutBtn">Odjava</button>
@@ -302,50 +294,25 @@
     </div>
 
     <div class="card">
-        <h2>Navigacija i resursi (BOSNA_NILESS)</h2>
+        <h2>Navigacija</h2>
         <div class="links-grid">
             <a class="link-card" href="index.html">Početna (index.html) <span>→</span></a>
             <a class="link-card" href="KONTAKKT.html">Kontakt forma <span>→</span></a>
             <a class="link-card" href="SEKCIJE/ZAHTJEV_ZA_PONUDU.html">Zahtjev za ponudu <span>→</span></a>
-            <a class="link-card" href="REGOSTRACJA.html">Registracija <span>→</span></a>
-            <a class="link-card" href="LOGIN.html">Prijava <span>→</span></a>
-            <a class="link-card" href="https://github.com/cenu1122/BOSNA_NILESS/tree/main" target="_blank" rel="noopener">GitHub Repo <span>↗</span></a>
+            <a class="link-card" href="odgovori-ponude.html">Odgovori na ponude <span>→</span></a>
         </div>
     </div>
 
     <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
             <div class="tabs" style="margin-bottom:0;">
-                <button type="button" class="tab-btn active" data-tab="ponude">Moje ponude</button>
-                <button type="button" class="tab-btn" data-tab="upiti">Moji upiti</button>
+                <button type="button" class="tab-btn active" data-tab="upiti">Moji upiti</button>
                 <button type="button" class="tab-btn" data-tab="notifikacije">Notifikacije</button>
             </div>
             <button type="button" class="btn" id="refreshBtn">Osvježi</button>
         </div>
 
-        <div id="tab-ponude" class="tab-panel active">
-            <div id="err-ponude"></div>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Datum</th>
-                            <th>Firma</th>
-                            <th>Usluga / Oprema</th>
-                            <th>Kol.</th>
-                            <th>Hitnost</th>
-                            <th>Status</th>
-                            <th>Opis</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tbody-ponude">
-                        <tr><td colspan="7" class="empty">Učitavanje...</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div id="tab-upiti" class="tab-panel">
+        <div id="tab-upiti" class="tab-panel active">
             <div id="err-upiti"></div>
             <div class="table-wrap">
                 <table>
@@ -440,38 +407,15 @@ async function ucitajKorisnickePodatke(user) {
         ? `Prijavljeni ste kao ${metaName} (${email}).`
         : `Prijavljeni ste sa nalogom ${email}.`;
 
-    /* 1. Moje ponude (filtrirano po EMAIL-u prijavljenog korisnika) */
-    const errPonude = document.getElementById("err-ponude");
-    const tbodyPonude = document.getElementById("tbody-ponude");
-    errPonude.innerHTML = "";
-
+    /* 1. Broj mojih ponuda (za karticu statistike) */
     const { data: ponude, error: ePonude } = await supabaseClient
         .schema("BOSNA_NELES")
         .from("PONUDE")
-        .select("*")
+        .select("id")
         .eq("EMAIL", email)
-        .order("id", { ascending: false })
         .limit(50);
 
-    if (ePonude) {
-        errPonude.innerHTML = `<div class="err">Greška (PONUDE): ${esc(ePonude.message)}</div>`;
-        tbodyPonude.innerHTML = `<tr><td colspan="7" class="empty">Nije moguće učitati ponude.</td></tr>`;
-    } else {
-        document.getElementById("statPonude").textContent = String(ponude.length);
-        tbodyPonude.innerHTML = ponude.length
-            ? ponude.map(r => `
-                <tr>
-                    <td>${esc(fmtDate(r.DATUM_KREIRANJA || r.created_at))}</td>
-                    <td>${esc(r.KOMPANIJA || "-")}</td>
-                    <td>${esc(r.USLUGA || "-")}<br><small>${esc(r.TIP_OPREME || "")}</small></td>
-                    <td>${esc(r.KOLICINA ?? 1)}</td>
-                    <td>${esc(r.HITNOST || "-")}</td>
-                    <td><span class="badge">${esc(r.STATUS || "Novo")}</span></td>
-                    <td>${esc(r.OPIS || r.NAPOMENA || "-")}</td>
-                </tr>
-            `).join("")
-            : `<tr><td colspan="7" class="empty">Još nemate poslanih zahtjeva za ponudu.</td></tr>`;
-    }
+    document.getElementById("statPonude").textContent = ePonude ? "!" : String(ponude.length);
 
     /* 2. Moji kontakt upiti */
     const errUpiti = document.getElementById("err-upiti");
