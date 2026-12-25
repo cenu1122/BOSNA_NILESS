@@ -122,9 +122,9 @@
         }
         .contact-layout {
             display: grid;
-            grid-template-columns: 0.85fr 1.5fr;
+            grid-template-columns: 0.9fr 1.45fr;
             gap: 30px;
-            align-items: stretch;
+            align-items: start;
         }
         .contact-info {
             background: var(--navy);
@@ -134,24 +134,34 @@
         }
         .contact-info h3 {
             font-size: 24px;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
+            color: var(--orange);
         }
         .contact-info > p {
             color: #dce5ed;
-            margin-bottom: 30px;
+            margin-bottom: 26px;
         }
         .info-item {
-            margin-bottom: 25px;
+            margin-bottom: 22px;
+        }
+        .info-item:last-child {
+            margin-bottom: 0;
         }
         .info-item strong {
             display: block;
             color: var(--orange);
-            margin-bottom: 5px;
+            margin-bottom: 4px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
         }
         .info-item a {
             color: white;
             text-decoration: none;
             overflow-wrap: anywhere;
+        }
+        .info-item a:hover {
+            color: var(--orange);
         }
         .contact-form {
             background: white;
@@ -327,7 +337,7 @@
     </div>
     <div class="contact-layout">
         <aside class="contact-info">
-            <h3>BOSNA NELES d.o.o.</h3>
+            <h3>BOSNA NELES d.o.o. Lukavac</h3>
             <p>
                 Za dodatne informacije o našim uslugama,
                 proizvodima i mogućnostima saradnje,
@@ -340,15 +350,19 @@
                 Bosna i Hercegovina
             </div>
             <div class="info-item">
+                <strong>Telefon</strong>
+                <a href="tel:+38735000000">+387 35 000 000</a>
+            </div>
+            <div class="info-item">
                 <strong>E-mail</strong>
                 <a href="mailto:info@bosna-nelss.com">
                     info@bosna-nelss.com
                 </a>
             </div>
             <div class="info-item">
-                <strong>Web stranica</strong>
-                <a href="https://cenu1122.github.io/BOSNA_NILESS/">
-                    BOSNA NELES
+                <strong>GitHub / Web</strong>
+                <a href="https://cenu1122.github.io/BOSNA_NILESS/" target="_blank" rel="noopener">
+                    cenu1122.github.io/BOSNA_NILESS
                 </a>
             </div>
         </aside>
