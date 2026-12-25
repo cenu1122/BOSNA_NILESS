@@ -294,14 +294,14 @@
 const SUPABASE_URL = "https://uduwpvdjmanrgpumdrfh.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45";
 
-// Ovdje upiši e-mail adrese administratora (mala slova)
 const ADMIN_EMAILS = [
-    "admin@bosnaniles.ba"
+    "admin@gmail.com"
 ];
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
-    SUPABASE_ANON_KEY
+    SUPABASE_ANON_KEY,
+    { db: { schema: "BOSNA_NELES" } }
 );
 
 document.getElementById("godina").textContent = new Date().getFullYear();
@@ -310,13 +310,41 @@ const forma = document.getElementById("login-forma");
 const dugme = document.getElementById("dugme-prijava");
 const status = document.getElementById("status-poruke");
 
-function odrediOdrediste(user) {
-    const email = (user?.email || "").toLowerCase().trim();
-    const role = String(user?.user_metadata?.role || user?.app_metadata?.role || "").toLowerCase().trim();
+async function dohvatiUloguIzBaze(email) {
+    if (!email) return null;
 
-    if (role === "admin" || ADMIN_EMAILS.includes(email)) {
+    const { data, error } = await supabaseClient
+        .schema("BOSNA_NELES")
+        .from("REGISTRACIJE")
+        .select("uloga")
+        .ilike("EMAIL", email)
+        .limit(1)
+        .maybeSingle();
+
+    if (error) {
+        console.warn("Provjera uloge u REGISTRACIJE nije uspjela:", error.message);
+        return null;
+    }
+
+    return data?.uloga ? String(data.uloga).toLowerCase().trim() : null;
+}
+
+async function odrediOdrediste(user) {
+    const email = (user?.email || "").toLowerCase().trim();
+    const dbRole = await dohvatiUloguIzBaze(email);
+
+    if (dbRole === "admin") {
         return "ADMIN/DASHBOARD.html";
     }
+    if (dbRole === "korisnik") {
+        return "KORISNIK/DASHBOARD.html";
+    }
+
+    const metaRole = String(user?.user_metadata?.role || user?.app_metadata?.role || "").toLowerCase().trim();
+    if (metaRole === "admin" || ADMIN_EMAILS.includes(email)) {
+        return "ADMIN/DASHBOARD.html";
+    }
+
     return "KORISNIK/DASHBOARD.html";
 }
 
@@ -326,7 +354,7 @@ forma.addEventListener("submit", async function (event) {
 
     dugme.disabled = true;
     dugme.textContent = "Prijava u toku...";
-    status.textContent = "Provjera podataka...";
+    status.textContent = "Provjera podataka i uloge...";
     status.className = "success";
 
     const email = document.getElementById("email").value.trim();
@@ -340,14 +368,14 @@ forma.addEventListener("submit", async function (event) {
 
         if (error) throw error;
 
-        const targetUrl = odrediOdrediste(data.user);
+        const targetUrl = await odrediOdrediste(data.user);
 
         status.textContent = "Uspješno ste prijavljeni! Preusmjeravanje...";
         status.className = "success";
 
         setTimeout(() => {
             window.location.href = targetUrl;
-        }, 800);
+        }, 700);
 
     } catch (error) {
         console.error("LOGIN GREŠKA:", error);
