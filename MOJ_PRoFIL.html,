@@ -1,0 +1,727 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ažuriranje profila | BOSNA NELES d.o.o. Lukavac</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #102b46;
+            --navy-dark: #091d31;
+            --orange: #f28c28;
+            --light: #f4f7fa;
+            --white: #ffffff;
+            --text: #293746;
+            --muted: #697887;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--navy-dark);
+            color: white;
+            padding: 20px 6%;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--orange);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 8px 10px;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 9px 16px;
+            border-radius: 6px;
+            border: 2px solid var(--orange);
+            cursor: pointer;
+        }
+
+        .nav-btn-outline {
+            background: transparent;
+            color: white;
+        }
+
+        .hero {
+            background: linear-gradient(
+                rgba(9, 29, 49, 0.92),
+                rgba(9, 29, 49, 0.92)
+            );
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 5vw, 40px);
+            margin-bottom: 10px;
+        }
+
+        .hero-line {
+            width: 75px;
+            height: 4px;
+            background: var(--orange);
+            margin: 15px auto;
+            border-radius: 5px;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 42px auto;
+            padding: 0 20px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 34px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .form-card h2 {
+            color: var(--navy);
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+
+        .description {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .form-group {
+            margin-bottom: 2px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: var(--navy);
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d6dee6;
+            border-radius: 7px;
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--text);
+            background: white;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(242, 140, 40, 0.12);
+        }
+
+        input[readonly] {
+            background: #f0f3f6;
+            color: #687887;
+            cursor: not-allowed;
+        }
+
+        textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .submit-button,
+        .secondary-button {
+            border: 0;
+            background: var(--orange);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            padding: 14px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .secondary-button {
+            background: var(--navy);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #status-poruke {
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 7px;
+            display: none;
+            font-size: 14px;
+        }
+
+        #status-poruke.success {
+            display: block;
+            background: #e8f7ed;
+            color: #176b36;
+        }
+
+        #status-poruke.error {
+            display: block;
+            background: #fdeaea;
+            color: #a32323;
+        }
+
+        .note {
+            margin-top: 18px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        footer {
+            background: var(--navy-dark);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        @media(max-width: 620px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .form-card {
+                padding: 23px;
+            }
+
+            .actions button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+
+        <div class="logo">
+            BOSNA <span>NELES</span>
+        </div>
+
+        <nav class="nav-actions">
+            <a href="../index.html" class="nav-link">Početna</a>
+
+            <a href="DASHBOARD.html"
+               class="nav-btn nav-btn-outline">
+                Dashboard
+            </a>
+
+            <a href="../LOGIN.html"
+               class="nav-btn nav-btn-outline"
+               id="odjava-link">
+                Odjava
+            </a>
+        </nav>
+
+    </div>
+</header>
+
+<section class="hero">
+
+    <h1>Ažuriranje profila</h1>
+
+    <div class="hero-line"></div>
+
+    <p>
+        Pregledajte i ažurirajte svoje kontaktne i poslovne podatke.
+    </p>
+
+</section>
+
+<main>
+
+    <section class="form-card">
+
+        <h2>Moji podaci</h2>
+
+        <p class="description">
+            Izmjene će biti sačuvane na vašem korisničkom nalogu.
+        </p>
+
+        <form id="profil-forma">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="ime">Ime</label>
+                    <input
+                        id="ime"
+                        name="ime"
+                        type="text"
+                        autocomplete="given-name"
+                        maxlength="100"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="prezime">Prezime</label>
+                    <input
+                        id="prezime"
+                        name="prezime"
+                        type="text"
+                        autocomplete="family-name"
+                        maxlength="100"
+                    >
+                </div>
+
+                <div class="form-group full">
+                    <label for="email">E-mail adresa</label>
+                    <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        readonly
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="telefon">Telefon</label>
+                    <input
+                        id="telefon"
+                        name="telefon"
+                        type="tel"
+                        autocomplete="tel"
+                        maxlength="40"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="firma">Naziv firme</label>
+                    <input
+                        id="firma"
+                        name="firma"
+                        type="text"
+                        autocomplete="organization"
+                        maxlength="180"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="adresa">Adresa</label>
+                    <input
+                        id="adresa"
+                        name="adresa"
+                        type="text"
+                        autocomplete="street-address"
+                        maxlength="180"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="grad">Grad</label>
+                    <input
+                        id="grad"
+                        name="grad"
+                        type="text"
+                        autocomplete="address-level2"
+                        maxlength="100"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="drzava">Država</label>
+                    <input
+                        id="drzava"
+                        name="drzava"
+                        type="text"
+                        autocomplete="country-name"
+                        maxlength="100"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="web">Web-stranica</label>
+                    <input
+                        id="web"
+                        name="web"
+                        type="url"
+                        placeholder="https://..."
+                    >
+                </div>
+
+                <div class="form-group full">
+                    <label for="opis">
+                        Kratak opis / dodatne informacije
+                    </label>
+
+                    <textarea
+                        id="opis"
+                        name="opis"
+                        maxlength="2000"
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <div class="actions">
+
+                <button
+                    type="submit"
+                    class="submit-button"
+                    id="dugme-sacuvaj"
+                >
+                    Sačuvaj izmjene
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="dugme-odjava"
+                >
+                    Odjavi se
+                </button>
+
+            </div>
+
+            <p
+                id="status-poruke"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </form>
+
+        <p class="note">
+            E-mail adresa se prikazuje kao podatak naloga i ne mijenja se
+            kroz ovaj obrazac. Uloga korisnika se također ne može
+            mijenjati ovdje.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>
+        © <span id="godina"></span>
+        BOSNA NELES d.o.o. Lukavac. Sva prava zadržana.
+    </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const SUPABASE_URL =
+    "https://uduwpvdjmanrgpumdrfh.supabase.co";
+
+const SUPABASE_ANON_KEY =
+    "sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45";
+
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+
+document.getElementById("godina").textContent =
+    new Date().getFullYear();
+
+
+const forma = document.getElementById("profil-forma");
+
+const dugme = document.getElementById("dugme-sacuvaj");
+
+const statusPoruke =
+    document.getElementById("status-poruke");
+
+
+function prikaziStatus(poruka, tip) {
+
+    statusPoruke.textContent = poruka;
+
+    statusPoruke.className = tip;
+
+}
+
+
+function postaviVrijednost(id, vrijednost) {
+
+    document.getElementById(id).value =
+        vrijednost ?? "";
+
+}
+
+
+function ucitajPolja(meta) {
+
+    postaviVrijednost(
+        "ime",
+        meta.ime || meta.first_name
+    );
+
+    postaviVrijednost(
+        "prezime",
+        meta.prezime || meta.last_name
+    );
+
+    postaviVrijednost(
+        "telefon",
+        meta.telefon || meta.phone
+    );
+
+    postaviVrijednost(
+        "firma",
+        meta.firma || meta.company
+    );
+
+    postaviVrijednost(
+        "adresa",
+        meta.adresa || meta.address
+    );
+
+    postaviVrijednost(
+        "grad",
+        meta.grad || meta.city
+    );
+
+    postaviVrijednost(
+        "drzava",
+        meta.drzava || meta.country
+    );
+
+    postaviVrijednost(
+        "web",
+        meta.web || meta.website
+    );
+
+    postaviVrijednost(
+        "opis",
+        meta.opis || meta.bio
+    );
+
+}
+
+
+async function provjeriPrijavu() {
+
+    const { data, error } =
+        await supabaseClient.auth.getUser();
+
+    if (error || !data.user) {
+
+        prikaziStatus(
+            "Niste prijavljeni. Prijavite se da biste mogli uređivati profil.",
+            "error"
+        );
+
+        forma.querySelectorAll(
+            "input, textarea, button"
+        ).forEach(el => el.disabled = true);
+
+        setTimeout(() => {
+            window.location.href = "../LOGIN.html";
+        }, 1600);
+
+        return;
+
+    }
+
+    const user = data.user;
+
+    postaviVrijednost("email", user.email);
+
+    ucitajPolja(user.user_metadata || {});
+
+}
+
+
+forma.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    if (!forma.reportValidity()) return;
+
+    dugme.disabled = true;
+
+    dugme.textContent = "Čuvanje...";
+
+    statusPoruke.style.display = "none";
+
+
+    const profil = {
+
+        ime: document.getElementById("ime").value.trim(),
+
+        prezime: document.getElementById("prezime").value.trim(),
+
+        telefon: document.getElementById("telefon").value.trim(),
+
+        firma: document.getElementById("firma").value.trim(),
+
+        adresa: document.getElementById("adresa").value.trim(),
+
+        grad: document.getElementById("grad").value.trim(),
+
+        drzava: document.getElementById("drzava").value.trim(),
+
+        web: document.getElementById("web").value.trim(),
+
+        opis: document.getElementById("opis").value.trim()
+
+    };
+
+
+    try {
+
+        const { data, error } =
+            await supabaseClient.auth.updateUser({
+                data: profil
+            });
+
+        if (error) throw error;
+
+        ucitajPolja(
+            data.user.user_metadata || profil
+        );
+
+        prikaziStatus(
+            "Profil je uspješno ažuriran.",
+            "success"
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Greška pri ažuriranju profila:",
+            error
+        );
+
+        prikaziStatus(
+            "Profil nije ažuriran: " +
+            (error.message || "Došlo je do greške."),
+            "error"
+        );
+
+    } finally {
+
+        dugme.disabled = false;
+
+        dugme.textContent = "Sačuvaj izmjene";
+
+    }
+
+});
+
+
+async function odjaviKorisnika() {
+
+    const { error } =
+        await supabaseClient.auth.signOut();
+
+    if (error) {
+
+        prikaziStatus(
+            "Odjava nije uspjela: " + error.message,
+            "error"
+        );
+
+        return;
+
+    }
+
+    window.location.href = "../LOGIN.html";
+
+}
+
+
+document.getElementById("dugme-odjava")
+    .addEventListener("click", odjaviKorisnika);
+
+
+document.getElementById("odjava-link")
+    .addEventListener("click", async (event) => {
+
+        event.preventDefault();
+
+        await odjaviKorisnika();
+
+    });
+
+
+provjeriPrijavu();
+
+</script>
+
+</body>
+</html>
