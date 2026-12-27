@@ -1,578 +1,1410 @@
+
 <!DOCTYPE html>
 <html lang="bs">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | BOSNA NELES d.o.o. Lukavac</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Odgovori na ponude | BOSNA NELES</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-        :root {
-            --navy: #102b46;
-            --navy-dark: #091d31;
-            --orange: #f28c28;
-            --light: #f4f7fa;
-            --white: #ffffff;
-            --text: #293746;
-            --muted: #697887;
-            --border: #dde4ec;
-            --danger: #c0392b;
-            --success: #176b36;
-        }
+  <style>
+    :root {
+      --navy: #14283f;
+      --navy2: #203d5c;
+      --orange: #ed8b23;
+      --bg: #f3f6fa;
+      --white: #fff;
+      --text: #243449;
+      --muted: #718096;
+      --border: #e2e8f0;
+      --green: #16845b;
+      --red: #c0392b;
+      --shadow: 0 8px 28px rgba(20,40,63,.08);
+    }
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: var(--light);
-            color: var(--text);
-            line-height: 1.5;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+    * { box-sizing: border-box; }
 
-        header {
-            background: var(--navy-dark);
-            color: var(--white);
-            padding: 16px 5%;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-        }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
 
-        .header-content {
-            max-width: 1300px;
-            margin: auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+    button, input, textarea, select { font: inherit; }
 
-        .logo {
-            font-size: 22px;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
+    .topbar {
+      background: var(--navy);
+      color: white;
+      padding: 17px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
 
-        .logo span {
-            color: var(--orange);
-        }
+    .brand { font-size: 19px; font-weight: 800; letter-spacing: .5px; }
+    .brand span { color: var(--orange); }
 
-        .badge-admin {
-            background: rgba(242, 140, 40, 0.2);
-            color: var(--orange);
-            font-size: 11px;
-            padding: 3px 8px;
-            border-radius: 4px;
-            margin-left: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
+    .top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+    .top-actions a, .top-actions button {
+      color: white;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,.25);
+      background: transparent;
+      padding: 9px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
 
-        .user-email {
-            font-size: 13px;
-            color: #cfd8e3;
-        }
+    .top-actions a:hover, .top-actions button:hover {
+      background: rgba(255,255,255,.1);
+    }
 
-        .btn {
-            display: inline-block;
-            padding: 8px 15px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: bold;
-            text-decoration: none;
-            cursor: pointer;
-            border: none;
-            transition: 0.2s;
-        }
+    .container {
+      max-width: 1500px;
+      margin: 28px auto;
+      padding: 0 22px 50px;
+    }
 
-        .btn-orange {
-            background: var(--orange);
-            color: #fff;
-        }
+    .page-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
 
-        .btn-orange:hover {
-            background: #d97616;
-        }
+    h1 { margin: 0 0 7px; font-size: 27px; color: var(--navy); }
+    .subtitle { color: var(--muted); font-size: 14px; }
 
-        .btn-outline {
-            background: transparent;
-            color: #fff;
-            border: 1px solid rgba(255,255,255,0.35);
-        }
+    .btn {
+      border: 0;
+      padding: 11px 16px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: .2s;
+    }
 
-        .btn-outline:hover {
-            border-color: var(--orange);
-            color: var(--orange);
-        }
+    .btn-orange { background: var(--orange); color: white; }
+    .btn-orange:hover { background: #d97912; }
+    .btn-dark { background: var(--navy); color: white; }
+    .btn-dark:hover { background: var(--navy2); }
+    .btn-light { background: #edf1f6; color: var(--navy); }
+    .btn-light:hover { background: #dfe6ef; }
+    .btn-danger { background: #fff0ef; color: var(--red); }
 
-        .btn-danger {
-            background: var(--danger);
-            color: #fff;
-        }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 15px;
+      margin-bottom: 22px;
+    }
 
-        .btn-danger:hover {
-            background: #a53125;
-        }
+    .stat {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 19px;
+      box-shadow: var(--shadow);
+    }
 
-        main {
-            flex: 1;
-            max-width: 1300px;
-            width: 100%;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
+    .stat-label { color: var(--muted); font-size: 13px; margin-bottom: 9px; }
+    .stat-value { font-size: 27px; font-weight: 800; color: var(--navy); }
 
-        .loading-box {
-            background: #fff;
-            padding: 40px;
-            border-radius: 10px;
-            text-align: center;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-            color: var(--navy);
-            font-size: 16px;
-        }
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
 
-        .hidden {
-            display: none !important;
-        }
+    .panel-head {
+      padding: 19px 21px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
 
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 18px;
-            margin-bottom: 28px;
-        }
+    .panel-head h2 { margin: 0; color: var(--navy); font-size: 18px; }
 
-        .stat-card {
-            background: #fff;
-            padding: 22px;
-            border-radius: 10px;
-            border-left: 5px solid var(--orange);
-            box-shadow: 0 4px 18px rgba(0,0,0,0.05);
-        }
+    .filters {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      width: min(100%, 650px);
+    }
 
-        .stat-label {
-            font-size: 13px;
-            color: var(--muted);
-            margin-bottom: 6px;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-        }
+    .filters input, .filters select {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 10px 12px;
+      background: white;
+      min-width: 150px;
+      flex: 1;
+      outline: none;
+    }
 
-        .stat-value {
-            font-size: 30px;
-            font-weight: bold;
-            color: var(--navy);
-        }
+    .filters input:focus, .filters select:focus,
+    .field input:focus, .field textarea:focus, .field select:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(237,139,35,.12);
+    }
 
-        .quick-links {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 24px;
-        }
+    .table-wrap { overflow-x: auto; }
 
-        .tabs {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 18px;
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 10px;
-        }
+    table { width: 100%; border-collapse: collapse; min-width: 850px; }
 
-        .tab-btn {
-            background: #fff;
-            color: var(--navy);
-            border: 1px solid var(--border);
-            padding: 9px 16px;
-            border-radius: 6px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
+    th {
+      background: #f8fafc;
+      color: #64748b;
+      text-align: left;
+      padding: 13px 15px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      white-space: nowrap;
+    }
 
-        .tab-btn:hover {
-            border-color: var(--orange);
-        }
+    td {
+      padding: 14px 15px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      vertical-align: middle;
+    }
 
-        .tab-btn.active {
-            background: var(--navy);
-            color: #fff;
-            border-color: var(--navy);
-        }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover { background: #f8fafc; }
 
-        .panel {
-            background: #fff;
-            border-radius: 10px;
-            padding: 24px;
-            box-shadow: 0 4px 18px rgba(0,0,0,0.05);
-        }
+    .customer-name { font-weight: 700; color: var(--navy); }
+    .small-muted { color: var(--muted); font-size: 12px; margin-top: 4px; }
 
-        .panel-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
+    .status {
+      display: inline-block;
+      border-radius: 30px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #edf1f6;
+      color: #475569;
+      white-space: nowrap;
+    }
 
-        .panel h2 {
-            color: var(--navy);
-            font-size: 20px;
-        }
+    .status-new { background: #fff2df; color: #a65b08; }
+    .status-progress { background: #e8f1ff; color: #245b9c; }
+    .status-done { background: #e5f6ed; color: #167447; }
 
-        .table-wrap {
-            overflow-x: auto;
-        }
+    .open-btn {
+      border: 0;
+      background: var(--navy);
+      color: white;
+      padding: 8px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 14px;
-        }
+    .empty, .loading {
+      padding: 45px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
 
-        th, td {
-            padding: 12px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-            vertical-align: top;
-        }
+    .message {
+      display: none;
+      margin-bottom: 18px;
+      padding: 13px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
 
-        th {
-            background: #f0f4f8;
-            color: var(--navy);
-            font-weight: bold;
-            white-space: nowrap;
-        }
+    .message.error { display: block; background: #fff0ef; color: #a93226; }
+    .message.success { display: block; background: #e8f7ee; color: #176b43; }
+    .message.info { display: block; background: #eaf2ff; color: #245b9c; }
 
-        tr:hover td {
-            background: #fafcfe;
-        }
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(12,25,40,.65);
+      z-index: 1000;
+      padding: 20px;
+      overflow-y: auto;
+    }
 
-        .role-pill {
-            display: inline-block;
-            padding: 3px 9px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: bold;
-        }
+    .modal-backdrop.show { display: block; }
 
-        .role-admin {
-            background: #fdebd0;
-            color: #a04000;
-        }
+    .modal {
+      background: white;
+      max-width: 1050px;
+      width: 100%;
+      margin: 20px auto;
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: 0 20px 70px rgba(0,0,0,.25);
+    }
 
-        .role-korisnik {
-            background: #e8f4fd;
-            color: #154360;
-        }
+    .modal-head {
+      background: var(--navy);
+      color: white;
+      padding: 19px 23px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
 
-        .empty-msg {
-            color: var(--muted);
-            padding: 20px 0;
-            text-align: center;
-            font-style: italic;
-        }
+    .modal-head h2 { margin: 0; font-size: 19px; }
+    .close-modal {
+      background: transparent;
+      border: 0;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+      line-height: 1;
+    }
 
-        .status-msg {
-            margin-top: 12px;
-            font-size: 13px;
-            color: var(--danger);
-        }
+    .modal-body { padding: 23px; }
 
-        footer {
-            background: var(--navy-dark);
-            color: #cfd8e3;
-            text-align: center;
-            padding: 18px;
-            font-size: 13px;
-            margin-top: 40px;
-        }
-    </style>
+    .section {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 17px;
+      margin-bottom: 17px;
+    }
+
+    .section h3 {
+      margin: 0 0 15px;
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 16px;
+    }
+
+    .detail-label {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .detail-value {
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .detail-block {
+      margin-top: 15px;
+      padding-top: 13px;
+      border-top: 1px solid var(--border);
+    }
+
+    .detail-block .detail-value {
+      white-space: pre-wrap;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 15px;
+    }
+
+    .field { margin-bottom: 14px; }
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .field input, .field textarea, .field select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 11px 12px;
+      outline: none;
+      background: white;
+      color: var(--text);
+    }
+
+    .field textarea { min-height: 125px; resize: vertical; line-height: 1.5; }
+
+    .file-upload {
+      border: 2px dashed #cbd5e1;
+      background: #f8fafc;
+      border-radius: 9px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .file-upload p { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
+
+    .file-upload input { max-width: 100%; }
+
+    .file-list { display: grid; gap: 8px; margin-top: 13px; }
+
+    .file-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .file-item a { color: #245b9c; font-weight: 700; text-decoration: none; }
+    .file-item a:hover { text-decoration: underline; }
+
+    .file-remove {
+      border: 0;
+      background: #fff0ef;
+      color: var(--red);
+      padding: 5px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-footer {
+      padding: 17px 23px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-right { display: flex; gap: 9px; flex-wrap: wrap; }
+
+    .hint { color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+    .hidden { display: none !important; }
+
+    @media(max-width: 850px) {
+      .stats { grid-template-columns: repeat(2,1fr); }
+      .details-grid { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media(max-width: 600px) {
+      .container { padding: 0 12px 30px; margin-top: 20px; }
+      .topbar { padding: 15px; }
+      .stats { gap: 9px; }
+      .stat { padding: 13px; }
+      .stat-value { font-size: 22px; }
+      .details-grid, .field-grid { grid-template-columns: 1fr; }
+      .modal-backdrop { padding: 7px; }
+      .modal { margin: 5px auto; }
+      .modal-body { padding: 13px; }
+      .modal-head, .modal-footer { padding: 15px; }
+      .field.full { grid-column: auto; }
+    }
+  </style>
 </head>
+
 <body>
 
-<header>
-    <div class="header-content">
-        <div class="logo">
-            BOSNA <span>NELES</span>
-            <span class="badge-admin">Admin</span>
-        </div>
-        <div class="header-actions">
-            <span class="user-email" id="admin-email">Provjera...</span>
-            <a href="../index.html" class="btn btn-outline">Početna</a>
-            <button type="button" class="btn btn-danger" id="btn-odjava">Odjavi se</button>
-        </div>
-    </div>
+<header class="topbar">
+  <div class="brand">BOSNA <span>NELES</span> | ADMIN</div>
+
+  <div class="top-actions">
+    <a href="DASHBOARD.html">Administratorski panel</a>
+    <button id="logoutBtn">Odjava</button>
+  </div>
 </header>
 
-<main>
-    <div id="loading-view" class="loading-box">
-        Provjera administratorskih ovlaštenja...
+<main class="container">
+
+  <div class="page-heading">
+    <div>
+      <h1>Upravljanje ponudama</h1>
+      <div class="subtitle">Pregled zahtjeva kupaca i priprema odgovora na ponude.</div>
+    </div>
+    <button class="btn btn-dark" id="refreshBtn">↻ Osvježi podatke</button>
+  </div>
+
+  <div id="globalMessage" class="message"></div>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-label">Ukupno zahtjeva</div>
+      <div class="stat-value" id="statTotal">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Novi zahtjevi</div>
+      <div class="stat-value" id="statNew">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">U obradi</div>
+      <div class="stat-value" id="statProgress">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Odgovoreni zahtjevi</div>
+      <div class="stat-value" id="statAnswered">0</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Zahtjevi kupaca</h2>
+
+      <div class="filters">
+        <input type="search" id="searchInput" placeholder="Pretraži kupca, firmu, e-mail...">
+
+        <select id="statusFilter">
+          <option value="">Svi statusi</option>
+          <option value="NOVI">Novi</option>
+          <option value="U OBRADI">U obradi</option>
+          <option value="ODGOVORENO">Odgovoreno</option>
+          <option value="POSLATO">Poslato</option>
+          <option value="ZAVRŠENO">Završeno</option>
+        </select>
+      </div>
     </div>
 
-    <div id="dashboard-view" class="hidden">
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-label">Registrovani korisnici</div>
-                <div class="stat-value" id="stat-registracije">0</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-label">Ponude</div>
-                <div class="stat-value" id="stat-ponude">0</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-label">Kontakt upiti</div>
-                <div class="stat-value" id="stat-upiti">0</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-label">Notifikacije</div>
-                <div class="stat-value" id="stat-notifikacije">0</div>
-            </div>
-        </div>
-
-        <div class="quick-links">
-            <a href="../ODGOVORI_NA_PONUDE.html" class="btn btn-orange">Upravljanje ponudama</a>
-            <button type="button" class="btn btn-outline" style="color: var(--navy); border-color: var(--navy);" id="btn-osvjezi">
-                Osvježi podatke
-            </button>
-        </div>
-
-        <div class="tabs">
-            <button type="button" class="tab-btn active" data-tab="registracije">Korisnici (REGISTRACIJE)</button>
-            <button type="button" class="tab-btn" data-tab="ponude">Ponude (PONUDE)</button>
-            <button type="button" class="tab-btn" data-tab="upiti">Kontakt upiti</button>
-            <button type="button" class="tab-btn" data-tab="notifikacije">Notifikacije</button>
-        </div>
-
-        <section class="panel" id="tab-registracije">
-            <div class="panel-header">
-                <h2>Registrovani korisnici</h2>
-            </div>
-            <div class="table-wrap" id="wrap-registracije"></div>
-        </section>
-
-        <section class="panel hidden" id="tab-ponude">
-            <div class="panel-header">
-                <h2>Ponude</h2>
-                <a href="../ODGOVORI_NA_PONUDE.html" class="btn btn-orange">Otvori odgovore na ponude</a>
-            </div>
-            <div class="table-wrap" id="wrap-ponude"></div>
-        </section>
-
-        <section class="panel hidden" id="tab-upiti">
-            <div class="panel-header">
-                <h2>Kontakt upiti</h2>
-            </div>
-            <div class="table-wrap" id="wrap-upiti"></div>
-        </section>
-
-        <section class="panel hidden" id="tab-notifikacije">
-            <div class="panel-header">
-                <h2>Notifikacije</h2>
-            </div>
-            <div class="table-wrap" id="wrap-notifikacije"></div>
-        </section>
-
-        <div id="global-error" class="status-msg"></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Kupac</th>
+            <th>Usluga / oprema</th>
+            <th>Količina</th>
+            <th>Datum zahtjeva</th>
+            <th>Status</th>
+            <th>Akcija</th>
+          </tr>
+        </thead>
+        <tbody id="offersTable">
+          <tr><td colspan="7" class="loading">Učitavanje zahtjeva...</td></tr>
+        </tbody>
+      </table>
     </div>
+
+    <div id="emptyState" class="empty hidden">
+      Trenutno nema zahtjeva koji odgovaraju pretrazi.
+    </div>
+  </section>
 </main>
 
-<footer>
-    © <span id="godina"></span> BOSNA NELES d.o.o. Lukavac — Admin Panel
-</footer>
+<!-- DETALJI ZAHTJEVA -->
+<div class="modal-backdrop" id="offerModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2 id="modalTitle">Detalji zahtjeva</h2>
+        <div style="font-size:12px;opacity:.75;margin-top:5px" id="modalSubtitle"></div>
+      </div>
+      <button class="close-modal" id="closeModal" aria-label="Zatvori">&times;</button>
+    </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <div class="modal-body">
+
+      <section class="section">
+        <h3>Podaci kupca</h3>
+        <div class="details-grid">
+          <div>
+            <div class="detail-label">Ime i prezime</div>
+            <div class="detail-value" id="dIme">-</div>
+          </div>
+          <div>
+            <div class="detail-label">Kompanija</div>
+            <div class="detail-value" id="dKompanija">-</div>
+          </div>
+          <div>
+            <div class="detail-label">E-mail</div>
+            <div class="detail-value" id="dEmail">-</div>
+          </div>
+          <div>
+            <div class="detail-label">Telefon</div>
+            <div class="detail-value" id="dTelefon">-</div>
+          </div>
+          <div>
+            <div class="detail-label">Usluga</div>
+            <div class="detail-value" id="dUsluga">-</div>
+          </div>
+          <div>
+            <div class="detail-label">Tip opreme</div>
+            <div class="detail-value" id="dTipOpreme">-</div>
+          </div>
+          <div>
+            <div class="detail-label">Količina</div>
+            <div class="detail-value" id="dKolicina">-</div>
+          </div>
+          <div>
+            <div class="detail-label">Hitnost</div>
+            <div class="detail-value" id="dHitnost">-</div>
+          </div>
+          <div>
+            <div class="detail-label">Prenosni odnos</div>
+            <div class="detail-value" id="dPrenosniOdnos">-</div>
+          </div>
+          <div>
+            <div class="detail-label">Traženi rok kupca</div>
+            <div class="detail-value" id="dRok">-</div>
+          </div>
+          <div>
+            <div class="detail-label">Datum zahtjeva</div>
+            <div class="detail-value" id="dDatum">-</div>
+          </div>
+          <div>
+            <div class="detail-label">Trenutni status</div>
+            <div class="detail-value" id="dStatus">-</div>
+          </div>
+        </div>
+
+        <div class="detail-block">
+          <div class="detail-label">Opis zahtjeva</div>
+          <div class="detail-value" id="dOpis">-</div>
+        </div>
+
+        <div class="detail-block">
+          <div class="detail-label">Napomena kupca</div>
+          <div class="detail-value" id="dNapomena">-</div>
+        </div>
+
+        <div class="detail-block">
+          <div class="detail-label">Dokumentacija (postojeće polje)</div>
+          <div class="detail-value" id="dDokumentacija">-</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3>Crteži i dokumenti kupca</h3>
+        <div class="hint">Ovdje se prikazuju datoteke koje su povezane sa zahtjevom u koloni PRILOZI. Za privatni Storage bucket koriste se privremeni linkovi.</div>
+        <div class="file-list" id="customerFiles">
+          <div class="hint">Nema priloženih dokumenata.</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3>Odgovor administratora</h3>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="priceInput">Cijena ponude (KM)</label>
+            <input type="number" id="priceInput" min="0" step="0.01" placeholder="Npr. 1500.00">
+          </div>
+
+          <div class="field">
+            <label for="deadlineInput">Rok isporuke koji nudimo</label>
+            <input type="text" id="deadlineInput" placeholder="Npr. 20 dana">
+          </div>
+
+          <div class="field full">
+            <label for="answerInput">Tekst odgovora kupcu</label>
+            <textarea id="answerInput" placeholder="Unesite odgovor kupcu, uslove ponude, tehničke napomene i ostale informacije..."></textarea>
+          </div>
+
+          <div class="field full">
+            <label for="statusInput">Status zahtjeva</label>
+            <select id="statusInput">
+              <option value="NOVI">Novi</option>
+              <option value="U OBRADI">U obradi</option>
+              <option value="ODGOVORENO">Odgovoreno</option>
+              <option value="POSLATO">Poslato</option>
+              <option value="ZAVRŠENO">Završeno</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3>Dokumentacija administratora</h3>
+        <div class="file-upload">
+          <input
+            type="file"
+            id="adminFilesInput"
+            multiple
+            accept=".pdf,.png,.jpg,.jpeg,.dwg,.dxf,.doc,.docx,.xls,.xlsx,.zip"
+          >
+          <p>Možeš odabrati više fajlova: PDF, slike, DWG, DXF, Word, Excel i ZIP. Maksimalno 25 MB po fajlu.</p>
+        </div>
+
+        <div class="file-list" id="newFilesList"></div>
+
+        <h3 style="margin-top:20px">Već uploadovani dokumenti administratora</h3>
+        <div class="file-list" id="adminExistingFiles">
+          <div class="hint">Nema dokumenata.</div>
+        </div>
+      </section>
+
+      <div class="hint">
+        Napomena: dugme „Sačuvaj odgovor“ čuva podatke i dokumente u Supabase bazu i Storage. Ova stranica ne šalje automatski e-mail kupcu.
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <div class="hint" id="lastAnswerDate"></div>
+      <div class="footer-right">
+        <button class="btn btn-light" id="cancelModal">Zatvori</button>
+        <button class="btn btn-orange" id="saveBtn">Sačuvaj odgovor</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
-const SUPABASE_URL = "https://uduwpvdjmanrgpumdrfh.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45";
+(() => {
+  "use strict";
 
-const ADMIN_EMAILS = [
+  // --------------------------------------------------
+  // SUPABASE POSTAVKE
+  // --------------------------------------------------
+
+  const SUPABASE_URL = "https://uduwpvdjmanrgpumdrfh.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45";
+
+  const SCHEMA = "BOSNA_NELES";
+  const STORAGE_BUCKET = "ponude-dokumenti";
+
+  // Ove adrese moraju odgovarati administratorima u tvojoj aplikaciji.
+  const ADMIN_EMAILS = [
     "admin@gmail.com",
     "nusret1@gmail.com"
-];
+  ];
 
-const supabaseClient = window.supabase.createClient(
+  const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
-    SUPABASE_ANON_KEY,
-    { db: { schema: "BOSNA_NELES" } }
-);
+    SUPABASE_ANON_KEY
+  );
 
-document.getElementById("godina").textContent = new Date().getFullYear();
+  const db = supabaseClient.schema(SCHEMA);
 
-const loadingView = document.getElementById("loading-view");
-const dashboardView = document.getElementById("dashboard-view");
-const adminEmailEl = document.getElementById("admin-email");
-const globalErrorEl = document.getElementById("global-error");
+  // --------------------------------------------------
+  // ELEMENTI I STANJE
+  // --------------------------------------------------
 
-function esc(value) {
-    if (value === null || value === undefined) return "";
-    return String(value)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-}
+  const $ = id => document.getElementById(id);
 
-function renderDynamicTable(containerId, rows, emptyText) {
-    const container = document.getElementById(containerId);
-    if (!rows || rows.length === 0) {
-        container.innerHTML = `<p class="empty-msg">${emptyText}</p>`;
-        return;
+  let allOffers = [];
+  let currentOffer = null;
+  let selectedFiles = [];
+  let isSaving = false;
+
+  // --------------------------------------------------
+  // POMOĆNE FUNKCIJE
+  // --------------------------------------------------
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  }
+
+  function showMessage(message, type = "info") {
+    const box = $("globalMessage");
+    box.textContent = message;
+    box.className = "message " + type;
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (type === "success") {
+      setTimeout(() => {
+        box.className = "message";
+        box.textContent = "";
+      }, 5000);
+    }
+  }
+
+  function formatDate(value) {
+    if (!value) return "-";
+
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+
+    return date.toLocaleString("bs-BA", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  }
+
+  function formatPrice(value) {
+    if (value === null || value === undefined || value === "") return "-";
+
+    return Number(value).toLocaleString("bs-BA", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }) + " KM";
+  }
+
+  function normalizeStatus(status) {
+    return String(status || "NOVI").trim().toUpperCase();
+  }
+
+  function statusClass(status) {
+    const s = normalizeStatus(status);
+
+    if (s === "NOVI") return "status-new";
+
+    if (s === "U OBRADI" || s === "U OBRADI") {
+      return "status-progress";
     }
 
-    const columns = Object.keys(rows[0]).filter(col => col.toUpperCase() !== "SIFRA");
-    let html = "<table><thead><tr>";
-    columns.forEach(col => {
-        html += `<th>${esc(col)}</th>`;
-    });
-    html += "</tr></thead><tbody>";
+    if (
+      s === "ODGOVORENO" ||
+      s === "POSLATO" ||
+      s === "ZAVRŠENO" ||
+      s === "ZAVRSENO"
+    ) {
+      return "status-done";
+    }
 
-    rows.forEach(row => {
-        html += "<tr>";
-        columns.forEach(col => {
-            const val = row[col];
-            if (col.toLowerCase() === "uloga") {
-                const role = String(val || "korisnik").toLowerCase();
-                const cls = role === "admin" ? "role-admin" : "role-korisnik";
-                html += `<td><span class="role-pill ${cls}">${esc(role)}</span></td>`;
-            } else if (typeof val === "object" && val !== null) {
-                html += `<td>${esc(JSON.stringify(val))}</td>`;
-            } else {
-                html += `<td>${esc(val)}</td>`;
-            }
-        });
-        html += "</tr>";
-    });
+    return "";
+  }
 
-    html += "</tbody></table>";
-    container.innerHTML = html;
-}
+  function statusLabel(status) {
+    return status || "NOVI";
+  }
 
-async function ucitajTabelu(tableName) {
-    const { data, error } = await supabaseClient
-        .schema("BOSNA_NELES")
-        .from(tableName)
-        .select("*");
+  function parseAttachments(value) {
+    if (!value) return [];
+
+    if (Array.isArray(value)) return value;
+
+    if (typeof value === "string") {
+      try {
+        const parsed = JSON.parse(value);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    return [];
+  }
+
+  function safeFileName(name) {
+    return String(name || "dokument")
+      .replace(/[\/\\]/g, "_")
+      .replace(/[^\p{L}\p{N}._ -]/gu, "_")
+      .slice(0, 150);
+  }
+
+  function makeStorageName(file) {
+    const unique = window.crypto?.randomUUID
+      ? crypto.randomUUID()
+      : Date.now() + "_" + Math.random().toString(36).slice(2);
+
+    return safeFileName(unique + "_" + file.name);
+  }
+
+  // --------------------------------------------------
+  // PROVJERA ADMINISTRATORA
+  // --------------------------------------------------
+
+  async function checkAdmin() {
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    const session = data.session;
+
+    if (!session || !session.user) {
+      window.location.href = "../LOGIN.html";
+      return false;
+    }
+
+    const user = session.user;
+    const email = String(user.email || "").toLowerCase();
+
+    let isAdmin = ADMIN_EMAILS.includes(email);
+
+    const metadataRole =
+      user.user_metadata?.uloga ||
+      user.user_metadata?.role ||
+      user.app_metadata?.uloga ||
+      user.app_metadata?.role;
+
+    if (String(metadataRole || "").toLowerCase() === "admin") {
+      isAdmin = true;
+    }
+
+    // Provjera administratorske uloge u tabeli REGISTRACIJE.
+    if (!isAdmin && email) {
+      const { data: registration, error: roleError } = await db
+        .from("REGISTRACIJE")
+        .select("uloga")
+        .ilike("EMAIL", email)
+        .limit(1)
+        .maybeSingle();
+
+      if (!roleError && registration) {
+        isAdmin = String(registration.uloga || "").toLowerCase() === "admin";
+      }
+    }
+
+    if (!isAdmin) {
+      alert("Nemate administratorska prava za pristup ovoj stranici.");
+      window.location.href = "../LOGIN.html";
+      return false;
+    }
+
+    return true;
+  }
+
+  // --------------------------------------------------
+  // UČITAVANJE ZAHTJEVA
+  // --------------------------------------------------
+
+  async function loadOffers() {
+    $("offersTable").innerHTML =
+      '<tr><td colspan="7" class="loading">Učitavanje zahtjeva...</td></tr>';
+
+    $("emptyState").classList.add("hidden");
+
+    const { data, error } = await db
+      .from("PONUDE")
+      .select("*")
+      .order("DATUM_KREIRANJA", { ascending: false });
 
     if (error) {
-        console.warn(`Greška pri čitanju ${tableName}:`, error.message);
-        return { data: [], error: error.message };
+      console.error(error);
+      $("offersTable").innerHTML =
+        '<tr><td colspan="7" class="empty">Greška prilikom učitavanja podataka.</td></tr>';
+
+      showMessage(
+        "Ne mogu učitati zahtjeve. Provjeri Supabase RLS pravila i pristup tabeli PONUDE. " + error.message,
+        "error"
+      );
+      return;
     }
-    return { data: data || [], error: null };
-}
 
-async function osvjeziSvePodatke() {
-    globalErrorEl.textContent = "";
-    const errors = [];
+    allOffers = data || [];
 
-    const [reg, pon, upi, not] = await Promise.all([
-        ucitajTabelu("REGISTRACIJE"),
-        ucitajTabelu("PONUDE"),
-        ucitajTabelu("KONTAKT_UPITI"),
-        ucitajTabelu("NOTIFIKACIJE")
-    ]);
+    updateStats();
+    renderOffers();
+  }
 
-    document.getElementById("stat-registracije").textContent = reg.data.length;
-    document.getElementById("stat-ponude").textContent = pon.data.length;
-    document.getElementById("stat-upiti").textContent = upi.data.length;
-    document.getElementById("stat-notifikacije").textContent = not.data.length;
+  function updateStats() {
+    const total = allOffers.length;
 
-    renderDynamicTable("wrap-registracije", reg.data, "Nema registrovanih korisnika.");
-    renderDynamicTable("wrap-ponude", pon.data, "Nema ponuda.");
-    renderDynamicTable("wrap-upiti", upi.data, "Nema kontakt upita.");
-    renderDynamicTable("wrap-notifikacije", not.data, "Nema notifikacija.");
+    const newCount = allOffers.filter(row =>
+      normalizeStatus(row.STATUS) === "NOVI"
+    ).length;
 
-    [
-        ["REGISTRACIJE", reg.error],
-        ["PONUDE", pon.error],
-        ["KONTAKT_UPITI", upi.error],
-        ["NOTIFIKACIJE", not.error]
-    ].forEach(([name, err]) => {
-        if (err) errors.push(`${name}: ${err}`);
+    const progressCount = allOffers.filter(row =>
+      normalizeStatus(row.STATUS) === "U OBRADI"
+    ).length;
+
+    const answeredCount = allOffers.filter(row =>
+      ["ODGOVORENO", "POSLATO", "ZAVRŠENO", "ZAVRSENO"]
+        .includes(normalizeStatus(row.STATUS))
+    ).length;
+
+    $("statTotal").textContent = total;
+    $("statNew").textContent = newCount;
+    $("statProgress").textContent = progressCount;
+    $("statAnswered").textContent = answeredCount;
+  }
+
+  function renderOffers() {
+    const search = $("searchInput").value.trim().toLowerCase();
+    const statusFilter = $("statusFilter").value;
+
+    const filtered = allOffers.filter(row => {
+      const searchText = [
+        row.id,
+        row.IME,
+        row.KOMPANIJA,
+        row.EMAIL,
+        row.TELEFON,
+        row.USLUGA,
+        row.TIP_OPREME
+      ].join(" ").toLowerCase();
+
+      const matchesSearch = !search || searchText.includes(search);
+
+      const matchesStatus = !statusFilter ||
+        normalizeStatus(row.STATUS) === statusFilter;
+
+      return matchesSearch && matchesStatus;
     });
 
-    if (errors.length > 0) {
-        globalErrorEl.textContent = "Napomena pri učitavanju tabela — " + errors.join(" | ");
+    if (!filtered.length) {
+      $("offersTable").innerHTML = "";
+      $("emptyState").classList.remove("hidden");
+      return;
     }
-}
 
-async function provjeriAdmina() {
-    try {
-        const { data: { session }, error: sessionError } = await supabaseClient.auth.getSession();
-        if (sessionError || !session || !session.user) {
-            window.location.href = "../LOGIN.html";
-            return;
-        }
+    $("emptyState").classList.add("hidden");
 
-        const email = (session.user.email || "").toLowerCase().trim();
-        let isAdmin = ADMIN_EMAILS.includes(email);
+    $("offersTable").innerHTML = filtered.map(row => `
+      <tr data-id="${escapeHTML(row.id)}">
+        <td><strong>#${escapeHTML(row.id)}</strong></td>
 
-        const { data: profile } = await supabaseClient
-            .schema("BOSNA_NELES")
-            .from("REGISTRACIJE")
-            .select("uloga")
-            .ilike("EMAIL", email)
-            .limit(1)
-            .maybeSingle();
+        <td>
+          <div class="customer-name">${escapeHTML(row.IME || "Nepoznato")}</div>
+          <div class="small-muted">${escapeHTML(row.KOMPANIJA || "")}</div>
+          <div class="small-muted">${escapeHTML(row.EMAIL || "")}</div>
+        </td>
 
-        if (profile && String(profile.uloga || "").toLowerCase().trim() === "admin") {
-            isAdmin = true;
-        }
+        <td>
+          <strong>${escapeHTML(row.USLUGA || "-")}</strong>
+          <div class="small-muted">${escapeHTML(row.TIP_OPREME || "")}</div>
+        </td>
 
-        if (!isAdmin) {
-            alert("Nemate administratorska ovlaštenja za pristup ovoj stranici.");
-            window.location.href = "../KORISNIK/DASHBOARD.html";
-            return;
-        }
+        <td>${escapeHTML(row.KOLICINA ?? "-")}</td>
+        <td>${escapeHTML(formatDate(row.DATUM_KREIRANJA))}</td>
 
-        adminEmailEl.textContent = email;
-        loadingView.classList.add("hidden");
-        dashboardView.classList.remove("hidden");
+        <td>
+          <span class="status ${statusClass(row.STATUS)}">
+            ${escapeHTML(statusLabel(row.STATUS || "NOVI"))}
+          </span>
+        </td>
 
-        await osvjeziSvePodatke();
-    } catch (err) {
-        console.error("Admin provjera greška:", err);
-        loadingView.textContent = "Greška pri provjeri pristupa: " + err.message;
+        <td>
+          <button class="open-btn" data-open-id="${escapeHTML(row.id)}">
+            Otvori zahtjev
+          </button>
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  // --------------------------------------------------
+  // DOKUMENTI I STORAGE
+  // --------------------------------------------------
+
+  async function getAttachmentUrl(item) {
+    if (!item) return null;
+
+    // Podržava i stariji format u kojem je sačuvan direktan URL.
+    if (typeof item === "string") {
+      if (/^https?:\/\//i.test(item)) return item;
+
+      const { data, error } = await supabaseClient.storage
+        .from(STORAGE_BUCKET)
+        .createSignedUrl(item, 3600);
+
+      if (error) return null;
+      return data?.signedUrl || null;
     }
-}
 
-// Prebacivanje tabova
-document.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
+    if (item.url && /^https?:\/\//i.test(item.url)) {
+      return item.url;
+    }
 
-        const target = btn.dataset.tab;
-        ["registracije", "ponude", "upiti", "notifikacije"].forEach(name => {
-            document.getElementById(`tab-${name}`).classList.toggle("hidden", name !== target);
+    const path = item.path || item.file_path || item.name;
+
+    if (!path) return null;
+
+    const { data, error } = await supabaseClient.storage
+      .from(STORAGE_BUCKET)
+      .createSignedUrl(path, 3600);
+
+    if (error) {
+      console.error("Greška pri kreiranju linka:", error);
+      return null;
+    }
+
+    return data?.signedUrl || null;
+  }
+
+  async function renderAttachmentList(container, attachments, emptyText) {
+    container.innerHTML = "";
+
+    const list = parseAttachments(attachments);
+
+    if (!list.length) {
+      container.innerHTML = `<div class="hint">${escapeHTML(emptyText)}</div>`;
+      return;
+    }
+
+    for (const item of list) {
+      const name = typeof item === "string"
+        ? item.split("/").pop()
+        : (item.name || item.filename || "Dokument");
+
+      const url = await getAttachmentUrl(item);
+
+      const element = document.createElement("div");
+      element.className = "file-item";
+
+      const label = document.createElement("span");
+      label.textContent = name;
+
+      if (url) {
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Otvori / preuzmi";
+        element.append(label, link);
+      } else {
+        const unavailable = document.createElement("span");
+        unavailable.className = "hint";
+        unavailable.textContent = "Link nije dostupan";
+        element.append(label, unavailable);
+      }
+
+      container.appendChild(element);
+    }
+  }
+
+  function renderSelectedFiles() {
+    const container = $("newFilesList");
+    container.innerHTML = "";
+
+    if (!selectedFiles.length) {
+      container.innerHTML = '<div class="hint">Nisu odabrani novi dokumenti.</div>';
+      return;
+    }
+
+    selectedFiles.forEach((file, index) => {
+      const item = document.createElement("div");
+      item.className = "file-item";
+
+      const label = document.createElement("span");
+      label.textContent =
+        file.name + " (" + (file.size / 1024 / 1024).toFixed(2) + " MB)";
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "file-remove";
+      remove.textContent = "Ukloni";
+      remove.addEventListener("click", () => {
+        selectedFiles.splice(index, 1);
+        renderSelectedFiles();
+      });
+
+      item.append(label, remove);
+      container.appendChild(item);
+    });
+  }
+
+  async function uploadAdminFiles(offerId) {
+    const uploaded = [];
+
+    for (const file of selectedFiles) {
+      const maxSize = 25 * 1024 * 1024;
+
+      if (file.size > maxSize) {
+        throw new Error("Fajl " + file.name + " je veći od 25 MB.");
+      }
+
+      const storageFileName = makeStorageName(file);
+      const path = `ponude/${offerId}/admin/${storageFileName}`;
+
+      const { error } = await supabaseClient.storage
+        .from(STORAGE_BUCKET)
+        .upload(path, file, {
+          upsert: false,
+          contentType: file.type || "application/octet-stream"
         });
-    });
-});
 
-document.getElementById("btn-osvjezi").addEventListener("click", osvjeziSvePodatke);
+      if (error) {
+        throw new Error(
+          "Upload nije uspio za fajl " + file.name + ": " + error.message
+        );
+      }
 
-document.getElementById("btn-odjava").addEventListener("click", async () => {
+      uploaded.push({
+        name: file.name,
+        path: path,
+        type: file.type || "application/octet-stream",
+        size: file.size,
+        uploaded_at: new Date().toISOString()
+      });
+    }
+
+    return uploaded;
+  }
+
+  // --------------------------------------------------
+  // OTVARANJE DETALJA ZAHTJEVA
+  // --------------------------------------------------
+
+  async function openOffer(id) {
+    const offer = allOffers.find(row => String(row.id) === String(id));
+
+    if (!offer) {
+      showMessage("Zahtjev nije pronađen.", "error");
+      return;
+    }
+
+    currentOffer = offer;
+    selectedFiles = [];
+
+    $("modalTitle").textContent = "Zahtjev #" + offer.id;
+    $("modalSubtitle").textContent =
+      (offer.KOMPANIJA || offer.IME || "Kupac") +
+      " • " + formatDate(offer.DATUM_KREIRANJA);
+
+    $("dIme").textContent = offer.IME || "-";
+    $("dKompanija").textContent = offer.KOMPANIJA || "-";
+    $("dEmail").textContent = offer.EMAIL || "-";
+    $("dTelefon").textContent = offer.TELEFON || "-";
+    $("dUsluga").textContent = offer.USLUGA || "-";
+    $("dTipOpreme").textContent = offer.TIP_OPREME || "-";
+    $("dKolicina").textContent = offer.KOLICINA ?? "-";
+    $("dHitnost").textContent = offer.HITNOST || "-";
+    $("dPrenosniOdnos").textContent = offer.PRENOSNI_ODNOS || "-";
+    $("dRok").textContent = offer.ROK_ISPORUKE || "-";
+    $("dDatum").textContent = formatDate(offer.DATUM_KREIRANJA);
+    $("dStatus").textContent = offer.STATUS || "NOVI";
+    $("dOpis").textContent = offer.OPIS || "-";
+    $("dNapomena").textContent = offer.NAPOMENA || "-";
+    $("dDokumentacija").textContent = offer.DOKUMENTACIJA || "-";
+
+    $("priceInput").value = offer.CIJENA_PONUDE ?? "";
+    $("deadlineInput").value = offer.ROK_ISPORUKE_PONUDE || "";
+    $("answerInput").value = offer.ODGOVOR_ADMIN || "";
+
+    const knownStatuses = [
+      "NOVI", "U OBRADI", "ODGOVORENO", "POSLATO", "ZAVRŠENO"
+    ];
+
+    const currentStatus = offer.STATUS || "NOVI";
+
+    if (!knownStatuses.includes(currentStatus)) {
+      const option = document.createElement("option");
+      option.value = currentStatus;
+      option.textContent = currentStatus;
+      $("statusInput").appendChild(option);
+    }
+
+    $("statusInput").value = currentStatus;
+
+    $("lastAnswerDate").textContent = offer.DATUM_ODGOVORA
+      ? "Posljednji odgovor: " + formatDate(offer.DATUM_ODGOVORA)
+      : "Odgovor još nije evidentiran.";
+
+    $("adminFilesInput").value = "";
+    renderSelectedFiles();
+
+    $("offerModal").classList.add("show");
+
+    await Promise.all([
+      renderAttachmentList(
+        $("customerFiles"),
+        offer.PRILOZI,
+        "Kupac nije priložio dokumente u koloni PRILOZI."
+      ),
+      renderAttachmentList(
+        $("adminExistingFiles"),
+        offer.PRILOZI_ADMIN,
+        "Još nema uploadovanih dokumenata administratora."
+      )
+    ]);
+  }
+
+  function closeModal() {
+    $("offerModal").classList.remove("show");
+    currentOffer = null;
+    selectedFiles = [];
+    $("adminFilesInput").value = "";
+  }
+
+  // --------------------------------------------------
+  // ČUVANJE ODGOVORA
+  // --------------------------------------------------
+
+  async function saveOffer() {
+    if (!currentOffer || isSaving) return;
+
+    const priceRaw = $("priceInput").value.trim();
+    const deadline = $("deadlineInput").value.trim();
+    const answer = $("answerInput").value.trim();
+    const status = $("statusInput").value;
+
+    if (priceRaw !== "" && (!Number.isFinite(Number(priceRaw)) || Number(priceRaw) < 0)) {
+      showMessage("Unesi ispravnu cijenu ponude.", "error");
+      return;
+    }
+
+    if (selectedFiles.some(file => file.size > 25 * 1024 * 1024)) {
+      showMessage("Jedan ili više fajlova prelaze ograničenje od 25 MB.", "error");
+      return;
+    }
+
+    isSaving = true;
+    const saveButton = $("saveBtn");
+    saveButton.disabled = true;
+    saveButton.textContent = "Čuvanje...";
+
+    try {
+      // Prvo uploadujemo nove fajlove u Storage.
+      const newAttachments = await uploadAdminFiles(currentOffer.id);
+
+      // Zadržavamo postojeće priloge i dodajemo nove.
+      const oldAttachments = parseAttachments(currentOffer.PRILOZI_ADMIN);
+      const allAdminAttachments = oldAttachments.concat(newAttachments);
+
+      const updateData = {
+        STATUS: status,
+        ODGOVOR_ADMIN: answer || null,
+        CIJENA_PONUDE: priceRaw === "" ? null : Number(priceRaw),
+        ROK_ISPORUKE_PONUDE: deadline || null,
+        PRILOZI_ADMIN: allAdminAttachments,
+        DATUM_ODGOVORA: new Date().toISOString()
+      };
+
+      const { data, error } = await db
+        .from("PONUDE")
+        .update(updateData)
+        .eq("id", currentOffer.id)
+        .select("*")
+        .single();
+
+      if (error) throw error;
+
+      // Ažuriramo lokalni prikaz.
+      const index = allOffers.findIndex(
+        row => String(row.id) === String(currentOffer.id)
+      );
+
+      if (index !== -1) {
+        allOffers[index] = data;
+      }
+
+      currentOffer = data;
+
+      updateStats();
+      renderOffers();
+
+      showMessage(
+        "Odgovor i podaci uspješno su sačuvani u bazi.",
+        "success"
+      );
+
+      await openOffer(data.id);
+
+      selectedFiles = [];
+      $("adminFilesInput").value = "";
+      renderSelectedFiles();
+
+    } catch (error) {
+      console.error(error);
+
+      showMessage(
+        "Greška prilikom čuvanja: " + (error.message || "Nepoznata greška"),
+        "error"
+      );
+    } finally {
+      isSaving = false;
+      saveButton.disabled = false;
+      saveButton.textContent = "Sačuvaj odgovor";
+    }
+  }
+
+  // --------------------------------------------------
+  // DOGAĐAJI
+  // --------------------------------------------------
+
+  $("offersTable").addEventListener("click", event => {
+    const button = event.target.closest("[data-open-id]");
+    const row = event.target.closest("tr[data-id]");
+
+    const id = button
+      ? button.dataset.openId
+      : row?.dataset.id;
+
+    if (id) openOffer(id);
+  });
+
+  $("searchInput").addEventListener("input", renderOffers);
+  $("statusFilter").addEventListener("change", renderOffers);
+
+  $("refreshBtn").addEventListener("click", loadOffers);
+
+  $("closeModal").addEventListener("click", closeModal);
+  $("cancelModal").addEventListener("click", closeModal);
+
+  $("offerModal").addEventListener("click", event => {
+    if (event.target === $("offerModal")) closeModal();
+  });
+
+  $("saveBtn").addEventListener("click", saveOffer);
+
+  $("adminFilesInput").addEventListener("change", event => {
+    const files = Array.from(event.target.files || []);
+
+    const tooLarge = files.find(file => file.size > 25 * 1024 * 1024);
+
+    if (tooLarge) {
+      showMessage(
+        "Fajl " + tooLarge.name + " prelazi maksimalnu veličinu od 25 MB.",
+        "error"
+      );
+      event.target.value = "";
+      return;
+    }
+
+    selectedFiles = selectedFiles.concat(files);
+    renderSelectedFiles();
+
+    // Omogućava da se isti fajl ponovo odabere nakon uklanjanja.
+    event.target.value = "";
+  });
+
+  $("logoutBtn").addEventListener("click", async () => {
+    const confirmed = confirm("Da li se želiš odjaviti?");
+
+    if (!confirmed) return;
+
     await supabaseClient.auth.signOut();
     window.location.href = "../LOGIN.html";
-});
+  });
 
-provjeriAdmina();
+  // --------------------------------------------------
+  // POKRETANJE STRANICE
+  // --------------------------------------------------
+
+  async function init() {
+    try {
+      const allowed = await checkAdmin();
+
+      if (!allowed) return;
+
+      await loadOffers();
+
+    } catch (error) {
+      console.error(error);
+      showMessage(
+        "Greška pri provjeri administratora: " + error.message,
+        "error"
+      );
+    }
+  }
+
+  init();
+
+})();
 </script>
 
 </body>
