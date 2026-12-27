@@ -1021,7 +1021,7 @@ async function loadSections() {
 
 
 /* =====================================================
-   PRIJAVA I ODJAVA KORISNIKA
+   PRIJAVA, REGISTRACIJA I ODJAVA KORISNIKA
 ===================================================== */
 
 const loginBtnHero = document.getElementById("loginBtnHero");
@@ -1032,22 +1032,30 @@ async function provjeriSesiju() {
 
     if (error) {
         console.error("Greška pri provjeri sesije:", error);
+
+        // Ako postoji greška, ostavi prijavu vidljivom.
+        loginBtnHero.style.display = "inline-block";
+        logoutBtnHero.style.display = "none";
         return;
     }
 
     const session = data.session;
 
     if (session && session.user) {
+        // Prijavljeni korisnik
         loginBtnHero.style.display = "none";
         logoutBtnHero.style.display = "inline-block";
 
-        logoutBtnHero.dataset.email = session.user.email || "";
         logoutBtnHero.textContent =
             t("btnLogout") + " (" + (session.user.email || "") + ")";
 
+        logoutBtnHero.dataset.email = session.user.email || "";
+
     } else {
+        // Neprijavljeni korisnik
         loginBtnHero.style.display = "inline-block";
         logoutBtnHero.style.display = "none";
+
         delete logoutBtnHero.dataset.email;
     }
 }
@@ -1057,10 +1065,11 @@ logoutBtnHero.addEventListener("click", async () => {
 
     if (error) {
         console.error("Greška pri odjavi:", error);
+        alert("Odjava nije uspjela. Pokušajte ponovo.");
         return;
     }
 
-    provjeriSesiju();
+    window.location.reload();
 });
 
 supabaseClient.auth.onAuthStateChange(() => {
