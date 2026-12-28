@@ -461,11 +461,26 @@ form.addEventListener("submit", async (event) => {
 
     // 3. Putanje uspješno postavljenih dokumenata čuvamo u PONUDE.PRILOZI.
     if (attachments.length > 0) {
-      const { error: updateError } = await db
-        .schema(DB_SCHEMA)
-        .from("PONUDE")
-        .update({ PRILOZI: attachments })
-        .eq("id", offerId);
+      const { data: updated, error: updateError } = await db
+  .schema(DB_SCHEMA)
+  .from("PONUDE")
+  .update({ PRILOZI: attachments })
+  .eq("id", offerId)
+  .select("id")
+  .maybeSingle();
+
+if (updateError) {
+  throw new Error(
+    "Dokumenti su uploadovani, ali nije moguće sačuvati njihove podatke: " +
+    updateError.message
+  );
+}
+
+if (!updated) {
+  throw new Error(
+    "Dokumenti su uploadovani, ali baza nije dozvolila povezivanje priloga s ponudom. Provjeriti RLS UPDATE pravila za tabelu PONUDE."
+  );
+}
 
       if (updateError) {
         console.error("Greška pri čuvanju priloga:", updateError);
