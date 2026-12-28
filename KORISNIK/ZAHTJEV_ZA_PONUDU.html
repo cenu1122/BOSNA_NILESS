@@ -1,1 +1,527 @@
 
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zahtjev za ponudu | BOSNA NELES d.o.o.</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+  --navy:#10243a;
+  --blue:#1769aa;
+  --light:#f3f6fa;
+  --border:#dce3ec;
+  --text:#243447;
+  --muted:#68788b;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:var(--light);
+  color:var(--text);
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:17px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.brand {
+  font-size:20px;
+  font-weight:bold;
+  letter-spacing:.5px;
+}
+header a {
+  color:white;
+  text-decoration:none;
+  margin-left:15px;
+  font-size:14px;
+}
+.hero {
+  background:linear-gradient(120deg,#10243a,#1769aa);
+  color:white;
+  padding:42px 20px;
+  text-align:center;
+}
+.hero h1 { margin:0 0 12px; font-size:30px; }
+.hero p { margin:0; line-height:1.6; color:#e2edf8; }
+.container {
+  max-width:950px;
+  margin:30px auto;
+  padding:0 16px;
+}
+.form-card {
+  background:white;
+  border-radius:14px;
+  padding:30px;
+  box-shadow:0 8px 30px rgba(20,40,65,.08);
+}
+.section-title {
+  font-size:19px;
+  color:var(--navy);
+  border-bottom:1px solid var(--border);
+  padding-bottom:12px;
+  margin:28px 0 20px;
+}
+.section-title:first-child { margin-top:0; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+}
+.field { display:flex; flex-direction:column; gap:7px; }
+.field.full { grid-column:1/-1; }
+label { font-size:14px; font-weight:bold; }
+input, select, textarea {
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px;
+  font-size:14px;
+  font-family:inherit;
+  background:white;
+  color:var(--text);
+}
+input:focus, select:focus, textarea:focus {
+  outline:2px solid #b8d9f7;
+  border-color:var(--blue);
+}
+textarea { min-height:120px; resize:vertical; }
+.help {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.5;
+}
+.file-box {
+  border:2px dashed #b9c8d8;
+  border-radius:10px;
+  padding:20px;
+  background:#f8fafc;
+}
+button {
+  border:0;
+  border-radius:8px;
+  padding:14px 22px;
+  background:var(--blue);
+  color:white;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
+}
+button:hover { background:#10558d; }
+button:disabled { opacity:.6; cursor:not-allowed; }
+.actions {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+.status {
+  display:none;
+  padding:14px;
+  border-radius:8px;
+  margin-top:18px;
+  line-height:1.5;
+  font-size:14px;
+}
+.status.success { display:block; background:#e7f7ed; color:#176534; }
+.status.error { display:block; background:#fff0ef; color:#a12620; }
+.status.info { display:block; background:#eaf3fc; color:#15558c; }
+footer {
+  text-align:center;
+  background:var(--navy);
+  color:#dbe5ef;
+  padding:25px 15px;
+  margin-top:40px;
+  font-size:13px;
+  line-height:1.8;
+}
+footer a { color:white; }
+@media(max-width:650px) {
+  .grid { grid-template-columns:1fr; }
+  .field.full { grid-column:auto; }
+  .form-card { padding:20px 16px; }
+  .hero h1 { font-size:24px; }
+  header { justify-content:center; text-align:center; }
+  header a { margin:0 7px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">BOSNA NELES d.o.o.</div>
+  <nav>
+    <a href="index.html">Početna</a>
+    <a href="KONTAKKT.html">Kontakt</a>
+    <a href="LOGIN.html">Prijava</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Zahtjev za ponudu</h1>
+  <p>Pošaljite nam podatke o opremi, usluzi ili projektu.<br>
+  Naš tim će pregledati vaš zahtjev i pripremiti odgovor.</p>
+</section>
+
+<main class="container">
+<div class="form-card">
+
+<form id="offerForm">
+
+  <h2 class="section-title">1. Podaci o kupcu</h2>
+
+  <div class="grid">
+    <div class="field">
+      <label for="ime">Ime i prezime *</label>
+      <input id="ime" name="ime" required maxlength="150"
+             placeholder="Unesite ime i prezime">
+    </div>
+
+    <div class="field">
+      <label for="kompanija">Kompanija</label>
+      <input id="kompanija" name="kompanija" maxlength="200"
+             placeholder="Naziv kompanije">
+    </div>
+
+    <div class="field">
+      <label for="email">E-mail adresa *</label>
+      <input id="email" name="email" type="email" required maxlength="200"
+             placeholder="ime@kompanija.ba">
+    </div>
+
+    <div class="field">
+      <label for="telefon">Telefon *</label>
+      <input id="telefon" name="telefon" type="tel" required maxlength="50"
+             placeholder="+387 ...">
+    </div>
+  </div>
+
+  <h2 class="section-title">2. Podaci o zahtjevu</h2>
+
+  <div class="grid">
+    <div class="field">
+      <label for="usluga">Vrsta usluge *</label>
+      <select id="usluga" name="usluga" required>
+        <option value="">Odaberite uslugu</option>
+        <option>Izrada industrijskog reduktora</option>
+        <option>Remont i reparacija reduktora</option>
+        <option>Mašinska obrada</option>
+        <option>Izrada mašinskih dijelova</option>
+        <option>Remont industrijske opreme</option>
+        <option>Remont rudarskih mašina</option>
+        <option>Zavarivanje i metalne konstrukcije</option>
+        <option>Montaža industrijske opreme</option>
+        <option>Tehnička podrška</option>
+        <option>Ostalo</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="tipOpreme">Tip opreme / proizvoda</label>
+      <input id="tipOpreme" name="tipOpreme" maxlength="200"
+             placeholder="Npr. industrijski reduktor">
+    </div>
+
+    <div class="field">
+      <label for="kolicina">Količina</label>
+      <input id="kolicina" name="kolicina" type="number"
+             min="1" step="1" placeholder="Npr. 2">
+    </div>
+
+    <div class="field">
+      <label for="hitnost">Hitnost zahtjeva *</label>
+      <select id="hitnost" name="hitnost" required>
+        <option value="">Odaberite hitnost</option>
+        <option>Standardno</option>
+        <option>Hitno</option>
+        <option>Vrlo hitno</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="prenosniOdnos">Prenosni odnos</label>
+      <input id="prenosniOdnos" name="prenosniOdnos"
+             maxlength="100" placeholder="Npr. i = 25">
+    </div>
+
+    <div class="field">
+      <label for="rok">Željeni rok isporuke</label>
+      <input id="rok" name="rok" maxlength="150"
+             placeholder="Npr. 30 dana">
+    </div>
+
+    <div class="field full">
+      <label for="opis">Opis zahtjeva i tehnički detalji *</label>
+      <textarea id="opis" name="opis" required maxlength="10000"
+        placeholder="Opišite opremu, kvar, dimenzije, tehničke zahtjeve ili traženu uslugu..."></textarea>
+    </div>
+
+    <div class="field full">
+      <label for="napomena">Dodatna napomena</label>
+      <textarea id="napomena" name="napomena" maxlength="5000"
+        placeholder="Dodatne informacije koje smatrate važnim..."></textarea>
+    </div>
+  </div>
+
+  <h2 class="section-title">3. Tehnička dokumentacija</h2>
+
+  <div class="file-box">
+    <div class="field">
+      <label for="dokumenti">Dodajte crteže, fotografije ili PDF dokumente</label>
+      <input id="dokumenti" type="file" multiple
+        accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.xls,.xlsx">
+      <span class="help">
+        Dozvoljeni formati: PDF, JPG, PNG, WEBP, DOC, DOCX, XLS i XLSX.
+        Maksimalna veličina pojedinačnog dokumenta je 25 MB.
+      </span>
+      <div id="fileList" class="help"></div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="submit" id="submitBtn">Pošalji zahtjev za ponudu</button>
+    <span class="help">Polja označena zvjezdicom (*) su obavezna.</span>
+  </div>
+
+  <div id="message" class="status" role="status" aria-live="polite"></div>
+
+</form>
+</div>
+</main>
+
+<footer>
+  <strong>BOSNA NELES d.o.o. Lukavac</strong><br>
+  Industrijski reduktori, pogonska oprema i mašinska obrada.<br>
+  <a href="index.html">Početna</a> ·
+  <a href="KONTAKKT.html">Kontakt</a> ·
+  <a href="LOGIN.html">Prijava</a><br>
+  © 2026 BOSNA NELES d.o.o. Sva prava zadržana.
+</footer>
+
+<script>
+const SUPABASE_URL = "https://uduwpvdjmanrgpumdrfh.supabase.co";
+const SUPABASE_KEY = "sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45";
+
+const DB_SCHEMA = "BOSNA_NELES";
+const STORAGE_BUCKET = "POSLOVNI_DOKUMENTI";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const form = document.getElementById("offerForm");
+const submitBtn = document.getElementById("submitBtn");
+const message = document.getElementById("message");
+const fileInput = document.getElementById("dokumenti");
+const fileList = document.getElementById("fileList");
+
+const MAX_FILE_SIZE = 25 * 1024 * 1024;
+const MAX_FILES = 10;
+
+function showMessage(text, type) {
+  message.className = "status " + type;
+  message.textContent = text;
+}
+
+fileInput.addEventListener("change", () => {
+  const files = Array.from(fileInput.files || []);
+
+  if (files.length > MAX_FILES) {
+    fileInput.value = "";
+    fileList.textContent = "";
+    showMessage("Možete dodati najviše 10 dokumenata.", "error");
+    return;
+  }
+
+  for (const file of files) {
+    if (file.size > MAX_FILE_SIZE) {
+      fileInput.value = "";
+      fileList.textContent = "";
+      showMessage("Dokument " + file.name + " prelazi ograničenje od 25 MB.", "error");
+      return;
+    }
+  }
+
+  fileList.textContent = files.length
+    ? "Odabrani dokumenti: " + files.map(f => f.name).join(", ")
+    : "";
+});
+
+function safeFileName(name) {
+  return name
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-zA-Z0-9._-]/g, "_")
+    .slice(-120);
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Slanje zahtjeva...";
+  showMessage("Vaš zahtjev se obrađuje. Molimo sačekajte.", "info");
+
+  let offerId = null;
+
+  try {
+    const files = Array.from(fileInput.files || []);
+
+    if (files.length > MAX_FILES) {
+      throw new Error("Možete dodati najviše 10 dokumenata.");
+    }
+
+    for (const file of files) {
+      if (file.size > MAX_FILE_SIZE) {
+        throw new Error("Dokument " + file.name + " je veći od 25 MB.");
+      }
+    }
+
+    const rawQuantity = document.getElementById("kolicina").value;
+    const quantity = rawQuantity ? Number(rawQuantity) : null;
+
+    if (quantity !== null && (!Number.isInteger(quantity) || quantity < 1)) {
+      throw new Error("Količina mora biti cijeli broj veći od nule.");
+    }
+
+    const offer = {
+      IME: document.getElementById("ime").value.trim(),
+      KOMPANIJA: document.getElementById("kompanija").value.trim(),
+      EMAIL: document.getElementById("email").value.trim(),
+      TELEFON: document.getElementById("telefon").value.trim(),
+      USLUGA: document.getElementById("usluga").value,
+      TIP_OPREME: document.getElementById("tipOpreme").value.trim(),
+      KOLICINA: quantity,
+      HITNOST: document.getElementById("hitnost").value,
+      PRENOSNI_ODNOS: document.getElementById("prenosniOdnos").value.trim(),
+      ROK_ISPORUKE: document.getElementById("rok").value.trim(),
+      OPIS: document.getElementById("opis").value.trim(),
+      NAPOMENA: document.getElementById("napomena").value.trim(),
+      STATUS: "NOVO",
+      DATUM_KREIRANJA: new Date().toISOString()
+    };
+
+    if (!offer.IME || !offer.EMAIL || !offer.TELEFON ||
+        !offer.USLUGA || !offer.HITNOST || !offer.OPIS) {
+      throw new Error("Molimo popunite sva obavezna polja.");
+    }
+
+    // 1. Prvo upisujemo zahtjev u tabelu PONUDE.
+    const { data: inserted, error: insertError } = await db
+      .schema(DB_SCHEMA)
+      .from("PONUDE")
+      .insert([offer])
+      .select("id")
+      .single();
+
+    if (insertError) throw insertError;
+
+    offerId = inserted.id;
+
+    // 2. Dokumente postavljamo u privatni Storage bucket.
+    const attachments = [];
+    const uploadErrors = [];
+
+    for (const file of files) {
+      const uniqueName =
+        Date.now() + "_" + crypto.randomUUID() + "_" + safeFileName(file.name);
+
+      const path = `ponude/${offerId}/kupac/${uniqueName}`;
+
+      const { error: uploadError } = await db.storage
+        .from(STORAGE_BUCKET)
+        .upload(path, file, {
+          cacheControl: "3600",
+          upsert: false,
+          contentType: file.type || "application/octet-stream"
+        });
+
+      if (uploadError) {
+        uploadErrors.push(file.name + ": " + uploadError.message);
+        continue;
+      }
+
+      attachments.push({
+        name: file.name,
+        path: path,
+        type: file.type,
+        size: file.size,
+        uploaded_at: new Date().toISOString()
+      });
+    }
+
+    // 3. Putanje uspješno postavljenih dokumenata čuvamo u PONUDE.PRILOZI.
+    if (attachments.length > 0) {
+      const { error: updateError } = await db
+        .schema(DB_SCHEMA)
+        .from("PONUDE")
+        .update({ PRILOZI: attachments })
+        .eq("id", offerId);
+
+      if (updateError) {
+        console.error("Greška pri čuvanju priloga:", updateError);
+        showMessage(
+          "Zahtjev je zaprimljen, ali podaci o dokumentima nisu sačuvani. Broj zahtjeva: " + offerId,
+          "error"
+        );
+        form.reset();
+        fileList.textContent = "";
+        return;
+      }
+    }
+
+    form.reset();
+    fileList.textContent = "";
+
+    if (uploadErrors.length > 0) {
+      showMessage(
+        "Vaš zahtjev je uspješno zaprimljen pod brojem " + offerId +
+        ", ali neki dokumenti nisu postavljeni: " + uploadErrors.join(" | "),
+        "success"
+      );
+    } else {
+      showMessage(
+        "Hvala vam! Vaš zahtjev za ponudu je uspješno zaprimljen. Broj zahtjeva: " +
+        offerId + ". Naš tim će pregledati zahtjev.",
+        "success"
+      );
+    }
+
+  } catch (error) {
+    console.error("Greška pri slanju zahtjeva:", error);
+
+    const detail = error && error.message
+      ? error.message
+      : "Nepoznata greška.";
+
+    if (offerId !== null) {
+      showMessage(
+        "Zahtjev je upisan u bazu pod brojem " + offerId +
+        ", ali je došlo do greške pri obradi dokumenata: " + detail,
+        "error"
+      );
+    } else {
+      showMessage(
+        "Zahtjev nije poslan. Provjerite podatke i pokušajte ponovo. Detalji: " + detail,
+        "error"
+      );
+    }
+
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Pošalji zahtjev za ponudu";
+  }
+});
+</script>
+
+</body>
+</html>
