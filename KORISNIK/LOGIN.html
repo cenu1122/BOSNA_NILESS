@@ -242,11 +242,11 @@
     <div class="header-content">
         <div class="logo">BOSNA <span>NELES</span></div>
         <nav class="nav-actions">
-            <a href="index.html" class="nav-link">Početna</a>
-            <a href="KONTAKKT.html" class="nav-btn">Pošalji upit</a>
-            <a href="REGOSTRACJA.html" class="nav-btn nav-btn-outline">Registracija</a>
-            <a href="LOGIN.html" class="nav-btn nav-btn-outline active">Prijava</a>
-        </nav>
+    <a href="../index.html" class="nav-link">Početna</a>
+    <a href="../KONTAKKT.html" class="nav-btn">Pošalji upit</a>
+    <a href="../REGOSTRACJA.html" class="nav-btn nav-btn-outline">Registracija</a>
+    <a href="LOGIN.html" class="nav-btn nav-btn-outline active">Prijava</a>
+</nav>
     </div>
 </header>
 
@@ -337,7 +337,7 @@ async function odrediOdrediste(user) {
         return "ADMIN/DASHBOARD.html";
     }
     if (dbRole === "korisnik") {
-        return "KORISNIK/DASHBOARD.html";
+        return "DASHBOARD.html";
     }
 
     const metaRole = String(user?.user_metadata?.role || user?.app_metadata?.role || "").toLowerCase().trim();
@@ -345,7 +345,7 @@ async function odrediOdrediste(user) {
         return "ADMIN/DASHBOARD.html";
     }
 
-    return "KORISNIK/DASHBOARD.html";
+    return "DASHBOARD.html";
 }
 
 forma.addEventListener("submit", async function (event) {
