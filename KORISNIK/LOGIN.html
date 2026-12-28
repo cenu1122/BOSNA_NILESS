@@ -334,7 +334,7 @@ async function odrediOdrediste(user) {
     const dbRole = await dohvatiUloguIzBaze(email);
 
     if (dbRole === "admin") {
-        return "ADMIN/DASHBOARD.html";
+        return "../ADMIN/DASHBOARD.html";
     }
     if (dbRole === "korisnik") {
         return "DASHBOARD.html";
