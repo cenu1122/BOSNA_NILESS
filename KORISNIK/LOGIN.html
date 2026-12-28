@@ -340,15 +340,15 @@ async function odrediOdrediste(user) {
         return "DASHBOARD.html";
     }
 
-    const metaRole = String(user?.user_metadata?.role || user?.app_metadata?.role || "").toLowerCase().trim();
-    if (metaRole === "admin" || ADMIN_EMAILS.includes(email)) {
-        return "ADMIN/DASHBOARD.html";
-    }
+  const metaRole = String(user?.user_metadata?.role || user?.app_metadata?.role || "").toLowerCase().trim();
 
-    return "DASHBOARD.html";
+if (metaRole === "admin" || ADMIN_EMAILS.includes(email)) {
+    return "../ADMIN/DASHBOARD.html";
 }
 
-forma.addEventListener("submit", async function (event) {
+return "DASHBOARD.html";
+}
+    ener("submit", async function (event) {
     event.preventDefault();
     if (!forma.reportValidity()) return;
 
